@@ -1,0 +1,14 @@
+All|全部
+Color film|彩色
+Slide|反转
+B&W|黑白
+Cinema|电影
+Shelf|分类
+Load|装入
+Recall|恢复
+RAW preview|仅 RAW 预览
+Applied / RAW|已应用  仅 RAW
+Back|返回
+Ten films. Press Q to switch between rolls and list.|左右选片，上下分类。按 Q 切换胶卷和列表。
+Artwork unavailable. List only.|胶卷图不可用，已切换为列表。
+Q  Rolls|Q  胶卷

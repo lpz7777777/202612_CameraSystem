@@ -1,0 +1,209 @@
+--- a/src/rbf_font.c
++++ b/src/rbf_font.c
+@@ -20,6 +20,8 @@
+ static inline int rbf_char_width(font *rbf_font, int ch);
+ 
+ //-------------------------------------------------------------------
++#include "zh_pack.inc"
++
+ static int RBF_HDR_MAGIC1 = 0x0DF00EE0;
+ static int RBF_HDR_MAGIC2 = 0x00000003;
+ 
+@@ -375,6 +377,8 @@
+ 
+ 
+ //-------------------------------------------------------------------
++#include "zh_render.inc"
++
+ // Draw a string colored 'c1' with the character at string-position 'c' colored 'c2'.
+ static int rbf_draw_string_c(font *rbf_font, int x, int y, const char *str, int fontspec1, int c, int fontspec2) {
+      int l=0, i=0;
+@@ -641,6 +645,7 @@
+     if (fonts_loaded)
+         return;
+     fonts_loaded = 1;
++    zh_load_from_card();
+ 
+     int bfnt_status = -1;
+ 
+--- a/src/rbf_font.h
++++ b/src/rbf_font.h
+@@ -91,6 +91,13 @@
+ extern int rbf_str_clipped_width(font *rbf_font, const char *str, int maxlen);
+ extern int rbf_strlen_clipped(font *rbf_font, const char *str, int maxlen);
+ extern int rbf_draw_string(font *rbf_font, int x, int y, const char *str, int cl);
++extern int ml_language;
++extern int rbf_language_available(void);
++extern const char *rbf_translate(const char *str);
++extern int rbf_use_utf8_renderer(const char *str);
++extern int rbf_utf8_str_width(font *rbf_font, const char *str);
++extern int rbf_utf8_strlen_clipped(font *rbf_font, const char *str, int max_width);
++extern int rbf_draw_utf8_string(font *rbf_font, int x, int y, const char *str, int cl);
+ //-------------------------------------------------------------------
+ 
+ /* to be called at startup, before init funcs */
+--- a/src/bmp.c
++++ b/src/bmp.c
+@@ -384,8 +384,13 @@
+     uint32_t fg_color = fontspec_fg(fontspec);
+     uint32_t bg_color = fontspec_bg(fontspec);
+     
+-    int len = rbf_draw_string((void*)font_dynamic[FONT_ID(fontspec)].bitmap,
+-                              *x, *y, s, FONT(fontspec, fg_color, bg_color));
++    /* Translate rendered text, never use card strings as printf formats. */
++    const char *translated = rbf_translate(s);
++    int len = translated == s && !rbf_use_utf8_renderer(s)
++        ? rbf_draw_string((void*)font_dynamic[FONT_ID(fontspec)].bitmap,
++                          *x, *y, s, FONT(fontspec, fg_color, bg_color))
++        : rbf_draw_utf8_string((void*)font_dynamic[FONT_ID(fontspec)].bitmap,
++                               *x, *y, translated, FONT(fontspec, fg_color, bg_color));
+     *x += len;
+     return len;
+ }
+@@ -484,12 +489,18 @@
+ 
+ int bmp_string_width(int fontspec, const char* str)
+ {
+-    return rbf_str_width((void*)font_dynamic[FONT_ID(fontspec)].bitmap, str);
++    const char *translated = rbf_translate(str);
++    return translated == str && !rbf_use_utf8_renderer(str)
++        ? rbf_str_width((void*)font_dynamic[FONT_ID(fontspec)].bitmap, str)
++        : rbf_utf8_str_width((void*)font_dynamic[FONT_ID(fontspec)].bitmap, translated);
+ }
+ 
+ int bmp_strlen_clipped(int fontspec, const char* str, int maxwidth)
+ {
+-    return rbf_strlen_clipped((void*)font_dynamic[FONT_ID(fontspec)].bitmap, str, maxwidth);
++    const char *translated = rbf_translate(str);
++    return translated == str && !rbf_use_utf8_renderer(str)
++        ? rbf_strlen_clipped((void*)font_dynamic[FONT_ID(fontspec)].bitmap, str, maxwidth)
++        : rbf_utf8_strlen_clipped((void*)font_dynamic[FONT_ID(fontspec)].bitmap, translated, maxwidth);
+ }
+ 
+ #ifdef CONFIG_HEXDUMP
+--- a/src/menu.c
++++ b/src/menu.c
+@@ -303,6 +303,8 @@
+     beta_warn = t;
+ }
+ #endif
++
++#include "zh_menu.inc"
+ 
+ static MENU_SELECT_FUNC(customize_toggle)
+ {
+@@ -2743,10 +2745,13 @@
+         /* in My Menu and Recent menu, we will include the submenu name in the original entry */
+         if (my_menu->selected)// || mru_menu->selected)
+         {
++            const char *parent_name = rbf_translate(entry->parent_menu->name);
++            const char *display_name = rbf_translate(info->name);
++
+             /* how much space we have to print our stuff? (we got some extra because of the smaller font) */
+             int max_len = w;
+-            int current_len = bmp_string_width(fnt, info->name);
+-            int extra_len = bmp_strlen_clipped(fnt, entry->parent_menu->name, max_len - current_len - 50);
++            int current_len = bmp_string_width(fnt, display_name);
++            int extra_len = bmp_strlen_clipped(fnt, parent_name, max_len - current_len - 50);
+ 
+             /* try to modify the name to show where it's coming from */
+             char new_name[100];
+@@ -2756,12 +2761,12 @@
+             {
+                 /* we have some space to show the menu where the original entry is coming from */
+                 /* (or at least some part of it) */
+-                snprintf(new_name, MIN(extra_len + 1, sizeof(new_name)), "%s", entry->parent_menu->name);
++                snprintf(new_name, MIN(extra_len + 1, sizeof(new_name)), "%s", parent_name);
+                 STR_APPEND(new_name, " - ");
+             }
+ 
+             /* print the original name */
+-            STR_APPEND(new_name, "%s", info->name);
++            STR_APPEND(new_name, "%s", display_name);
+ 
+             /* if it's too long, add some dots */
+             if ((int)strlen(new_name) > max_len)
+@@ -2773,7 +2778,7 @@
+             bmp_printf(
+                 fnt,
+                 x, y + y_font_offset,
+-                new_name
++                "%s", new_name
+             );
+             
+             /* don't indent */
+@@ -2787,7 +2792,7 @@
+     bmp_printf(
+         fnt,
+         x + x_font_offset, y + y_font_offset,
+-        info->name
++        "%s", info->name
+     );
+ 
+ skip_name:
+@@ -3580,8 +3585,22 @@
+ static char* junkie_get_shortname(struct menu_display_info * info, int fnt, int maxlen)
+ {
+     static char tmp[30];
+-    static char sname[20];
++    static char sname[MENU_MAX_HELP_LEN];
+     memset(sname, 0, sizeof(sname));
++
++    const char *source = info->short_name[0] ? info->short_name : info->name;
++    const char *translated = rbf_translate(source);
++    if (translated == source && info->short_name[0])
++    {
++        source = info->name;
++        translated = rbf_translate(source);
++    }
++    if (translated != source)
++    {
++        int bytes = bmp_strlen_clipped(fnt, translated, maxlen);
++        snprintf(sname, MIN(bytes + 1, sizeof(sname)), "%s", translated);
++        return sname;
++    }
+ 
+     if (info->short_name[0])
+     {
+@@ -3632,8 +3651,22 @@
+ static char* junkie_get_shortvalue(struct menu_display_info * info, int fnt, int maxlen)
+ {
+     static char tmp[30];
+-    static char svalue[20];
++    static char svalue[MENU_MAX_HELP_LEN];
+     memset(svalue, 0, sizeof(svalue));
++
++    const char *source = info->short_value[0] ? info->short_value : info->value;
++    const char *translated = rbf_translate(source);
++    if (translated == source && info->short_value[0])
++    {
++        source = info->value;
++        translated = rbf_translate(source);
++    }
++    if (translated != source)
++    {
++        int bytes = bmp_strlen_clipped(fnt, translated, maxlen);
++        snprintf(svalue, MIN(bytes + 1, sizeof(svalue)), "%s", translated);
++        return svalue;
++    }
+ 
+     if (info->short_value[0])
+     {
+@@ -3682,7 +3715,7 @@
+         int char_width = fontspec_font(fnt)->width;
+         if (maxlen - len >= char_width * 4) // still plenty of space? try to print part of name too
+         {
+-            static char nv[30];
++            static char nv[MENU_MAX_HELP_LEN];
+             char* sname = junkie_get_shortname(info, fnt, maxlen - len - bmp_string_width(fnt, " "));
+             if (bmp_string_width(fnt, sname) >= char_width * 2)
+             {
+@@ -5513,6 +5546,8 @@
+     menu_find_by_name( "Modules",   ICON_ML_MODULES );
+     menu_find_by_name( "Debug",     ICON_ML_DEBUG   );
+     menu_find_by_name( "Help",      ICON_ML_INFO    );
++
++    menu_add("Prefs", language_menu, COUNT(language_menu));
+ 
+     struct menu *m = menu_find_by_name( "Modules", 0 );
+     ASSERT(m);

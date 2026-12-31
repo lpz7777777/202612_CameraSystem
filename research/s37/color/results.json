@@ -1,0 +1,203 @@
+{
+  "3200": {
+    "baseline": {
+      "number": 3200,
+      "version": "orig",
+      "jpeg_sha256": "1fca5cb98d672aabb3e3b940b41a0c793c50e7e35d1b8d45d03cfc66391dcb1d",
+      "total": 4223636886,
+      "rgb": 910493299,
+      "reads": 307747096,
+      "writes": 55342272,
+      "read_bytes": 779303251,
+      "written_bytes": 60125952,
+      "transfers": 363089368,
+      "data_bytes": 839429203
+    },
+    "adjacent": {
+      "measurements": {
+        "number": 3200,
+        "version": "adjacent",
+        "jpeg_sha256": "1fca5cb98d672aabb3e3b940b41a0c793c50e7e35d1b8d45d03cfc66391dcb1d",
+        "total": 4296548061,
+        "rgb": 983404474,
+        "reads": 327151551,
+        "writes": 70718204,
+        "transfers": 397869755,
+        "data_bytes": 1002721889,
+        "read_bytes": 881092209,
+        "written_bytes": 121629680,
+        "tests": 7854720,
+        "fast": 4028523,
+        "hit_pct": 51.2879
+      },
+      "change_pct": {
+        "total": 1.72627,
+        "rgb": 8.00788,
+        "reads": 6.30533,
+        "writes": 27.78334,
+        "transfers": 9.57902,
+        "data_bytes": 19.45282
+      }
+    },
+    "vertex": {
+      "measurements": {
+        "number": 3200,
+        "version": "vertex",
+        "jpeg_sha256": "1fca5cb98d672aabb3e3b940b41a0c793c50e7e35d1b8d45d03cfc66391dcb1d",
+        "total": 4206903708,
+        "rgb": 892142924,
+        "reads": 320835200,
+        "writes": 55342272,
+        "transfers": 376177472,
+        "data_bytes": 865747699,
+        "read_bytes": 805621747,
+        "written_bytes": 60125952,
+        "tests": 13016960,
+        "fast": 11480251,
+        "hit_pct": 88.1946
+      },
+      "change_pct": {
+        "total": -0.39618,
+        "rgb": -2.01543,
+        "reads": 4.25288,
+        "writes": 0.0,
+        "transfers": 3.60465,
+        "data_bytes": 3.13528
+      }
+    }
+  },
+  "3163": {
+    "baseline": {
+      "number": 3163,
+      "version": "orig",
+      "jpeg_sha256": "fd79ba7058f7dfbf9573eeaeafce4e09b0f9f25f54f6e6cf5cf5a4bbe6ebefc3",
+      "total": 4138259858,
+      "rgb": 852834090,
+      "reads": 295737288,
+      "writes": 55323672,
+      "read_bytes": 734631915,
+      "written_bytes": 60051552,
+      "transfers": 351060960,
+      "data_bytes": 794683467
+    },
+    "adjacent": {
+      "measurements": {
+        "number": 3163,
+        "version": "adjacent",
+        "jpeg_sha256": "fd79ba7058f7dfbf9573eeaeafce4e09b0f9f25f54f6e6cf5cf5a4bbe6ebefc3",
+        "total": 4219555539,
+        "rgb": 934129771,
+        "reads": 318400993,
+        "writes": 72470064,
+        "transfers": 390871057,
+        "data_bytes": 987027733,
+        "read_bytes": 858390613,
+        "written_bytes": 128637120,
+        "tests": 9782528,
+        "fast": 5517313,
+        "hit_pct": 56.3997
+      },
+      "change_pct": {
+        "total": 1.96449,
+        "rgb": 9.53241,
+        "reads": 7.66346,
+        "writes": 30.99287,
+        "transfers": 11.33994,
+        "data_bytes": 24.20388
+      }
+    },
+    "vertex": {
+      "measurements": {
+        "number": 3163,
+        "version": "vertex",
+        "jpeg_sha256": "fd79ba7058f7dfbf9573eeaeafce4e09b0f9f25f54f6e6cf5cf5a4bbe6ebefc3",
+        "total": 4121651428,
+        "rgb": 834608463,
+        "reads": 309627661,
+        "writes": 55323672,
+        "transfers": 364951333,
+        "data_bytes": 822635277,
+        "read_bytes": 762583725,
+        "written_bytes": 60051552,
+        "tests": 13804841,
+        "fast": 11928030,
+        "hit_pct": 86.4047
+      },
+      "change_pct": {
+        "total": -0.40134,
+        "rgb": -2.13707,
+        "reads": 4.69686,
+        "writes": 0.0,
+        "transfers": 3.95668,
+        "data_bytes": 3.51735
+      }
+    }
+  },
+  "3171": {
+    "baseline": {
+      "number": 3171,
+      "version": "orig",
+      "jpeg_sha256": "faaa5075d27a35047705f7342b0c39cf6ec86688811521520a3c41b19ae13843",
+      "total": 3758915587,
+      "rgb": 663691015,
+      "reads": 255449757,
+      "writes": 55243312,
+      "read_bytes": 585743202,
+      "written_bytes": 59730112,
+      "transfers": 310693069,
+      "data_bytes": 645473314
+    },
+    "adjacent": {
+      "measurements": {
+        "number": 3171,
+        "version": "adjacent",
+        "jpeg_sha256": "faaa5075d27a35047705f7342b0c39cf6ec86688811521520a3c41b19ae13843",
+        "total": 3839083827,
+        "rgb": 743859255,
+        "reads": 283585405,
+        "writes": 72167160,
+        "transfers": 355752565,
+        "data_bytes": 892982098,
+        "read_bytes": 765556594,
+        "written_bytes": 127425504,
+        "tests": 15411328,
+        "fast": 11211800,
+        "hit_pct": 72.7504
+      },
+      "change_pct": {
+        "total": 2.13275,
+        "rgb": 12.07915,
+        "reads": 11.01416,
+        "writes": 30.63511,
+        "transfers": 14.5029,
+        "data_bytes": 38.34532
+      }
+    },
+    "vertex": {
+      "measurements": {
+        "number": 3171,
+        "version": "vertex",
+        "jpeg_sha256": "faaa5075d27a35047705f7342b0c39cf6ec86688811521520a3c41b19ae13843",
+        "total": 3727003465,
+        "rgb": 630161696,
+        "reads": 272365300,
+        "writes": 55243312,
+        "transfers": 327608612,
+        "data_bytes": 679555872,
+        "read_bytes": 619825760,
+        "written_bytes": 59730112,
+        "tests": 16789807,
+        "fast": 16779748,
+        "hit_pct": 99.9401
+      },
+      "change_pct": {
+        "total": -0.84897,
+        "rgb": -5.05195,
+        "reads": 6.62187,
+        "writes": 0.0,
+        "transfers": 5.44445,
+        "data_bytes": 5.28024
+      }
+    }
+  }
+}

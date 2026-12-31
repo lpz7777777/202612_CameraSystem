@@ -1,0 +1,79 @@
+Studio S22 / EOS 700D 1.1.5 / experimental in-camera film development
+
+Use P, Tv, Av or M with JPEG or RAW+JPEG, sRGB and a charged battery.
+Load a stock with SET. The Canon JPEG already carries the fast film look
+(Picture Style and both WB shifts). Studio backs up that exact file.
+Canon quick review and PLAY during development show the base image.
+With CR2 film preview on, the automatic worker also builds a new CR2
+for matching new full-size RAW + Large Fine JPEG pairs. It preserves the
+sensor data. It replaces the primary JPEG at its original offset, then
+relocates the two following strips without recompressing those strips. The CR2 container changes. Thumbnails
+and other embedded images stay original. Budget space for an extra RAW
+plus the embedded picture and the backup JPEG for each shot.
+ML/FILM/BACKUP/<folder> retains the original CR2 and base JPEG. Copy
+both to a computer. Wait for idle when possible before powering down.
+Shooting has priority. Keep the camera on until the queue finishes.
+Progress 35% +3 means one photo at 35 percent with three waiting.
+Up to 32 pending entries. A bounded look-ahead accepts only newly
+captured DCF filenames verified vacant before a job. Continuous shooting
+is still subject to the camera buffer, memory, numbering and card speed.
+Unverified shots and queue overflow retain their fast JPEG.
+Release the shutter to resume processing. Leave native playback or
+review to let ML commit the result while the camera is idle. Native menu
+and Live View changes can park filter data in a temporary OUT/*.CTX file.
+Release the shutter and return to stills standby to resume.
+S22 remembers eligible automatic work on this card under ML/FILM.
+A PND record identifies the original. JOK records JPEG completion.
+The queue may restart a frame after normal shutdown. It does not bring
+back deleted photos. Do not remove the card, battery or files during
+processing. Leave playback before expecting work to resume.
+Never pull the card while processing. Wait through CR2 progress. LUT OK means the selected work finished.
+JPG OK means the JPEG succeeded but the paired preview was skipped or
+failed. RAW ! means inspect the backup before taking more pictures.
+Studio releases the temporary linker and supports limited memory. If even
+the JPEG stream needs the photo pool, switching to a native menu or Live
+View can restart just that frame after returning. Normal shooting pauses
+the stream. The original and queue are retained while powered on.
+
+LUT E## shows the failing stage. ML/FILM/S22.LOG (then S22A.LOG to S22G.LOG) is a bounded, local,
+best-effort timing log. E00 means success. Times are milliseconds except tus and maxus (microseconds).
+paired=1 means a same-name CR2 was present. raw=1 means preview updated,
+0 off or not paired, 2 not eligible, 3 unsupported layout or mismatch,
+4 existing backup or temp, 5 memory, 6 space, 7 I/O, 8 verify, 9 cancel
+or source changed, 10 rename, 11 original restored, 12 inspect backup. Decoding and encoding include I/O.
+Wait and publish may overlap. E41-42 recipe, E43-46 module, E51-57 JPEG,
+E60-65 memory, E70-74 I/O or card space, E75 backup already present,
+E76-78 publish or restore, E79 checkpoint. Check BACKUP before doing
+anything else after E78. Save the log and affected files.
+
+In photo Live View at 1x, LV film color defaults to "On selection".
+This uses the enhanced preview only when browsing film stocks. After
+SET or MENU the Canon display resumes with the active Style and WB.
+"Native only" keeps Canon rendering even in the chooser. "Continuous LV+"
+keeps the enhanced preview during composition and may reduce frame rate.
+Photo processing is independent of all three preview modes.
+PLAY from stills standby goes directly to Canon playback. Use the
+native dial, magnify buttons and arrows. With RAW+JPEG the camera can
+choose the embedded preview or a cached image. See DCIM for the enhanced JPEG.
+Close playback for the final file swap. With JPEG alone, reopen playback
+after LUT OK if it was showing the earlier image. Do not delete, protect
+or edit a shot while development is pending. Deleting a RAW+JPEG photo
+in Canon playback can remove both files.
+No Studio viewer, prefetch thread or PV cache writes in S22. Old PV/*.BIN
+files may still contain photos. Existing files are not removed.
+Open Studio performance on the Debug tab for the last measurements.
+
+Example for a successful automatic result
+ DCIM/100CANON/IMG_9999.JPG           enhanced full-resolution JPEG
+ ML/FILM/BACKUP/100CANON/IMG_9999.JPG fast film look before enhancement
+If power loss interrupts renames and DCIM lacks a JPEG or CR2,
+copy the same filename from BACKUP into the matching DCIM subdirectory.
+Keep all photos if in doubt. TMP and CTX files are not original photos.
+On the film shelf (-) cancels pending work, otherwise toggles auto.
+(+) creates a manual extra copy under OUT from INPUT.JPG here if supplied,
+otherwise the last camera JPEG. It can grade an already developed image.
+OUT/rrnnnnnn.JPG uses the stock ID and six-digit copy number.
+01.BIN through 10.BIN contain the active 33x33x33 LUTs and parameters.
+ORIGINAL/*.CUB are exact .cube files and FILM.JSN is the JSON recipe book.
+JSTREAM.MO needs its matching symbol table. License in ORIGINAL/IJG.TXT.
+this software is based in part on the work of the Independent JPEG Group

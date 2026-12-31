@@ -1,0 +1,48 @@
+--- a/src/gui-common.c
++++ b/src/gui-common.c
+@@ -489,6 +489,11 @@
+     if (event->param != GMT_OLC_INFO_CHANGED)
+         last_time_active = get_seconds_clock();
+ 
++    #ifdef CONFIG_700D_115
++    extern int studio_dashboard_event(int key);
++    if (!studio_dashboard_event(event->param)) return 0;
++    #endif
++
+     /* convert Q replacement events into BGMT_Q */
+     if (handle_Q_button_equiv(event) == 0) return 0;
+ 
+--- a/src/notify_box.c
++++ b/src/notify_box.c
+@@ -16,6 +16,13 @@
+ static struct semaphore * notify_box_main_sem = 0;
+ 
+ static int notify_box_timeout = 0;
++
++#ifdef CONFIG_700D_115
++int studio_notice_active(void)
++{
++    return notify_box_timeout > 0;
++}
++#endif
+ static int notify_box_stop_request = 0;
+ static int notify_box_dirty = 0;
+ static char notify_box_msg[100];
+--- a/src/shoot.c
++++ b/src/shoot.c
+@@ -5724,8 +5724,15 @@
+ }
+ 
+ 
++#ifdef CONFIG_700D_115
++#include "dashboard.inc"
++#endif
++
+ static void misc_shooting_info()
+ {
++    #ifdef CONFIG_700D_115
++    if (dash_tick()) return;
++    #endif
+     if (!DISPLAY_IS_ON) return;
+     
+     /* from ph_info_disp.c */

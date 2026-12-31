@@ -1,0 +1,18 @@
+{
+  "software_only": true,
+  "profile": [
+    1728,
+    8
+  ],
+  "streams": [
+    877,
+    6113,
+    1454,
+    26826
+  ],
+  "rejected_headers": 2420,
+  "shortened_streams": 4693,
+  "padding_changes": 32768,
+  "invalid_sizes": 20,
+  "wrong_chroma_valid_jpeg_rejected": true
+}

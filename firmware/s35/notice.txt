@@ -1,0 +1,4 @@
+Studio S35 for 700D.115
+Test+ diagnostic captures only: sparse image samples and FileCache counts.
+The optional 5-second observation never controls DMA or the JPEG engine.
+Original S33/S34 film and JPEG algorithms retained. No ROM changes.

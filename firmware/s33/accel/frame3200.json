@@ -1,0 +1,47 @@
+{
+  "frame": 3200,
+  "film": 8,
+  "input": "d53f45b013997e959b36d4cd39a5cbcfc24b11467704d6d15fba5a170421d85d",
+  "modules": {
+    "s32": "4fd2b9051cff580ad76b42bf592552e90ce78eabc166666ed9f85357c5a1fdf6",
+    "s33": "83443f6c68c4247ca484c9ba955220627223bcc2439e2b67c987fbc2e7d4126d"
+  },
+  "s32": {
+    "exact": true,
+    "bytes": 6841697,
+    "sha256": "1fca5cb98d672aabb3e3b940b41a0c793c50e7e35d1b8d45d03cfc66391dcb1d",
+    "arena": 235224,
+    "workspace": 1047568,
+    "stack": 1624,
+    "total": 4267688193,
+    "idct": 516864538,
+    "fdct": 615689111,
+    "color": 1783570623
+  },
+  "s33": {
+    "exact": true,
+    "bytes": 6841697,
+    "sha256": "1fca5cb98d672aabb3e3b940b41a0c793c50e7e35d1b8d45d03cfc66391dcb1d",
+    "arena": 235224,
+    "workspace": 1047568,
+    "stack": 1624,
+    "total": 4245004380,
+    "idct": 508652442,
+    "fdct": 615689111,
+    "color": 1773495519
+  },
+  "s33_split": {
+    "exact": true,
+    "bytes": 6841697,
+    "sha256": "1fca5cb98d672aabb3e3b940b41a0c793c50e7e35d1b8d45d03cfc66391dcb1d",
+    "thumbnail_bytes": 12787,
+    "checks": 6916,
+    "peak": 237064
+  },
+  "decrease_pct": {
+    "total": 0.531525,
+    "idct": 1.588829,
+    "fdct": 0.0,
+    "color": 0.564884
+  }
+}

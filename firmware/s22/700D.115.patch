@@ -1,0 +1,2004 @@
+--- a/modules/readme2modulestrings.py
++++ b/modules/readme2modulestrings.py
+@@ -190,7 +190,7 @@
+         
+     add_string("Last update", "%s on %s by %s:\n%s" % (last_changeset, last_change_date, author, commit_msg))
+ 
+-build_date = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC")
++build_date = datetime.utcfromtimestamp(int(os.environ.get("SOURCE_DATE_EPOCH", "1797842806"))).strftime("%Y-%m-%d %H:%M:%S UTC")
+ 
+ # echo called from python in Windows behaves differently, better to avoid it.
+ if sys.platform == 'win32':
+@@ -199,6 +199,6 @@
+     build_user = run("echo `whoami`@`hostname`")
+ 
+ add_string("Build date", build_date)
+-add_string("Build user", build_user)
++add_string("Build user", "Studio-700D")
+ 
+ declare_string_section()
+--- a/platform/Makefile
++++ b/platform/Makefile
+@@ -58,6 +58,7 @@
+     -DCURRENT_CAMERA_SIGNATURE=SIG_$(MODEL)_$(FW_VERSION) \
+     -DVERSION=\"$(VERSION)\"
+ 
++SOURCE_DATE_EPOCH ?= 1797842806
+ BUILD_DATE = $(call eval_once,BUILD_DATE,$(shell LC_TIME=EN date +'%Y-%m-%d'))
+ VERSION = $(BUILD_DATE).$(MODEL).$(FW_VERSION)
+ 
+@@ -605,7 +606,7 @@
+ 	@printf 'Commit: ' >> $@.tmp
+ 	$(BUILD_TOOLS_DIR)/git_summary.py >> $@.tmp
+ 	@echo '' >> $@.tmp
+-	@echo 'Built on : '`date -u "+%Y-%m-%d %H:%M:%S"`' by '`whoami`@`hostname` >> $@.tmp
++	@echo 'Built on : '`date -u -d "@$(SOURCE_DATE_EPOCH)" "+%Y-%m-%d %H:%M:%S"`' by 'Studio-700D >> $@.tmp
+ 	@echo '' >> $@.tmp
+ 	$(MV) $@.tmp $@
+ 
+@@ -614,8 +615,8 @@
+ 	@printf 'const char build_id[] = "' >> $(BUILD_DIR)/version.tmp
+ 	$(BUILD_TOOLS_DIR)/git_summary.py >> $(BUILD_DIR)/version.tmp
+ 	@echo '";' >> $(BUILD_DIR)/version.tmp
+-	@echo 'const char build_date[] ="'`$(DATE) "+%Y-%m-%d %H:%M:%S %Z"`'";' >> $(BUILD_DIR)/version.tmp
+-	@echo 'const char build_user[] = "'`whoami`@`hostname`'";'  >> $(BUILD_DIR)/version.tmp
++	@echo 'const char build_date[] ="'`$(DATE) -d "@$(SOURCE_DATE_EPOCH)" "+%Y-%m-%d %H:%M:%S %Z"`'";' >> $(BUILD_DIR)/version.tmp
++	@echo 'const char build_user[] = "'Studio-700D'";'  >> $(BUILD_DIR)/version.tmp
+ 	mv $(BUILD_DIR)/version.tmp $@
+ 
+ $(BUILD_DIR)/xor_chk: $(BUILD_TOOLS_DIR)/xor_chk.c | $(BUILD_DIR)
+--- a/src/bmp.c
++++ b/src/bmp.c
+@@ -103,6 +103,18 @@
+ #endif
+ 
+ static int bmp_idle_flag = 0;
++#ifdef CONFIG_700D_115
++static struct task *volatile studio_painter;
++static uint8_t *volatile studio_surface;
++void studio_bmp_target(uint8_t *surface)
++{
++    /* BMP_LOCK covers the entire bind, render and unbind. Do not
++     * redirect a different task writing e.g. a system notification. */
++    studio_painter = 0;
++    studio_surface = surface;
++    if (surface) studio_painter = current_task;
++}
++#endif
+ 
+ void bmp_draw_to_idle(int value) { bmp_idle_flag = value; }
+ 
+@@ -138,6 +150,10 @@
+     uint8_t *bmp_buf = bmp_vram_indexed + BMP_HDMI_OFFSET;
+     // bmp_vram_indexed is initialised by bmp_init()
+     #else
++    #ifdef CONFIG_700D_115
++    if (studio_painter && studio_painter == current_task)
++        return studio_surface;
++    #endif
+     uint8_t *bmp_buf = bmp_idle_flag ? bmp_vram_idle() : bmp_vram_real();
+     #endif
+ 
+@@ -384,8 +400,13 @@
+     uint32_t fg_color = fontspec_fg(fontspec);
+     uint32_t bg_color = fontspec_bg(fontspec);
+     
+-    int len = rbf_draw_string((void*)font_dynamic[FONT_ID(fontspec)].bitmap,
+-                              *x, *y, s, FONT(fontspec, fg_color, bg_color));
++    /* Translate rendered text, never use card strings as printf formats. */
++    const char *translated = rbf_translate(s);
++    int len = translated == s && !rbf_use_utf8_renderer(s)
++        ? rbf_draw_string((void*)font_dynamic[FONT_ID(fontspec)].bitmap,
++                          *x, *y, s, FONT(fontspec, fg_color, bg_color))
++        : rbf_draw_utf8_string((void*)font_dynamic[FONT_ID(fontspec)].bitmap,
++                               *x, *y, translated, FONT(fontspec, fg_color, bg_color));
+     *x += len;
+     return len;
+ }
+@@ -484,12 +505,18 @@
+ 
+ int bmp_string_width(int fontspec, const char* str)
+ {
+-    return rbf_str_width((void*)font_dynamic[FONT_ID(fontspec)].bitmap, str);
++    const char *translated = rbf_translate(str);
++    return translated == str && !rbf_use_utf8_renderer(str)
++        ? rbf_str_width((void*)font_dynamic[FONT_ID(fontspec)].bitmap, str)
++        : rbf_utf8_str_width((void*)font_dynamic[FONT_ID(fontspec)].bitmap, translated);
+ }
+ 
+ int bmp_strlen_clipped(int fontspec, const char* str, int maxwidth)
+ {
+-    return rbf_strlen_clipped((void*)font_dynamic[FONT_ID(fontspec)].bitmap, str, maxwidth);
++    const char *translated = rbf_translate(str);
++    return translated == str && !rbf_use_utf8_renderer(str)
++        ? rbf_strlen_clipped((void*)font_dynamic[FONT_ID(fontspec)].bitmap, str, maxwidth)
++        : rbf_utf8_strlen_clipped((void*)font_dynamic[FONT_ID(fontspec)].bitmap, translated, maxwidth);
+ }
+ 
+ #ifdef CONFIG_HEXDUMP
+@@ -1141,6 +1168,9 @@
+ {
+     if (code < 0) // that's a ML icon
+     {
++        if (code == -19) code = ICON_ML_MYMENU;
++        if (code == -20) code = ICON_ML_MOVIE;
++        if (code == -21) code = ICON_ML_DISPLAY;
+         code = -code-1;
+         if (code > NUM_ML_ICONS-1) return 0;
+         extern canon_font_body_t menu_icons_body;
+--- a/src/debug.c
++++ b/src/debug.c
+@@ -1933,6 +1933,12 @@
+             #endif
+             break;
+         case MLEV_REDRAW:
++            #ifdef CONFIG_700D_115
++            {
++                extern int studio_dashboard_owns_redraw(void);
++                if (studio_dashboard_owns_redraw()) return 0;
++            }
++            #endif
+             _redraw_do();   /* todo: move in gui-common.c */
+             break;
+     }
+--- a/src/dialog_test.c
++++ b/src/dialog_test.c
+@@ -41,14 +41,95 @@
+     }
+ }
+ 
++#ifdef CONFIG_700D_115
++/* Share the same 700D front-buffer flag as the ML menu. The GUI task
++ * must never wait for a dashboard render. Critical sections cover only
++ * a couple of word accesses; no calls, repaint or waits while masked. */
++static volatile int studio_front_owner;
++
++static inline void canon_front_set(int disabled)
++{
++    WINSYS_BMP_DIRTY_BIT_NEG = disabled;
++}
++
++/* Called only while the shoot task holds BMP_LOCK. Do not acquire a
++ * buffer already claimed by another ML feature. */
++int studio_front_take(void)
++{
++    uint32_t flags = cli();
++    if (!WINSYS_BMP_DIRTY_BIT_NEG)
++    {
++        canon_front_set(1);
++        studio_front_owner = 1;
++    }
++    int result = studio_front_owner;
++    sei(flags);
++    return result;
++}
++
++/* Explicit transfer from the closing ML menu, never a general takeover.
++ * The caller holds BMP_LOCK and verified that ShootOlcApp is idle.
++ * SetGUIRequestMode can reset the flag, including when leaving ML. */
++int studio_front_adopt(void)
++{
++    extern int studio_menu_handoff(void);
++    if (!studio_menu_handoff()) return 0;
++    uint32_t flags = cli();
++    int state = WINSYS_BMP_DIRTY_BIT_NEG;
++    int ok = !studio_front_owner && (state == 0 || state == 1);
++    if (ok)
++    {
++        if (!state) canon_front_set(1);
++        studio_front_owner = 1;
++    }
++    sei(flags);
++    return ok;
++}
++
++/* Canon can reset the front-buffer flag while updating shooting status.
++ * Never acquire on behalf of the GUI thread. Only repair our own hold,
++ * in the same still-idle dialog, without touching a menu-owned buffer. */
++int studio_front_repair(void)
++{
++    uint32_t flags = cli();
++    int ok = studio_front_owner && !WINSYS_BMP_DIRTY_BIT_NEG;
++    if (ok) canon_front_set(1);
++    sei(flags);
++    return ok;
++}
++
++int studio_front_held(void)
++{
++    return studio_front_owner && WINSYS_BMP_DIRTY_BIT_NEG;
++}
++
++int studio_front_drop(void)
++{
++    uint32_t flags = cli();
++    int was_owner = studio_front_owner;
++    if (was_owner)
++    {
++        studio_front_owner = 0;
++        if (WINSYS_BMP_DIRTY_BIT_NEG == 1) canon_front_set(0);
++    }
++    sei(flags);
++    return was_owner;
++}
++#endif
++
+ void canon_gui_disable_front_buffer()
+ {
+ #ifndef CONFIG_5DC
+ BMP_LOCK(
++    #ifdef CONFIG_700D_115
++    studio_front_owner = 0;
++    if (!WINSYS_BMP_DIRTY_BIT_NEG) canon_front_set(1);
++    #else
+     if (WINSYS_BMP_DIRTY_BIT_NEG == 0)
+     {
+         WINSYS_BMP_DIRTY_BIT_NEG = 1;
+     }
++    #endif
+ )
+ #endif
+ }
+@@ -57,9 +138,16 @@
+ {
+ #ifndef CONFIG_5DC
+ BMP_LOCK(
++    #ifdef CONFIG_700D_115
++    studio_front_owner = 0;
++    #endif
+     if (WINSYS_BMP_DIRTY_BIT_NEG)
+     {
++        #ifdef CONFIG_700D_115
++        canon_front_set(0);
++        #else
+         WINSYS_BMP_DIRTY_BIT_NEG = 0;
++        #endif
+         if (also_redraw) redraw();
+     }
+ )
+--- a/src/fio-ml.c
++++ b/src/fio-ml.c
+@@ -295,6 +295,8 @@
+ PROP_HANDLER(PROP_FILE_NUMBER_B)
+ {
+     available_cards[CARD_B].file_number = buf[0];
++    extern void studio_lab_number(unsigned,unsigned);
++    studio_lab_number(buf[0],available_cards[CARD_B].folder_number);
+ }
+ 
+ PROP_HANDLER(PROP_FILE_NUMBER_C)
+--- a/src/flexinfo.c
++++ b/src/flexinfo.c
+@@ -89,7 +89,8 @@
+     Q: do we put raw X/Y positions here or keep them im consts.h?
+  */
+  
+-info_elem_t info_config_dynamic[FLEXINFO_DYNAMIC_ENTRIES];
++#include "mem.h"
++static info_elem_t *info_config_dynamic;
+ 
+ 
+ info_elem_t info_config_liveview[] =
+@@ -2516,7 +2517,7 @@
+         //~ bmp_idle_copy(0,1);
+         //~ bmp_draw_to_idle(1);
+         info_print_config(info_config);
+-        info_print_config(info_config_dynamic);
++        if (info_config_dynamic) info_print_config(info_config_dynamic);
+         //~ bmp_draw_to_idle(0);
+         //~ bmp_idle_copy(1,0);
+     )
+@@ -3259,6 +3260,21 @@
+         info_config_liveview[pos].hdr.config_pos = pos;
+     }
+     
++#ifdef FLEXINFO_DEVELOPER_MENU
++    menu_add( "Prefs", info_menus, COUNT(info_menus) );
++#endif
++#ifdef FLEXINFO_XML_CONFIG
++    info_load_config(FLEXINFO_DEFAULT_FILENAME);
++#endif
++}
++
++static int studio_flex_list(void)
++{
++    if (info_config_dynamic) return 1;
++    size_t bytes=sizeof(info_elem_t)*FLEXINFO_DYNAMIC_ENTRIES;
++    info_config_dynamic=__mem_malloc(bytes,MEM_LAB_PIN,__FILE__,__LINE__);
++    if (!info_config_dynamic) return 0;
++    memset(info_config_dynamic,0,bytes);
+     /* init dynamic list */
+     for(int pos = 0; pos < FLEXINFO_DYNAMIC_ENTRIES; pos++)
+     {
+@@ -3274,13 +3290,7 @@
+     info_config_dynamic[2].hdr.status = INFO_STATUS_USED;
+ 
+ 
+-#ifdef FLEXINFO_DEVELOPER_MENU    
+-    menu_add( "Prefs", info_menus, COUNT(info_menus) );
+-#endif
+-
+-#ifdef FLEXINFO_XML_CONFIG
+-    info_load_config(FLEXINFO_DEFAULT_FILENAME);
+-#endif
++    return 1;
+ }
+ 
+ 
+@@ -3289,6 +3299,11 @@
+     info_elem_t *item = NULL;
+     
+     take_semaphore(info_sem, 0);
++    if (!studio_flex_list())
++    {
++        give_semaphore(info_sem);
++        return NULL;
++    }
+     for(int pos = 1; pos < FLEXINFO_DYNAMIC_ENTRIES - 2; pos++)
+     {
+         if(info_config_dynamic[pos].hdr.status == INFO_STATUS_FREE)
+--- a/src/gui-common.c
++++ b/src/gui-common.c
+@@ -194,7 +194,7 @@
+     return 1;
+ }
+ 
+-static int pre_shutdown_requested = 0; // used for preventing wakeup from paused LiveView at shutdown (causes race condition with Canon code and crashes)
++static volatile int pre_shutdown_requested = 0; // used for preventing wakeup from paused LiveView at shutdown (causes race condition with Canon code and crashes)
+ 
+ void reset_pre_shutdown_flag_step() // called every second
+ {
+@@ -450,6 +450,15 @@
+ int handle_module_keys(struct event * event) __attribute__((weak,alias("null_event_handler")));
+ int handle_flexinfo_keys(struct event * event) __attribute__((weak,alias("null_event_handler")));
+ 
++extern int studio_film_lv_active(void);
++extern int studio_film_lv_key(struct event *event);
++#include "studio_input.inc"
++int studio_film_powering_off(void)
++{
++    extern volatile unsigned studio_lab_shutdown_kind;
++    return ml_shutdown_requested || pre_shutdown_requested || studio_lab_shutdown_kind>=2;
++}
++
+ int handle_common_events_by_feature(struct event * event)
+ {
+     // common to most cameras
+@@ -465,6 +474,12 @@
+         event->param == GMT_GUICMD_LOCK_OFF)
+     {
+         pre_shutdown_requested = 4;
++        #ifdef CONFIG_700D_115
++        extern void studio_lab_quiesce(unsigned kind);
++        extern void studio_dashboard_suspend(void);
++        studio_lab_quiesce(1);
++        studio_dashboard_suspend();
++        #endif
+         info_led_on(); _card_led_on();
+         return 1;
+     }
+@@ -489,6 +504,11 @@
+     if (event->param != GMT_OLC_INFO_CHANGED)
+         last_time_active = get_seconds_clock();
+ 
++    #ifdef CONFIG_700D_115
++    int disposition=studio_route_key(event);
++    if (disposition!=ST_KEY_CONTINUE) return disposition;
++    #endif
++
+     /* convert Q replacement events into BGMT_Q */
+     if (handle_Q_button_equiv(event) == 0) return 0;
+ 
+--- a/src/gui.c
++++ b/src/gui.c
+@@ -164,9 +164,22 @@
+             continue;
+         }
+ 
++        #ifdef CONFIG_700D_115
++        int olc_event = event->type == 0 && event->param == GMT_OLC_INFO_CHANGED;
++        #endif
+         void(*f)(struct event *) = funcs[index];
+         if (f != NULL)
+             f(event);
++
++        #ifdef CONFIG_700D_115
++        /* A status key can legitimately open a Canon control or warning. */
++        extern void studio_dashboard_check_dialog(void);
++        studio_dashboard_check_dialog();
++        extern void studio_dashboard_changed(void);
++        if (olc_event) studio_dashboard_changed();
++        extern void studio_host_changed(void);
++        studio_host_changed();
++        #endif
+     }
+ }
+ 
+--- a/src/lens.c
++++ b/src/lens.c
+@@ -1495,23 +1495,42 @@
+ RAWVAL_FUNC(shutter)
+ RAWVAL_FUNC(aperture)
+ 
++#ifdef CONFIG_700D_115
++extern void studio_dashboard_changed(void);
++#endif
++
+ static void lensinfo_set_iso(int raw)
+ {
++    #ifdef CONFIG_700D_115
++    int old = lens_info.raw_iso;
++    #endif
+     lens_info.raw_iso = raw;
+     lens_info.iso = RAW2VALUE(iso, raw);
++    #ifdef CONFIG_700D_115
++    if (old != lens_info.raw_iso) studio_dashboard_changed();
++    #endif
+     update_stuff();
+ }
+ 
+ static void lensinfo_set_shutter(int raw)
+ {
++    #ifdef CONFIG_700D_115
++    int old = lens_info.raw_shutter;
++    #endif
+     //~ bmp_printf(FONT_MED, 600, 100, "liss %d %d ", raw, caller);
+     lens_info.raw_shutter = raw;
+     lens_info.shutter = RAW2VALUE(shutter, raw);
++    #ifdef CONFIG_700D_115
++    if (old != lens_info.raw_shutter) studio_dashboard_changed();
++    #endif
+     update_stuff();
+ }
+ 
+ static void lensinfo_set_aperture(int raw)
+ {
++    #ifdef CONFIG_700D_115
++    int old = lens_info.raw_aperture;
++    #endif
+     if (raw)
+     {
+         if (lens_info.raw_aperture_min && lens_info.raw_aperture_max)
+@@ -1524,6 +1543,9 @@
+         lens_info.aperture = lens_info.raw_aperture = 0;
+     }
+     //~ BMP_LOCK( lens_info.aperture = (int)roundf(10.0 * sqrtf(powf(2.0, (raw-8.0)/8.0))); )
++    #ifdef CONFIG_700D_115
++    if (old != lens_info.raw_aperture) studio_dashboard_changed();
++    #endif
+     update_stuff();
+ }
+ 
+@@ -2028,6 +2050,16 @@
+ {
+     const uint32_t state = *(uint32_t*) buf;
+     lens_info.job_state = state;
++    extern void studio_lab_job(unsigned);
++    studio_lab_job(state);
++    #ifdef CONFIG_700D_115
++    if (state)
++    {
++        /* Return the LCD to Canon even if shoot_task is busy taking a photo. */
++        extern void studio_dashboard_capture(void);
++        studio_dashboard_capture();
++    }
++    #endif
+     
+     if (max_job_state == 0 && state != 0)
+         max_job_state = state;
+--- a/src/mem.c
++++ b/src/mem.c
+@@ -120,6 +120,8 @@
+     return size;
+ }
+ 
++int studio_lab_max_region(void) {return GetMaxRegionForAllocateMemory();}
++
+ int GetFreeMemForMalloc()
+ {
+     struct malloc_status *m_status = (struct malloc_status *)MALLOC_STRUCT_ADDR;
+@@ -646,6 +648,14 @@
+     }
+ }
+ 
++/* Serialized by mem_sem. Use existing metadata so no allocation
++ * gains a private prefix and the original DMA alignment is unchanged. */
++#define ST_TRACKED (MEM_LAB|MEM_LAB_PIN|MEM_LAB_CODE)
++volatile unsigned studio_rt_peak,studio_rt_denied;
++static unsigned rt_used;
++/* Updated under the existing allocator semaphore, including direct free(). */
++volatile unsigned studio_rt_live_bytes,studio_rt_spare_bytes;
++#include "studio_memory.h"
+ static void *memcheck_malloc(unsigned int len, const char *file, unsigned int line,
+                              int allocator_index, unsigned int flags)
+ {
+@@ -698,6 +708,12 @@
+     /* keep track of allocated memory and update history */
+     allocators[allocator_index].num_blocks++;
+     allocators[allocator_index].mem_used += len + 2 * MEM_SEC_ZONE;
++    if (flags&ST_TRACKED)
++    {
++        rt_used+=len;
++        studio_account_memory(allocator_index,len,1);
++        studio_rt_peak=MAX(studio_rt_peak,rt_used);
++    }
+     alloc_total += len;
+     alloc_total_with_memcheck += len + 2 * MEM_SEC_ZONE;
+     alloc_total_peak_with_memcheck = MAX(alloc_total_peak_with_memcheck, alloc_total_with_memcheck);
+@@ -725,6 +741,11 @@
+     int len = ((struct memcheck_hdr *)ptr)->length;
+     allocators[allocator_index].num_blocks--;
+     allocators[allocator_index].mem_used -= (len + 2 * MEM_SEC_ZONE);
++    if (flags&ST_TRACKED)
++    {
++        rt_used-=len;
++        studio_account_memory(allocator_index,len,0);
++    }
+     alloc_total -= len;
+     alloc_total_with_memcheck -= (len + 2 * MEM_SEC_ZONE);
+     history[history_index] = MIN(alloc_total_with_memcheck / 1024, USHRT_MAX);
+@@ -866,6 +887,35 @@
+     /* note: free space routines may be queried more than once (this can be optimized) */
+     
+     int needs_dma = (flags & MEM_DMA) ? 1 : 0;
++    if (flags & MEM_LAB_CODE)
++    {
++        /* Same reserve as the pinned stream. Never leave executable code
++         * in the shooting pool or SRM after unloading the linker. */
++        if (GetFreeMemForAllocateMemory()>size+1024*1024+2048 &&
++            GetMaxRegionForAllocateMemory()>size+2048) return 1;
++        return -1;
++    }
++    if (flags & MEM_LAB_PIN)
++    {
++        if (!needs_dma && GetFreeMemForMalloc()>size+512*1024) return 0;
++        /* The 700D has a small ordinary heap. Keep Canon headroom even
++         * while the codec state survives a change of GUI mode. */
++        if (GetFreeMemForAllocateMemory()>size+1024*1024+2048 &&
++            GetMaxRegionForAllocateMemory()>size+2048) return 1;
++        return -1;
++    }
++    if (flags & MEM_LAB)
++    {
++        /* No SRM or last-resort allocation. Bound temporary photo buffers for
++         * development. These checks run under the ML allocator semaphore. */
++        if (!needs_dma && size < 256*1024 && GetFreeMemForMalloc() > size + 512*1024)
++            return 0;
++        if (GetFreeMemForAllocateMemory() > size + 1536*1024 + 4096 &&
++            GetMaxRegionForAllocateMemory() > size + 4096) return 1;
++        if (size <= 1048000 && GetFreeMemForMalloc() > 16*1024 &&
++            _shoot_get_free_space()>size+1024) return 2;
++        return -1;
++    }
+     int prefers_tmp = (flags & MEM_TEMPORARY) ? 1 : (flags & MEM_SRM) ? 2 : -1;
+     
+     int a;
+@@ -958,7 +1008,7 @@
+         
+         void* ptr = memcheck_malloc(size, file, line, allocator_index, flags);
+         
+-        if (!ptr && allocators[allocator_index].try_next_allocator)
++        if (!ptr && !(flags & (MEM_LAB|MEM_LAB_PIN|MEM_LAB_CODE)) && allocators[allocator_index].try_next_allocator)
+         {
+             ptr = memcheck_malloc(size, file, line, allocator_index + 1, flags);
+         }
+@@ -969,6 +1019,7 @@
+         
+         if (!ptr)
+         {
++            if (flags&ST_TRACKED) ++studio_rt_denied;
+             /* didn't work? */
+             snprintf(last_error_msg_short, sizeof(last_error_msg_short), "%s(%s,%x)", allocators[allocator_index].name, format_memory_size_and_flags(size, flags));
+             snprintf(last_error_msg, sizeof(last_error_msg), "%s(%s) failed at %s:%d, %s.", allocators[allocator_index].name, format_memory_size_and_flags(size, flags), file, line, get_current_task_name());
+@@ -987,6 +1038,7 @@
+         return ptr;
+     }
+     
++    if (flags&ST_TRACKED) ++studio_rt_denied;
+     /* could not find an allocator (maybe out of memory?) */
+     snprintf(last_error_msg_short, sizeof(last_error_msg_short), "alloc(%s)", format_memory_size_and_flags(size, flags));
+     snprintf(last_error_msg, sizeof(last_error_msg), "No allocator for %s at %s:%d, %s.", format_memory_size_and_flags(size, flags), file, line, get_current_task_name());
+--- a/src/mem.h
++++ b/src/mem.h
+@@ -76,6 +76,9 @@
+ extern void __mem_free(void *buf);
+ 
+ /* flags */
++#define MEM_LAB_CODE 32 /* resident module text */
++#define MEM_LAB_PIN 16 /* non-photo heap only for resumable streams */
++#define MEM_LAB       8 /* no SRM or relaxed limits */
+ #define MEM_DMA       1 /* require uncacheable (DMA) memory (e.g. for file I/O) */
+ #define MEM_TEMPORARY 2 /* this memory will be freed quickly (e.g. to use shoot_malloc, that must be free when changing some Canon settings) */
+ #define MEM_SRM       4 /* prefer the SRM job memory allocator (take care) */
+--- a/src/menu.c
++++ b/src/menu.c
+@@ -205,6 +205,26 @@
+ //~ #define g_submenu_width 720
+ static int redraw_flood_stop = 0;
+ 
++/* Internal LCD, photo mode only. During the brief return to ShootOlcApp,
++ * defer any queued native redraw until the destination has taken over. */
++static volatile int studio_menu_lcd;
++static volatile int studio_direct_quick;
++static void piggyback_canon_menu(void);
++
++static int studio_shoot_dialog(void)
++{
++    extern thunk ShootOlcApp_handler;
++    return DISPLAY_IS_ON && !lv && !LV_PAUSED && !CURRENT_GUI_MODE &&
++           gui_state == GUISTATE_IDLE && !sensor_cleaning && !ml_shutdown_requested &&
++           !EXT_MONITOR_CONNECTED && !lens_info.job_state && !is_movie_mode() &&
++           (intptr_t)get_current_dialog_handler() == (intptr_t)&ShootOlcApp_handler;
++}
++static volatile int studio_menu_returning;
++int studio_menu_handoff(void)
++{
++    return studio_menu_returning;
++}
++
+ #define MENU_REDRAW 1
+ 
+ static int hist_countdown = 3; // histogram is slow, so draw it less often
+@@ -304,6 +324,128 @@
+ }
+ #endif
+ 
++#define ST_QUICK (-19)
++#define ST_FILM (-20)
++#define ST_TOOLS (-21)
++/* 700D.115: the shooting MPU can use the dial itself when GUI mode is
++ * zero. Keep ML's standard live-view dialog behind an otherwise clear
++ * bitmap while browsing. No change to exposure or to Canon key settings. */
++static volatile int studio_preview;
++static volatile int studio_preview_clear;
++static volatile int studio_menu_opening;
++extern int studio_popup_active(void);
++extern void studio_popup_draw(void);
++extern void studio_popup_closed(void);
++extern void studio_popup_native(void);
++extern int studio_popup_cancelled(void);
++int studio_popup_host(void)
++{
++    return menu_shown && !studio_menu_opening && studio_menu_lcd &&
++           !studio_preview && !lv && CURRENT_GUI_MODE == GUIMODE_ML_MENU &&
++           gui_state == GUISTATE_PLAYMENU && DISPLAY_IS_ON && !EXT_MONITOR_CONNECTED;
++}
++
++#ifdef CONFIG_700D_115
++/* Quick is already on the internal LCD. To route the physical dial we
++ * need the Canon host under Film and the Quick theme picker. The 1.1.5 host
++ * presents a clear and then its own menu even with front redraw held.
++ * At just those two flips carry the visible 720x480 into the pending
++ * bitmap. This runs before the swap, never from a timer after it.
++ * No waits, locks, allocations or changes to the display transition. */
++static volatile unsigned studio_film_flips;
++static volatile unsigned studio_pop_exit_flips;
++static uint32_t studio_pop_exit_at;
++static volatile uintptr_t studio_pop_page;
++
++static int studio_pop_returning(void)
++{
++    /* Both swaps happen while the display state machine is between
++     * OFF and ON, including the first ShootOlcApp update. The exact page
++     * pair was captured on entry. Do not power the LCD on or take ownership. */
++    return studio_pop_exit_flips && studio_menu_returning && studio_pop_page &&
++        !menu_shown && !lv && !LV_PAUSED && !EXT_MONITOR_CONNECTED &&
++        !ml_shutdown_requested && !sensor_cleaning && !lens_info.job_state &&
++        !is_movie_mode() && get_ms_clock()-studio_pop_exit_at <= 320U &&
++        (gui_state == GUISTATE_IDLE || gui_state == GUISTATE_PLAYMENU) &&
++        (!CURRENT_GUI_MODE || CURRENT_GUI_MODE == GUIMODE_ML_MENU) &&
++        (((uintptr_t)bmp_vram_raw() ^ studio_pop_page) & ~0x80000u) == 0;
++}
++void studio_film_before_flip(void)
++{
++    if (studio_pop_returning())
++    {
++        --studio_pop_exit_flips;
++        bmp_idle_copy(0,0);
++        return;
++    }
++    unsigned left = studio_film_flips;
++    if (!left || !studio_menu_opening || !studio_menu_lcd || !menu_shown ||
++        studio_preview || lv || LV_PAUSED || EXT_MONITOR_CONNECTED ||
++        !DISPLAY_IS_ON || sensor_cleaning || ml_shutdown_requested ||
++        lens_info.job_state || gui_state != GUISTATE_PLAYMENU ||
++        (CURRENT_GUI_MODE != 0 && CURRENT_GUI_MODE != GUIMODE_MENU) ||
++        !canon_gui_front_buffer_disabled()) return;
++
++    /* The cable flag can lag. Match the LCD crop in BMP_VRAM_START
++     * and skip unexpected or unavailable buffers during a hot-plug. */
++    if (((uintptr_t)bmp_vram_raw() & 0xfff) != 0x100) return;
++    studio_film_flips = left - 1;
++    bmp_idle_copy(0, 0);
++}
++#endif
++
++/* No drawing or locks in the GUI task. Re-queue the first composite as
++ * soon as the host has repainted, without waiting for the next timer tick. */
++static void rt_observe(void);
++void studio_host_changed(void)
++{
++    rt_observe();
++    if (studio_direct_quick && menu_shown && !studio_shoot_dialog())
++        menu_redraw();
++    if (studio_menu_opening && studio_menu_lcd && menu_shown && !studio_preview &&
++        CURRENT_GUI_MODE == GUIMODE_ML_MENU && !canon_gui_front_buffer_disabled())
++        menu_redraw();
++}
++
++static int studio_preview_enter(void)
++{
++    if (studio_preview || !gui_sem || !DISPLAY_IS_ON || !LV_NON_PAUSED ||
++        EXT_MONITOR_CONNECTED || RECORDING || is_movie_mode() || sensor_cleaning ||
++        ml_shutdown_requested || menu_redraw_blocked) return 0;
++    if (menu_shown && CURRENT_GUI_MODE != GUIMODE_ML_MENU) return 0;
++    if (!menu_shown && (gui_state != GUISTATE_IDLE || CURRENT_GUI_MODE > 3)) return 0;
++    studio_preview_clear = 1;
++    studio_preview = 1;
++    if (!menu_shown) gui_open_menu();
++    return 1;
++}
++
++static int studio_preview_ready(void)
++{
++    return studio_preview == 1 && menu_shown && !studio_menu_opening &&
++           CURRENT_GUI_MODE == GUIMODE_ML_MENU && gui_state != GUISTATE_MENUDISP &&
++           DISPLAY_IS_ON && LV_NON_PAUSED && !EXT_MONITOR_CONNECTED &&
++           !is_movie_mode() && !RECORDING && !sensor_cleaning && !ml_shutdown_requested;
++}
++
++static void studio_preview_leave(void)
++{
++    if (studio_preview == 1)
++    {
++        studio_preview = 2;
++        if (menu_shown) gui_stop_menu();
++    }
++}
++
++#include "studio_runtime.h"
++#include "film.inc"
++#include "lab.inc"
++#include "runtime.inc"
++#include "monitor.inc"
++static CONFIG_INT("studio.rolls",studio_rolls,1);
++#include "studio_tools.inc"
++#include "zh_menu.inc"
++
+ static MENU_SELECT_FUNC(customize_toggle)
+ {
+     customize_mode = !customize_mode;
+@@ -377,64 +519,9 @@
+ */
+ 
+ /* todo: use dynamic entries, like in file_man */
+-static struct menu_entry mod_menu_placeholders[] = {
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-
+-#ifndef CONFIG_LOW_MEM_CAM
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-    MY_MENU_ENTRY
+-#endif
+-};
++static struct menu_entry *mod_menu_placeholders;
++static const struct menu_entry mod_first[] = { MY_MENU_ENTRY };
++enum { ST_MODIFIED_ROWS=50 };
+ 
+ void customize_menu_init()
+ {
+@@ -446,7 +533,15 @@
+     my_menu->no_name_lookup = 1;
+     
+     mod_menu = menu_find_by_name(MOD_MENU_NAME, ICON_ML_MODIFIED);
+-    menu_add(MOD_MENU_NAME, mod_menu_placeholders, COUNT(mod_menu_placeholders));
++
++    unsigned size=ST_MODIFIED_ROWS*sizeof(*mod_menu_placeholders);
++    mod_menu_placeholders=__mem_malloc(size,MEM_LAB_PIN,__FILE__,__LINE__);
++    if (!mod_menu_placeholders) mod_menu_placeholders=malloc(size);
++    if (mod_menu_placeholders)
++    {
++        for (unsigned i=0;i<ST_MODIFIED_ROWS;i++) mod_menu_placeholders[i]=mod_first[0];
++        menu_add(MOD_MENU_NAME,mod_menu_placeholders,ST_MODIFIED_ROWS);
++    }
+     mod_menu->no_name_lookup = 1;
+ }
+ 
+@@ -2743,10 +2838,13 @@
+         /* in My Menu and Recent menu, we will include the submenu name in the original entry */
+         if (my_menu->selected)// || mru_menu->selected)
+         {
++            const char *parent_name = rbf_translate(entry->parent_menu->name);
++            const char *display_name = rbf_translate(info->name);
++
+             /* how much space we have to print our stuff? (we got some extra because of the smaller font) */
+             int max_len = w;
+-            int current_len = bmp_string_width(fnt, info->name);
+-            int extra_len = bmp_strlen_clipped(fnt, entry->parent_menu->name, max_len - current_len - 50);
++            int current_len = bmp_string_width(fnt, display_name);
++            int extra_len = bmp_strlen_clipped(fnt, parent_name, max_len - current_len - 50);
+ 
+             /* try to modify the name to show where it's coming from */
+             char new_name[100];
+@@ -2756,12 +2854,12 @@
+             {
+                 /* we have some space to show the menu where the original entry is coming from */
+                 /* (or at least some part of it) */
+-                snprintf(new_name, MIN(extra_len + 1, sizeof(new_name)), "%s", entry->parent_menu->name);
++                snprintf(new_name, MIN(extra_len + 1, sizeof(new_name)), "%s", parent_name);
+                 STR_APPEND(new_name, " - ");
+             }
+ 
+             /* print the original name */
+-            STR_APPEND(new_name, "%s", info->name);
++            STR_APPEND(new_name, "%s", display_name);
+ 
+             /* if it's too long, add some dots */
+             if ((int)strlen(new_name) > max_len)
+@@ -2773,7 +2871,7 @@
+             bmp_printf(
+                 fnt,
+                 x, y + y_font_offset,
+-                new_name
++                "%s", new_name
+             );
+             
+             /* don't indent */
+@@ -2787,7 +2885,7 @@
+     bmp_printf(
+         fnt,
+         x + x_font_offset, y + y_font_offset,
+-        info->name
++        "%s", info->name
+     );
+ 
+ skip_name:
+@@ -3048,7 +3146,7 @@
+         );
+     }
+ 
+-    if (!CURRENT_GUI_MODE)
++    if (!CURRENT_GUI_MODE && !studio_direct_quick)
+     {
+         // we can't use the scrollwheel
+         // and you need to be careful because you will change shooting settings while recording!
+@@ -3175,6 +3273,9 @@
+ 
+ static int mod_menu_select_func(struct menu_entry * entry)
+ {
++    /* The Modified tab should list the Prefs setting only once. */
++    if (entry->priv == &studio_dash_theme && entry->parent_menu->icon == ST_QUICK)
++        return 0;
+     if (config_var_was_changed(entry->priv))
+         return 1;
+     
+@@ -3410,10 +3511,11 @@
+ 
+ static int mod_menu_rebuild()
+ {
++    if (!mod_menu_placeholders) return 0;
+     if (customize_mode)
+     {
+         /* clear this menu during customizations */
+-        return dyn_menu_rebuild(mod_menu, (void*) ret_0, mod_menu_placeholders, COUNT(mod_menu_placeholders), DYN_MENU_EXPAND_ONLY_ACTIVE_SUBMENUS);
++        return dyn_menu_rebuild(mod_menu, (void*) ret_0, mod_menu_placeholders, ST_MODIFIED_ROWS, DYN_MENU_EXPAND_ONLY_ACTIVE_SUBMENUS);
+     }
+ 
+     mod_menu_dirty = 0;
+@@ -3426,7 +3528,7 @@
+         mod_menu_selected_entry = entry_find_by_name(mod_menu_selected_entry->parent_menu->name, mod_menu_selected_entry->name);
+     }
+     
+-    int ok = dyn_menu_rebuild(mod_menu, mod_menu_select_func, mod_menu_placeholders, COUNT(mod_menu_placeholders), DYN_MENU_EXPAND_ONLY_ACTIVE_SUBMENUS);
++    int ok = dyn_menu_rebuild(mod_menu, mod_menu_select_func, mod_menu_placeholders, ST_MODIFIED_ROWS, DYN_MENU_EXPAND_ONLY_ACTIVE_SUBMENUS);
+     
+     /* make sure the selection doesn't move because of updating */
+     if (mod_menu->selected && mod_menu_selected_entry)
+@@ -3580,9 +3682,23 @@
+ static char* junkie_get_shortname(struct menu_display_info * info, int fnt, int maxlen)
+ {
+     static char tmp[30];
+-    static char sname[20];
++    static char sname[MENU_MAX_HELP_LEN];
+     memset(sname, 0, sizeof(sname));
+ 
++    const char *source = info->short_name[0] ? info->short_name : info->name;
++    const char *translated = rbf_translate(source);
++    if (translated == source && info->short_name[0])
++    {
++        source = info->name;
++        translated = rbf_translate(source);
++    }
++    if (translated != source)
++    {
++        int bytes = bmp_strlen_clipped(fnt, translated, maxlen);
++        snprintf(sname, MIN(bytes + 1, sizeof(sname)), "%s", translated);
++        return sname;
++    }
++
+     if (info->short_name[0])
+     {
+         snprintf(tmp, sizeof(tmp), "%s", info->short_name);
+@@ -3632,9 +3748,23 @@
+ static char* junkie_get_shortvalue(struct menu_display_info * info, int fnt, int maxlen)
+ {
+     static char tmp[30];
+-    static char svalue[20];
++    static char svalue[MENU_MAX_HELP_LEN];
+     memset(svalue, 0, sizeof(svalue));
+ 
++    const char *source = info->short_value[0] ? info->short_value : info->value;
++    const char *translated = rbf_translate(source);
++    if (translated == source && info->short_value[0])
++    {
++        source = info->value;
++        translated = rbf_translate(source);
++    }
++    if (translated != source)
++    {
++        int bytes = bmp_strlen_clipped(fnt, translated, maxlen);
++        snprintf(svalue, MIN(bytes + 1, sizeof(svalue)), "%s", translated);
++        return svalue;
++    }
++
+     if (info->short_value[0])
+     {
+         snprintf(tmp, sizeof(tmp), "%s", info->short_value);
+@@ -3682,7 +3812,7 @@
+         int char_width = fontspec_font(fnt)->width;
+         if (maxlen - len >= char_width * 4) // still plenty of space? try to print part of name too
+         {
+-            static char nv[30];
++            static char nv[MENU_MAX_HELP_LEN];
+             char* sname = junkie_get_shortname(info, fnt, maxlen - len - bmp_string_width(fnt, " "));
+             if (bmp_string_width(fnt, sname) >= char_width * 2)
+             {
+@@ -4009,6 +4139,9 @@
+     }
+ }
+ 
++#include "shelf_keys.inc"
++#include "studio_ui.inc"
++#include "reclaim.inc"
+ static EXCLUDES(menu_sem)
+ void menus_display(
+     struct menu *       menu,
+@@ -4066,6 +4199,12 @@
+     // will override them only if rack focus items are selected
+     reset_override_zoom_buttons();
+ 
++    if (studio_draw_menus(submenu))
++    {
++        give_semaphore(menu_sem);
++        return;
++    }
++
+     // how many tabs should we display? we should know in order to adjust the spacing between them
+     // keep the conditions in sync with the next loop
+     int num_tabs = 0;
+@@ -4409,6 +4548,20 @@
+         return;
+     }
+ 
++    if (mode==2 && studio_style && menu->icon==ST_FILM &&
++        entry->select==studio_film_select && !junkie_mode && !customize_mode &&
++        !menu_lv_transparent_mode && !edit_mode)
++    {
++        shelf_reset();
++        studio_rolls=!studio_rolls;
++        config_dirty=1;
++        menu_redraw();
++        return;
++    }
++    /* Scrolling a control dial must never apply a film recipe. */
++    if (mode != 3 && (entry->select == studio_film_select || entry->select == studio_jump))
++        return;
++
+     /* note: entry->select() can delete itself (see e.g. file_man) */
+     /* we must be careful to prevent using entry if this happened */
+     /* fixme: better solution? */
+@@ -4723,10 +4876,30 @@
+ 
+ CONFIG_INT("menu.upside.down", menu_upside_down, 0);
+ 
++#ifdef FEATURE_COLOR_SCHEME
++static void studio_menu_accents(void)
++{
++    alter_bitmap_palette_entry(COLOR_DARK_GREEN1_MOD, COLOR_GREEN1, 100, 100);
++    alter_bitmap_palette_entry(COLOR_DARK_GREEN2_MOD, COLOR_GREEN1, 200, 200);
++    alter_bitmap_palette_entry(COLOR_DARK_ORANGE_MOD,   COLOR_ORANGE, 160, 160);
++    alter_bitmap_palette_entry(COLOR_DARK_CYAN1_MOD,   COLOR_CYAN, 60, 60);
++    alter_bitmap_palette_entry(COLOR_DARK_CYAN2_MOD,   COLOR_CYAN, 128, 128);
++}
++#endif
++
+ static void
+ menu_redraw_do()
+ {
++    if (studio_preview) return;
++    if (studio_menu_opening && studio_menu_lcd && !canon_gui_front_buffer_disabled())
++        canon_gui_disable_front_buffer(0);
+     menu_damage = 0;
++    if (studio_popup_active()) { studio_popup_draw(); return; }
++    int rt_internal=studio_menu_lcd && !lv && !EXT_MONITOR_CONNECTED;
++    unsigned rt_epoch=studio_rt_epoch, rt_flips=studio_rt_flips;
++    uint8_t *rt_page=rt_internal ? bmp_vram_raw() : 0;
++    if (rt_internal && studio_rt_can(ST_RT_MENU) && !canon_gui_front_buffer_disabled())
++        canon_gui_disable_front_buffer();
+     //~ g_submenu_width = 720;
+ 
+     if (!DISPLAY_IS_ON)
+@@ -4791,7 +4964,7 @@
+ 
+         if (!menu_lv_transparent_mode && !SUBMENU_OR_EDIT && !junkie_mode)
+         {
+-            if (is_menu_active("Help"))
++            if (!studio_style && is_menu_active("Help"))
+                 menu_show_version();
+         }
+         
+@@ -4814,7 +4987,14 @@
+             // copy image to main buffer
+             bmp_draw_to_idle(0);
+ 
+-            if (menu_redraw_cancel)
++            if (rt_internal && !studio_rt_commit(ST_RT_MENU,rt_epoch,rt_flips,rt_page))
++            {
++                if (menu_shown && studio_rt_can(ST_RT_MENU) &&
++                    (rt_epoch!=studio_rt_epoch || rt_flips!=studio_rt_flips ||
++                     !canon_gui_front_buffer_disabled())) menu_redraw();
++                return;
++            }
++            if (menu_redraw_cancel || !menu_shown || studio_preview)
+             {
+                 /* maybe next time */
+                 menu_redraw_cancel = 0;
+@@ -4842,8 +5022,12 @@
+                 {
+                     if (menu_upside_down)
+                         bmp_flip(bmp_vram(), bmp_vram_idle(), 0);
+-                    else
+-                        bmp_idle_copy(1,0);
++                    else if (!rt_internal) bmp_idle_copy(1,0);
++                    else if (!studio_rt_menu_copy(rt_epoch,rt_flips,rt_page))
++                    {
++                        if (menu_shown && studio_rt_can(ST_RT_MENU)) menu_redraw();
++                        return;
++                    }
+                 }
+             }
+             //~ bmp_idle_clear();
+@@ -4858,13 +5042,9 @@
+     if (!bmp_color_scheme)
+     {
+         // adjust some colors for better contrast
+-        alter_bitmap_palette_entry(COLOR_DARK_GREEN1_MOD, COLOR_GREEN1, 100, 100);
+-        alter_bitmap_palette_entry(COLOR_DARK_GREEN2_MOD, COLOR_GREEN1, 200, 200);
++        studio_menu_accents();
+         alter_bitmap_palette_entry(COLOR_GREEN2, COLOR_GREEN2, 300, 256);
+         //~ alter_bitmap_palette_entry(COLOR_ORANGE, COLOR_ORANGE, 160, 160);
+-        alter_bitmap_palette_entry(COLOR_DARK_ORANGE_MOD,   COLOR_ORANGE, 160, 160);
+-        alter_bitmap_palette_entry(COLOR_DARK_CYAN1_MOD,   COLOR_CYAN, 60, 60);
+-        alter_bitmap_palette_entry(COLOR_DARK_CYAN2_MOD,   COLOR_CYAN, 128, 128);
+         // alter_bitmap_palette_entry(COLOR_DARK_YELLOW_MOD,   COLOR_YELLOW, 128, 128);
+ 
+         if (RECORDING)
+@@ -4897,6 +5077,46 @@
+ 
+ static int menu_ensure_canon_dialog()
+ {
++    /* Show Quick directly over the shooting screen. Obtain the host
++     * dialog for physical dial input before editing or changing tabs. */
++    if (studio_direct_quick)
++    {
++        if (!studio_shoot_dialog()) return 0;
++        struct menu *top = get_selected_toplevel_menu();
++        if (top && top->icon == ST_QUICK && !SUBMENU_OR_EDIT && !menu_help_active &&
++            !customize_mode && !junkie_mode)
++        {
++            if (!canon_gui_front_buffer_disabled()) canon_gui_disable_front_buffer(0);
++            return 1;
++        }
++        if (!menu_shown) return 0;
++        studio_menu_opening = 1;
++        studio_direct_quick = 0;
++#ifdef CONFIG_700D_115
++        /* The Quick theme picker also needs an uninterrupted transition
++         * from direct display to the dial-enabled host. */
++        struct menu_entry *choice = top && top->icon == ST_QUICK && edit_mode
++            ? get_selected_menu_entry(top) : NULL;
++        int theme = choice && choice->priv == &studio_dash_theme;
++        studio_film_flips = (theme || (top && top->icon == ST_FILM)) ? 2 : 0;
++#endif
++        piggyback_canon_menu();
++#ifdef CONFIG_700D_115
++        studio_film_flips = 0;
++#ifdef FEATURE_COLOR_SCHEME
++        /* Canon resets these palette slots during the handoff. The usual
++         * end-of-render update is too late for the first roll's leader. */
++        if (top && top->icon == ST_FILM && !bmp_color_scheme &&
++            menu_shown && !ml_shutdown_requested && !lv &&
++            !EXT_MONITOR_CONNECTED && MENU_MODE)
++        {
++            studio_menu_accents();
++        }
++#endif
++#endif
++        studio_menu_opening = 0;
++        if (!menu_shown) return 0;
++    }
+ #ifndef CONFIG_VXWORKS
+     if (CURRENT_GUI_MODE != GUIMODE_ML_MENU && CURRENT_GUI_MODE != GUIMODE_PLAY)
+     {
+@@ -4973,6 +5193,9 @@
+             
+             if (!menu_redraw_blocked)
+             {
++                studio_menu_art();
++                if (!menu_shown || ml_shutdown_requested) continue;
++                if (get_halfshutter_pressed()) { gui_stop_menu(); continue; }
+                 menu_redraw_do();
+             }
+         }
+@@ -5152,11 +5375,15 @@
+ int
+ handle_ml_menu_keys(struct event * event) 
+ {
++    if (studio_popup_active()) return 1;
+     if (menu_shown || arrow_keys_shortcuts_active())
+         handle_ml_menu_keyrepeat(event);
+ 
+     if (!menu_shown)
+         return 1;
++    /* The preview worker handles navigation before ML dispatch. A key
++     * that cancels preview must never activate a hidden menu entry. */
++    if (studio_preview) return 1;
+     if (!DISPLAY_IS_ON)
+     {
+         if (event->param != BGMT_PRESS_HALFSHUTTER)
+@@ -5208,7 +5435,38 @@
+ 
+     int menu_needs_full_redraw = 0; // if true, do not allow quick redraws
+     
+-    switch( button_code )
++    if ((button_code==BGMT_PRESS_ZOOM_IN || button_code==BGMT_PRESS_ZOOM_OUT) &&
++        !IS_FAKE(event) && menu && menu->icon==ST_FILM && studio_style &&
++        !customize_mode && !junkie_mode && !SUBMENU_OR_EDIT &&
++        !menu_lv_transparent_mode && !menu_help_active)
++    {
++        struct menu_entry *e=get_selected_menu_entry(menu);
++        if (e && e->select==studio_film_select && (uintptr_t)e->priv)
++        {
++            lab_key((unsigned)(uintptr_t)e->priv,button_code==BGMT_PRESS_ZOOM_IN);
++            return 0;
++        }
++    }
++    if (button_code == BGMT_INFO && !IS_FAKE(event) && menu &&
++        menu->icon == ST_FILM && studio_style && !customize_mode && !junkie_mode &&
++        !SUBMENU_OR_EDIT && !menu_lv_transparent_mode && !menu_help_active)
++    {
++        struct menu_entry *e = get_selected_menu_entry(menu);
++        if (studio_film_busy || (e && e->select == studio_film_select &&
++            studio_slot_next((int)(uintptr_t)e->priv))) return 0;
++    }
++    if (button_code == BGMT_PLAY && !IS_FAKE(event) && menu &&
++        menu->icon == ST_FILM && studio_style && !customize_mode && !junkie_mode &&
++        !SUBMENU_OR_EDIT && !menu_lv_transparent_mode && !menu_help_active &&
++        studio_film_lv_from_menu(get_selected_menu_entry(menu)))
++        return 0;
++
++    if (shelf_handle_key(menu, button_code, roll_data != NULL))
++    {
++        menu_damage = 1;
++        menu_needs_full_redraw = 1;
++    }
++    else switch( button_code )
+     {
+     case BGMT_MENU:
+     {
+@@ -5500,6 +5758,9 @@
+     DryosDebugMsg(0, 15, "created gui_sem in menu_init()");
+     menu_redraw_sem = create_named_semaphore("menu_r", SEM_CREATE_UNLOCKED);
+ 
++    menu_find_by_name("Quick", ST_QUICK);
++    menu_find_by_name("Film", ST_FILM);
++    menu_find_by_name("Tools", ST_TOOLS);
+     menu_find_by_name( "Audio",     ICON_ML_AUDIO   );
+     menu_find_by_name( "Expo",      ICON_ML_EXPO    );
+     menu_find_by_name( "Overlay",   ICON_ML_OVERLAY );
+@@ -5514,6 +5775,14 @@
+     menu_find_by_name( "Debug",     ICON_ML_DEBUG   );
+     menu_find_by_name( "Help",      ICON_ML_INFO    );
+ 
++    menu_add("Prefs", language_menu, COUNT(language_menu));
++
++    menu_add("Prefs", studio_preferences, COUNT(studio_preferences));
++    menu_add("Quick", studio_shortcuts, COUNT(studio_shortcuts));
++    menu_add("Film", studio_film_menu, COUNT(studio_film_menu));
++    menu_add("Tools", studio_tools, COUNT(studio_tools));
++    menu_add("Debug", studio_perf, COUNT(studio_perf));
++
+     struct menu *m = menu_find_by_name( "Modules", 0 );
+     ASSERT(m);
+     m->split_pos = -11;
+@@ -5619,6 +5888,25 @@
+     NotifyBoxHide();
+     if (new_gui_mode != (int)CURRENT_GUI_MODE) 
+     { 
++        if (studio_menu_lcd)
++        {
++            /* Retain ownership of the bitmap while Canon
++             * opens the host dialog. The stock flood task re-enables the
++             * native front buffer five times, exposing the Canon tabs. */
++            redraw_flood_stop = 0;
++            SetGUIRequestMode(new_gui_mode);
++            for (int i = 0; i < 30 && !ml_shutdown_requested; ++i)
++            {
++                if (CURRENT_GUI_MODE == new_gui_mode)
++                {
++                    if (!canon_gui_front_buffer_disabled() || i >= 4) break;
++                }
++                msleep(10);
++            }
++            canon_gui_disable_front_buffer(0);
++            redraw_flood_stop = 1;
++            return;
++        }
+         start_redraw_flood();
+         if (lv) bmp_off(); // mask out the underlying Canon menu :)
+         SetGUIRequestMode(new_gui_mode); msleep(200); 
+@@ -5653,6 +5941,20 @@
+ 
+     DryosDebugMsg(0, 15, "in menu_open");
+     
++    if (studio_preview == 2)
++    {
++        studio_preview = 0;
++        return;
++    }
++    studio_menu_opening = 1;
++    if (!studio_popup_active() && !studio_preview && studio_home && !junkie_mode)
++    {
++        menu_first_by_icon = ST_QUICK;
++        select_menu_by_icon(ST_QUICK);
++    }
++
++    studio_art_attempted=0;
++    shelf_reset();
+     // start in my menu, if configured
+     /*
+     if (start_in_my_menu)
+@@ -5676,12 +5978,27 @@
+     customize_mode = 0;
+     menu_help_active = 0;
+     keyrepeat = 0;
++    studio_menu_lcd = DISPLAY_IS_ON && !EXT_MONITOR_CONNECTED && !is_movie_mode() &&
++                      !RECORDING && !LV_PAUSED && !sensor_cleaning && !ml_shutdown_requested &&
++                      gui_state == GUISTATE_IDLE && !CURRENT_GUI_MODE;
++    /* Transfer the dashboard's hold under BMP_LOCK before publishing
++     * menu_shown. The first menu frame is rendered in the idle bitmap. */
++    studio_direct_quick = !studio_popup_active() && studio_menu_lcd && !studio_preview && studio_style &&
++                          studio_home && !junkie_mode && studio_shoot_dialog();
++    if (studio_menu_lcd) canon_gui_disable_front_buffer(0);
+     menu_shown = 1;
++    rt_observe();
+     //~ menu_hidden_should_display_help = 0;
+     if (lv)
+         menu_zebras_mirror_dirty = 1;
+ 
+-    piggyback_canon_menu();
++    if (studio_popup_active())
++    {
++        studio_film_flips = 2;
++        piggyback_canon_menu();
++        studio_film_flips = 0;
++    }
++    else if (!studio_direct_quick) piggyback_canon_menu();
+     canon_gui_disable_front_buffer(0);
+     if (lv && EXT_MONITOR_CONNECTED)
+         clrscr();
+@@ -5689,14 +6006,31 @@
+ #if !defined(CONFIG_XF605)
+     CancelDateTimer();
+ #endif
+-    menu_redraw_full();
++    studio_menu_opening = 0;
++    if (studio_preview == 2 || studio_popup_cancelled()) gui_stop_menu();
++    else if (!studio_preview) menu_redraw_full();
+ }
+ 
+ static void menu_close() 
+ { 
+     if (!menu_shown)
+         return;
++    /* The redraw task may still be acquiring the host after the first
++     * selection. Let that bounded transition finish before releasing it. */
++    for (int i = 0; i < 35 && studio_menu_opening && !ml_shutdown_requested; ++i)
++        msleep(10);
++    int direct = studio_direct_quick;
++    studio_direct_quick = 0;
++    studio_menu_returning = studio_menu_lcd && !lv && studio_dashboard &&
++                            !ml_shutdown_requested && DISPLAY_IS_ON && !EXT_MONITOR_CONNECTED &&
++                            (direct ? studio_shoot_dialog() : CURRENT_GUI_MODE == GUIMODE_ML_MENU) &&
++                            !sensor_cleaning;
+     menu_shown = false;
++    rt_observe();
++    int was_popup = studio_popup_active();
++    if (was_popup) studio_popup_closed();
++    studio_preview = 0;
++    shelf_reset();
+ 
+     customize_mode = 0;
+     update_disp_mode_bits_from_params();
+@@ -5704,7 +6038,40 @@
+     lens_focus_stop();
+     menu_lv_transparent_mode = 0;
+     
+-    close_canon_menu();
++    if (was_popup && studio_menu_returning)
++    {
++        studio_pop_exit_at = get_ms_clock();
++        uintptr_t page = (uintptr_t)bmp_vram_raw();
++        studio_pop_page = (page & 0xfff) == 0x100 ? page : 0;
++        studio_pop_exit_flips = 2;
++    }
++    if (!direct) close_canon_menu();
++    if (was_popup && studio_pop_returning() && !CURRENT_GUI_MODE &&
++        gui_state == GUISTATE_IDLE && !canon_gui_front_buffer_disabled())
++        canon_gui_disable_front_buffer(0);
++    studio_menu_lcd = 0;
++    if (studio_menu_returning)
++    {
++        /* Only wait for the actual shooting screen. Never draw a dashboard
++         * over a native control, photo review, warning or a shutdown. */
++        extern int studio_dashboard_resume(void);
++        int accepted = 0;
++        for (int i = 0; i < 35 && !ml_shutdown_requested && !lv &&
++                 !sensor_cleaning && !lens_info.job_state && !EXT_MONITOR_CONNECTED; ++i)
++        {
++            if (CURRENT_GUI_MODE && CURRENT_GUI_MODE != GUIMODE_ML_MENU) break;
++            if (DISPLAY_IS_ON && !CURRENT_GUI_MODE && display_idle())
++            {
++                accepted = studio_dashboard_resume();
++                if (accepted) break;
++            }
++            msleep(10);
++        }
++        studio_pop_exit_flips = 0;
++        studio_pop_page = 0;
++        studio_menu_returning = 0;
++        if (accepted) { if (was_popup) studio_popup_native(); return; }
++    }
+     canon_gui_enable_front_buffer(0);
+ 
+     #ifdef FEATURE_VRAM_RGBA
+--- a/src/module.c
++++ b/src/module.c
+@@ -25,6 +25,7 @@
+ 
+ 
+ static module_entry_t module_list[MODULE_COUNT_MAX];
++#include "cbr_index.inc"
+ 
+ #ifdef CONFIG_TCC_UNLOAD
+ static void* module_code = NULL;
+@@ -33,7 +34,8 @@
+ #endif
+ 
+ static struct menu_entry module_submenu[];
+-static struct menu_entry module_menu[];
++#include "mem.h"
++static struct menu_entry *module_menu;
+ 
+ CONFIG_INT("module.autoload", module_autoload_disabled, 0);
+ CONFIG_INT("module.console", module_console_enabled, 0);
+@@ -908,6 +910,8 @@
+ 
+ static void _module_unload_all(void)
+ {
++    cbr_index_ready = 0;
++    __asm__ volatile("" ::: "memory");
+     /* unloading is not yet clean, we can end up with tasks running from freed memory or stuff like that */
+     /* we will just call the "deinit" routine for now */
+     /* for experiments on module unloading, see the module-unloading branch */
+@@ -937,6 +941,8 @@
+     }
+ }
+ 
++#include "lab_loader.inc"
++
+ void* module_load(char *filename)
+ {
+     int ret = -1;
+@@ -1064,10 +1070,10 @@
+ /* execute all callback routines of given type. maybe it will get extended to support varargs */
+ int FAST module_exec_cbr(unsigned int type)
+ {
+-    for(int mod = 0; mod < MODULE_COUNT_MAX; mod++)
++    FOR_CBR_MODULES(type)
+     {
+         module_cbr_t *cbr = module_list[mod].cbr;
+-        if(module_list[mod].valid)
++        if(module_list[mod].valid && !module_list[mod].error)
+         {
+             while(cbr && cbr->name)
+             {
+@@ -1292,10 +1298,10 @@
+         count = MAX(count, event->arg);
+     }
+     
+-    for(int mod = 0; mod < MODULE_COUNT_MAX; mod++)
++    FOR_CBR_MODULES(CBR_KEYPRESS)
+     {
+         module_cbr_t *cbr = module_list[mod].cbr;
+-        if(module_list[mod].valid && cbr)
++        if(module_list[mod].valid && !module_list[mod].error && cbr)
+         {
+             while(cbr->name)
+             {
+@@ -1337,10 +1343,10 @@
+ int module_display_filter_enabled()
+ {
+ #ifdef CONFIG_DISPLAY_FILTERS
+-    for(int mod = 0; mod < MODULE_COUNT_MAX; mod++)
++    FOR_CBR_MODULES(CBR_DISPLAY_FILTER)
+     {
+         module_cbr_t *cbr = module_list[mod].cbr;
+-        if(module_list[mod].valid && cbr)
++        if(module_list[mod].valid && !module_list[mod].error && cbr)
+         {
+             while(cbr->name)
+             {
+@@ -1362,10 +1368,10 @@
+ int module_display_filter_update()
+ {
+ #ifdef CONFIG_DISPLAY_FILTERS
+-    for(int mod = 0; mod < MODULE_COUNT_MAX; mod++)
++    FOR_CBR_MODULES(CBR_DISPLAY_FILTER)
+     {
+         module_cbr_t *cbr = module_list[mod].cbr;
+-        if(module_list[mod].valid && cbr)
++        if(module_list[mod].valid && !module_list[mod].error && cbr)
+         {
+             while(cbr->name)
+             {
+@@ -1601,6 +1607,7 @@
+ {
+     int i = 0;
+     struct menu_entry *entry = module_menu;
++    if (!entry) return;
+ 
+     while (entry)
+     {
+@@ -1964,74 +1971,7 @@
+             .children = module_submenu, \
+         },
+ 
+-static struct menu_entry module_menu[] = {
+-    MODULE_ENTRY(0)
+-    MODULE_ENTRY(1)
+-    MODULE_ENTRY(2)
+-    MODULE_ENTRY(3)
+-    MODULE_ENTRY(4)
+-    MODULE_ENTRY(5)
+-    MODULE_ENTRY(6)
+-    MODULE_ENTRY(7)
+-    MODULE_ENTRY(8)
+-    MODULE_ENTRY(9)
+-    MODULE_ENTRY(10)
+-    MODULE_ENTRY(11)
+-    MODULE_ENTRY(12)
+-    MODULE_ENTRY(13)
+-    MODULE_ENTRY(14)
+-    MODULE_ENTRY(15)
+-#ifndef CONFIG_LOW_MEM_CAM
+-    MODULE_ENTRY(16)
+-    MODULE_ENTRY(17)
+-    MODULE_ENTRY(18)
+-    MODULE_ENTRY(19)
+-    MODULE_ENTRY(20)
+-    MODULE_ENTRY(21)
+-    MODULE_ENTRY(22)
+-    MODULE_ENTRY(23)
+-    MODULE_ENTRY(24)
+-    MODULE_ENTRY(25)
+-    MODULE_ENTRY(26)
+-    MODULE_ENTRY(27)
+-    MODULE_ENTRY(28)
+-    MODULE_ENTRY(29)
+-    MODULE_ENTRY(30)
+-    MODULE_ENTRY(31)
+-    MODULE_ENTRY(32)
+-    MODULE_ENTRY(33)
+-    MODULE_ENTRY(34)
+-    MODULE_ENTRY(35)
+-    MODULE_ENTRY(36)
+-    MODULE_ENTRY(37)
+-    MODULE_ENTRY(38)
+-    MODULE_ENTRY(39)
+-    MODULE_ENTRY(40)
+-    MODULE_ENTRY(41)
+-    MODULE_ENTRY(42)
+-    MODULE_ENTRY(43)
+-    MODULE_ENTRY(44)
+-    MODULE_ENTRY(45)
+-    MODULE_ENTRY(46)
+-    MODULE_ENTRY(47)
+-    MODULE_ENTRY(48)
+-    MODULE_ENTRY(49)
+-    MODULE_ENTRY(50)
+-    MODULE_ENTRY(51)
+-    MODULE_ENTRY(52)
+-    MODULE_ENTRY(53)
+-    MODULE_ENTRY(54)
+-    MODULE_ENTRY(55)
+-    MODULE_ENTRY(56)
+-    MODULE_ENTRY(57)
+-    MODULE_ENTRY(58)
+-    MODULE_ENTRY(59)
+-    MODULE_ENTRY(60)
+-    MODULE_ENTRY(61)
+-    MODULE_ENTRY(62)
+-    MODULE_ENTRY(63)
+-#endif
+-};
++static const struct menu_entry module_first[] = { MODULE_ENTRY(0) };
+ 
+ static struct menu_entry module_debug_menu[] = {
+     {
+@@ -2107,7 +2047,20 @@
+ static void module_init()
+ {
+     module_mq = (struct msg_queue *) msg_queue_create("module_mq", 10);
+-    menu_add("Modules", module_menu, COUNT(module_menu));
++
++    /* Prefer the non-photo heap. All slots remain linked for
++     * the lifetime of ML, exactly as in the statically initialized table. */
++    module_menu=__mem_malloc(sizeof(*module_menu)*MODULE_COUNT_MAX,MEM_LAB_PIN,__FILE__,__LINE__);
++    if (!module_menu) module_menu=malloc(sizeof(*module_menu)*MODULE_COUNT_MAX);
++    if (module_menu)
++    {
++        for (int i=0;i<MODULE_COUNT_MAX;i++)
++        {
++            module_menu[i]=module_first[0];
++            module_menu[i].priv=(void *)i;
++        }
++        menu_add("Modules",module_menu,MODULE_COUNT_MAX);
++    }
+     menu_add("Debug", module_debug_menu, COUNT(module_debug_menu));
+     module_menu_update();
+ }
+@@ -2197,11 +2150,13 @@
+         module_menu_update();
+     }
+ 
++    cbr_index_build();
++
+     /* main loop, also wait until clean shutdown */
+     TASK_LOOP
+     {
+         int msg;
+-        int err = msg_queue_receive(module_mq, (struct event**)&msg, 200);
++        int err = msg_queue_receive(module_mq, (struct event**)&msg, 1000);
+         if (err) continue;
+         
+         switch(msg & 0xFFFF)
+--- a/src/notify_box.c
++++ b/src/notify_box.c
+@@ -16,6 +16,13 @@
+ static struct semaphore * notify_box_main_sem = 0;
+ 
+ static int notify_box_timeout = 0;
++
++#ifdef CONFIG_700D_115
++int studio_notice_active(void)
++{
++    return notify_box_timeout > 0;
++}
++#endif
+ static int notify_box_stop_request = 0;
+ static int notify_box_dirty = 0;
+ static char notify_box_msg[100];
+--- a/src/property.c
++++ b/src/property.c
+@@ -82,6 +82,11 @@
+             }
+         }
+     }
++    #ifdef CONFIG_700D_115
++    /* Consume the values only after all of Canon's observers ran. */
++    extern void studio_pop_notify(unsigned property,unsigned len);
++    studio_pop_notify(property,len);
++    #endif
+     return (void*)_prop_cleanup(global_token, property);
+ }
+ 
+@@ -272,6 +277,14 @@
+ }
+ 
+ /* return the acknowledge flag (set if the handler was executed) */
++int studio_film_props_ready(void)
++{
++    return prop_get_prop_len(PROP_PICTURE_STYLE) == 4 &&
++           prop_get_prop_len(PROP_WBS_BA) == 4 &&
++           prop_get_prop_len(PROP_WBS_GM) == 4 &&
++           prop_get_prop_len(PROP_SHOOTING_MODE_2) > 0;
++}
++
+ static uint32_t prop_get_ack(uint32_t property)
+ {
+     for (int entry = 0; entry < actual_num_handlers; entry++)
+@@ -439,7 +452,13 @@
+ REGISTER_PROP_HANDLER(PROP_REMOTE_SW2, NULL);
+ REGISTER_PROP_HANDLER(PROP_LV_LENS_DRIVE_REMOTE, NULL);
+ REGISTER_PROP_HANDLER(PROP_REMOTE_AFSTART_BUTTON, NULL);
+-REGISTER_PROP_HANDLER(PROP_WB_MODE_PH, NULL);
++/* Studio 700D: keep photo WB separate from LiveView WB. */
++PROP_INT(PROP_WB_MODE_PH, studio_pop_wb_ph);
++
++int studio_pop_scalar(unsigned property)
++{
++    return prop_get_prop_len(property) == 4;
++}
+ REGISTER_PROP_HANDLER(PROP_WB_KELVIN_PH, NULL);
+ REGISTER_PROP_HANDLER(PROP_ICU_AUTO_POWEROFF, NULL);
+ REGISTER_PROP_HANDLER(PROP_REBOOT, NULL);
+--- a/src/rbf_font.c
++++ b/src/rbf_font.c
+@@ -20,6 +20,8 @@
+ static inline int rbf_char_width(font *rbf_font, int ch);
+ 
+ //-------------------------------------------------------------------
++#include "zh_pack.inc"
++
+ static int RBF_HDR_MAGIC1 = 0x0DF00EE0;
+ static int RBF_HDR_MAGIC2 = 0x00000003;
+ 
+@@ -375,6 +377,8 @@
+ 
+ 
+ //-------------------------------------------------------------------
++#include "zh_render.inc"
++
+ // Draw a string colored 'c1' with the character at string-position 'c' colored 'c2'.
+ static int rbf_draw_string_c(font *rbf_font, int x, int y, const char *str, int fontspec1, int c, int fontspec2) {
+      int l=0, i=0;
+@@ -641,6 +645,11 @@
+     if (fonts_loaded)
+         return;
+     fonts_loaded = 1;
++    extern void studio_lv_reserve(void);
++    studio_lv_reserve();
++    zh_load_from_card();
++    extern void studio_load_rolls(void);
++    /* S21: load on first Film visit. */
+ 
+     int bfnt_status = -1;
+ 
+@@ -712,4 +721,6 @@
+     font_med = *fontspec_font(FONT_MED);
+     font_med_large = *fontspec_font(FONT_MED_LARGE);
+     font_large = *fontspec_font(FONT_LARGE);
++    extern void studio_load_dials(void);
++    studio_load_dials();
+ }
+--- a/src/rbf_font.h
++++ b/src/rbf_font.h
+@@ -91,6 +91,13 @@
+ extern int rbf_str_clipped_width(font *rbf_font, const char *str, int maxlen);
+ extern int rbf_strlen_clipped(font *rbf_font, const char *str, int maxlen);
+ extern int rbf_draw_string(font *rbf_font, int x, int y, const char *str, int cl);
++extern int ml_language;
++extern int rbf_language_available(void);
++extern const char *rbf_translate(const char *str);
++extern int rbf_use_utf8_renderer(const char *str);
++extern int rbf_utf8_str_width(font *rbf_font, const char *str);
++extern int rbf_utf8_strlen_clipped(font *rbf_font, const char *str, int max_width);
++extern int rbf_draw_utf8_string(font *rbf_font, int x, int y, const char *str, int cl);
+ //-------------------------------------------------------------------
+ 
+ /* to be called at startup, before init funcs */
+--- a/src/shoot.c
++++ b/src/shoot.c
+@@ -5724,8 +5724,15 @@
+ }
+ 
+ 
++#ifdef CONFIG_700D_115
++#include "dashboard.inc"
++#endif
++
+ static void misc_shooting_info()
+ {
++    #ifdef CONFIG_700D_115
++    if (dash_tick()) return;
++    #endif
+     if (!DISPLAY_IS_ON) return;
+     
+     /* from ph_info_disp.c */
+@@ -5863,6 +5870,13 @@
+ 
+         /* when we received a message, redraw immediately */
+         if (k%5 == 0 || !err) misc_shooting_info();
++        #ifdef CONFIG_700D_115
++        /* Check only the still-photo dashboard at the existing cadence.
++         * No change to normal LV or module drawing and no extra task. */
++        else if (studio_popup_active() || dash_visible || dash_touch ||
++                 (studio_dashboard && DISPLAY_IS_ON && !lv && !gui_menu_shown()))
++            dash_tick();
++        #endif
+ 
+ #if defined(CONFIG_MODULES)
+         module_exec_cbr(CBR_SHOOT_TASK);
+@@ -6569,6 +6583,9 @@
+ #endif
+         }
+     }
++    #ifdef CONFIG_700D_115
++    studio_dashboard_suspend();
++    #endif
+ }
+ 
+ TASK_CREATE( "shoot_task", shoot_task, 0, 0x1a, 0x2000 );
+--- a/src/state-object.c
++++ b/src/state-object.c
+@@ -142,6 +142,15 @@
+ {
+     int old_state = self->current_state;
+ 
++#ifdef CONFIG_700D_115
++    /* Display input 15 precedes the bitmap page flip on 700D 1.1.5. */
++    if (self == DISPLAY_STATE && input == 15)
++    {
++        extern void studio_rt_before_flip(void);
++        studio_rt_before_flip();
++    }
++#endif
++
+ #ifdef FEATURE_SHOW_STATE_FPS
+     if (self == DISPLAY_STATE) {
+         state_matrix[old_state][input]++;
+--- a/src/tasks.c
++++ b/src/tasks.c
+@@ -22,7 +22,18 @@
+ #ifndef CONFIG_VXWORKS
+ #ifdef CONFIG_TSKMON
+ #if defined(FEATURE_SHOW_CPU_USAGE) || defined(FEATURE_SHOW_TASKS)
+-static taskload_t tskmon_task_loads[TSKMON_MAX_TASKS];
++#include "mem.h"
++static taskload_t *volatile tskmon_task_loads;
++static int studio_task_table(void)
++{
++    if (tskmon_task_loads) return 1;
++    size_t size=sizeof(taskload_t)*TSKMON_MAX_TASKS;
++    taskload_t *table=__mem_malloc(size,MEM_LAB_PIN,__FILE__,__LINE__);
++    if (!table) return 0;
++    memset(table,0,size);
++    tskmon_task_loads=table;
++    return 1;
++}
+ #endif
+ #ifdef FEATURE_SHOW_CPU_USAGE
+ int show_cpu_usage_flag = 0;
+@@ -41,6 +52,7 @@
+         static int k = 0; k++;
+         if (k & 1) return; // update every 2 seconds
+         
++        if (!studio_task_table()) return;
+         int cu = tskmon_update_loads(tskmon_task_loads);
+         
+         #if defined(CONFIG_7D)
+@@ -92,7 +104,7 @@
+     #ifdef FEATURE_SHOW_TASKS
+     if (task_load_update_request) // for menu
+     {
+-        tskmon_update_loads(tskmon_task_loads);
++        if (studio_task_table()) tskmon_update_loads(tskmon_task_loads);
+         task_load_update_request = 0;
+     }
+     #endif
+@@ -257,7 +269,7 @@
+ 
+             #ifdef CONFIG_TSKMON
+             /* print stack/cpu usage details */
+-            if(tasks_show_flags & 2)
++            if ((tasks_show_flags & 2) && tskmon_task_loads && task_id<TSKMON_MAX_TASKS)
+             {
+                 int cpu_percent_abs = tskmon_task_loads[task_id].absolute / 10;
+                 int cpu_percent_abs_dec = tskmon_task_loads[task_id].absolute % 10;
+@@ -367,8 +379,10 @@
+ #endif
+ }
+ 
++extern void studio_lab_quiesce(unsigned kind);
+ PROP_HANDLER(PROP_TERMINATE_SHUT_REQ)
+ {
++    if (buf[0]==0 || buf[0]==3) studio_lab_quiesce(2);
+     /* 0=request, 3=execute, 4=cancel */
+     /* 3 appears too late for saving config files */
+     if (buf[0] == 0)
+@@ -383,6 +397,7 @@
+ 
+ PROP_HANDLER(PROP_ABORT)
+ {
++    if (buf[0]==1) studio_lab_quiesce(3);
+     /* emergency stop - do not save properties */
+     /* -1 = init, 1 = trigger */
+ 
+--- a/src/tskmon.c
++++ b/src/tskmon.c
+@@ -43,6 +43,29 @@
+     return GET_DIGIC_TIMER();
+ }
+ 
++
++static unsigned studio_cpu_epoch,studio_idle_known;
++int studio_cpu_sample(void)
++{
++    static unsigned last_ticks,last_idle,last_reset;
++    static int value=-1;
++    unsigned flags=cli();
++    unsigned ticks=tskmon_total_runtime;
++    unsigned idle=studio_idle_known ? tskmon_task_runtimes[tskmon_idle_task_id]:0;
++    if (tskmon_powermgr_task_id && tskmon_powermgr_task_id!=tskmon_idle_task_id)
++        idle+=tskmon_task_runtimes[tskmon_powermgr_task_id];
++    unsigned epoch=studio_cpu_epoch;
++    sei(flags);
++    if (last_reset!=epoch || !last_ticks || ticks<last_ticks) value=-1;
++    else if (ticks-last_ticks<200000) return value;
++    else
++    {
++        unsigned dt=ticks-last_ticks,di=idle-last_idle;
++        value=(di<=dt && (studio_idle_known || tskmon_powermgr_task_id)) ? (int)(((uint64_t)(dt-di)*100)/dt):-1;
++    }
++    last_ticks=ticks;last_idle=idle;last_reset=epoch;
++    return value;
++}
+ // returns CPU usage (percentage*10)
+ int tskmon_update_loads(taskload_t *task_loads)
+ {
+@@ -54,6 +77,7 @@
+     memcpy(task_runtimes, tskmon_task_runtimes, sizeof(task_runtimes));
+     total_runtime = tskmon_total_runtime;
+ 
++    ++studio_cpu_epoch;
+     /* and clear old data */
+     for(int pos = 0; pos < TSKMON_MAX_TASKS; pos++)
+     {
+@@ -146,9 +170,10 @@
+     tskmon_total_runtime += active_time;
+ 
+     /* first time set idle/powermgr task ids */
+-    if(tskmon_idle_task_id == 0 && !strcmp(task->name, "idle"))
++    if(!studio_idle_known && !strcmp(task->name, "idle"))
+     {
+         tskmon_idle_task_id = task->taskId & (TSKMON_MAX_TASKS-1);
++        studio_idle_known=1;
+     }
+ 
+     if(tskmon_powermgr_task_id == 0 && !strcmp(task->name, "PowerMgr"))
+@@ -487,6 +512,7 @@
+     }
+ 
+     tskmon_idle_task_id = 0;
++    studio_idle_known=0;
+     tskmon_powermgr_task_id = 0;
+     tskmon_last_task = NULL;
+     tskmon_last_timer_val = 0;
+--- a/src/tweaks.c
++++ b/src/tweaks.c
+@@ -3235,6 +3235,8 @@
+ #endif
+ }
+ 
++#include "studio_lv_filter.inc"
++
+ // type 1 filters: compute histogram on filtered image
+ // type 2 filters: compute histogram on original image
+ int display_filter_enabled()
+@@ -3333,6 +3335,7 @@
+     }
+ #elif defined(CONFIG_CAN_REDIRECT_DISPLAY_BUFFER_EASILY) // all new cameras should work with this method
+ 
++    if (slv_vsync()) return CBR_RET_STOP;
+     if (!display_filter_buffer) return CBR_RET_CONTINUE;
+     if (!display_filter_valid_image) return CBR_RET_CONTINUE;
+     if (!display_filter_enabled()) { display_filter_valid_image = 0;  return CBR_RET_CONTINUE; }
+--- a/src/vram.c
++++ b/src/vram.c
+@@ -548,8 +548,11 @@
+     }
+ }
+ 
++extern uintptr_t studio_lv_original(void);
+ static inline void * get_yuv422buffer(int offset)
+ {
++    uintptr_t canon=studio_lv_original();
++    if (canon) return CACHEABLE(canon);
+     // This function assumes the cam is triple-buffered, but not
+     // all cams are, hence the special casing.
+     //
+--- a/src/zebra.c
++++ b/src/zebra.c
+@@ -4041,6 +4041,7 @@
+ // Items which need a high FPS
+ // Magic Zoom, Focus Peaking, zebra*, spotmeter*, false color*
+ // * = not really high FPS, but still fluent
++extern int studio_lv_step(int zoom);
+ static void
+ livev_hipriority_task( void* unused )
+ {
+@@ -4073,6 +4074,7 @@
+         
+         if (!zebra_should_run())
+         {
++            studio_lv_step(1);
+             while (clearscreen == 1 && (get_halfshutter_pressed() || dofpreview)) msleep(100);
+             while (RECORDING_H264_STARTING) msleep(100);
+             if (!zebra_should_run())
+@@ -4087,7 +4089,7 @@
+                 #endif
+                 while (!zebra_should_run()) 
+                 {
+-                    msleep(100);
++                    msleep(studio_lv_step(should_draw_zoom_overlay()) ? 20 : 100);
+                 }
+                 vram_params_set_dirty();
+                 zoom_overlay_triggered_by_focus_ring_countdown = 0;
+@@ -4145,6 +4147,7 @@
+ 
+         _lv_vsync(mz);
+         guess_fastrefresh_direction();
++        studio_lv_step(mz);
+ 
+         #ifdef FEATURE_MAGIC_ZOOM
+         if (mz)

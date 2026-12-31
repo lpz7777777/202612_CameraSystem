@@ -1,0 +1,67 @@
+Studio S17 / EOS 700D 1.1.5 / experimental in-camera film development
+
+Use P, Tv, Av or M with JPEG or RAW+JPEG, sRGB and a charged battery.
+Load a stock with SET. The Canon JPEG already carries the fast film look
+(Picture Style and both WB shifts). Studio backs up that exact file.
+Canon quick review and PLAY during development show the base image.
+RAW data and the CR2 embedded preview remain untouched.
+Shooting has priority. Keep the camera on until the queue finishes.
+Progress 35% +3 means one photo at 35 percent with three waiting.
+Up to 32 pending entries. A bounded look-ahead accepts only newly
+captured DCF filenames verified vacant before a job. Continuous shooting
+is still subject to the camera buffer, memory, numbering and card speed.
+Unverified shots and queue overflow retain their fast JPEG.
+Release the shutter to resume processing. Leave native playback or
+review to let ML commit the result while the camera is idle. Native menu
+and Live View changes can park filter data in a temporary OUT/*.CTX file.
+Release the shutter and return to stills standby to resume. Neither the
+queue nor interrupted work survives power off or card removal.
+Never pull the card while processing. LUT OK means a completed render.
+Studio releases the temporary linker and supports limited memory. If even
+the JPEG stream needs the photo pool, switching to a native menu or Live
+View can restart just that frame after returning. Normal shooting pauses
+the stream. The original and queue are retained while powered on.
+
+LUT E## shows the failing stage. ML/FILM/S17.LOG is a bounded, local,
+best-effort timing log. E00 means success. Times are milliseconds.
+pv=1 means there is a fast preview. Decoding and encoding include I/O.
+Wait and publish may overlap. E41-42 recipe, E43-46 module, E51-57 JPEG,
+E60-65 memory, E70-74 I/O or card space, E75 backup already present,
+E76-78 publish or restore, E79 checkpoint. Check BACKUP before doing
+anything else after E78. Save the log and affected files.
+
+In photo Live View at 1x, enable LV film color for a light approximation.
+PLAY from stills standby opens JPEG history. Turn dial to browse, Q for
+contact sheet, SET to select. Magnify +/- to zoom, arrows to pan, SET to
+fit. INFO toggles the display. PLAY again for Canon, MENU or half-shutter
+to leave. Single photos use the main JPEG at 720x480. Thumbnails are for the grid.
+Zoom steps: 2x, 4x and pixel-for-pixel (1:1). Wait for the progress
+bar to finish. A new film shot may show its verified quick preview
+while the higher quality image is being read. INFO hides overlays. Native PLAY
+handles movies and CR2-only images. No deletes or writes to photo files
+in this viewer. No additional historical image files are created.
+Viewer diagnostics are in ML/FILM/VIEW.LOG. A failed open returns to Canon.
+Open Studio performance on the Debug tab for the last measurements.
+Canon native playback may show cached data or the original RAW preview.
+Manage files in Canon. For 5184x3456 4:2:2 files ML prepares an LCD
+preview directly from the encoded coefficients, then checks the source
+identity and preview on read. It decodes the full JPEG if unavailable.
+ML/FILM/PV/PV00.BIN to PV31.BIN contain image data. Up to 17.1 MiB.
+They can remain after a photo is deleted. Clear these cache files on
+a computer with the camera off to remove old previews.
+The JPEG history is rebuilt on demand from the DCIM folder.
+
+Example for a successful automatic result
+ DCIM/100CANON/IMG_9999.JPG           enhanced full-resolution JPEG
+ ML/FILM/BACKUP/100CANON/IMG_9999.JPG fast film look before enhancement
+If a power loss interrupts the pair of renames and DCIM lacks a JPEG,
+copy the same filename from BACKUP into the matching DCIM subdirectory.
+Keep all photos if in doubt. TMP and CTX files are not original photos.
+On the film shelf (-) cancels pending work, otherwise toggles auto.
+(+) creates a manual extra copy under OUT from INPUT.JPG here if supplied,
+otherwise the last camera JPEG. It can grade an already developed image.
+OUT/rrnnnnnn.JPG uses the stock ID and six-digit copy number.
+01.BIN through 10.BIN contain the active 33x33x33 LUTs and parameters.
+ORIGINAL/*.CUB are exact .cube files and FILM.JSN is the JSON recipe book.
+JSTREAM.MO needs its matching symbol table. License in ORIGINAL/IJG.TXT.
+this software is based in part on the work of the Independent JPEG Group

@@ -1,0 +1,4 @@
+Select a film first.|请先选择一款胶片。
+Set Live View to 1x.|请将实时取景调回 1 倍。
+LV preview unavailable.|取景预览未能启动。
+Choose film|请选择胶片

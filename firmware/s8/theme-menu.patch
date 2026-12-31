@@ -1,0 +1,27 @@
+--- a/src/studio_tools.inc
++++ b/src/studio_tools.inc
+@@ -1,7 +1,14 @@
+ /* EOS 700D Studio. GPL-2.0. Included once from menu.c. */
+ CONFIG_INT("studio.dashboard", studio_dashboard, 1);
++CONFIG_INT("studio.dash.theme", studio_dash_theme, 1);
+ static CONFIG_INT("studio.menu", studio_style, 1);
+ static CONFIG_INT("studio.home", studio_home, 1);
++
++static MENU_UPDATE_FUNC(studio_theme_hint)
++{
++    if (!studio_dashboard)
++        MENU_SET_WARNING(MENU_WARN_ADVICE, "Set Photo dashboard to Studio.");
++}
+ 
+ static struct menu_entry studio_preferences[] = {
+     { .name="Film view", .priv=&studio_rolls, .max=1, .icon_type=IT_DICE,
+@@ -12,6 +19,9 @@
+       .choices=(const char *[]){"Classic","Studio"}, .help="Change the layout without resetting your settings." },
+     { .name="Photo dashboard", .priv=&studio_dashboard, .max=1, .icon_type=IT_DICE,
+       .choices=(const char *[]){"Canon","Studio"}, .help="Choose the still photo standby screen." },
++    { .name="Dashboard theme", .priv=&studio_dash_theme, .max=3, .icon_type=IT_DICE,
++      .choices=(const char *[]){"Classic","Black Iris","Film Lab","Blue Ridge"},
++      .update=studio_theme_hint, .help="Press SET, turn the dial, then SET to confirm." },
+     { .name="Opening page", .priv=&studio_home, .max=1, .icon_type=IT_DICE,
+       .choices=(const char *[]){"Last tab","Quick"}, .help="Choose where the trash button opens Magic Lantern." },
+ };

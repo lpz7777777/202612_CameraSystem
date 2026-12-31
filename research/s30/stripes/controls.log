@@ -1,0 +1,9 @@
+PASS 31 dimension, ordering, table, marker, entropy and sink failure checks
+PASS constant 432 bands 432 fast 0 fallback, all bytes exact
+PASS horizontal bars 432 bands 432 fast 0 fallback, all bytes exact
+PASS checkerboard 432 bands 0 fast 432 fallback, all bytes exact
+PASS high-frequency noise 432 bands 21 fast 411 fallback, all bytes exact
+Maximum 8-line JPEG bytes among synthetic strips 79634
+PASS negative control, unrelated UYVY tail changes joined bytes despite matching headers
+   text	   data	    bss	    dec	    hex	filename
+  14247	      0	      0	  14247	   37a7	stitch.o

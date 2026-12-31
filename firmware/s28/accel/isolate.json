@@ -1,0 +1,112 @@
+{
+  "s27_module": "528d1fe5545a992328882518828b483311856b5a5bcd23fba270632cca8562a0",
+  "s28_jpeg_s27_color_object": "b807b033a4edc82e511c090b1bec6b6d2cfcfbcc8e8c175f2ee8e8470a036e52",
+  "totals": {
+    "whole": {
+      "s27": 38889013836,
+      "s28_jpeg_s27_color": 38226722232,
+      "reduction_percent": 1.703
+    },
+    "jpeg_and_glue": {
+      "s27": 24016360569,
+      "s28_jpeg_s27_color": 23354068965,
+      "reduction_percent": 2.7577
+    },
+    "color": {
+      "s27": 14872653267,
+      "s28_jpeg_s27_color": 14872653267,
+      "reduction_percent": 0.0
+    },
+    "inverse": {
+      "s27": 5305899267,
+      "s28_jpeg_s27_color": 5045158335,
+      "reduction_percent": 4.9142
+    },
+    "mcu": {
+      "s27": 676163439,
+      "s28_jpeg_s27_color": 447911217,
+      "reduction_percent": 33.757
+    },
+    "entropy": {
+      "s27": 6777235863,
+      "s28_jpeg_s27_color": 6603914571,
+      "reduction_percent": 2.5574
+    },
+    "forward": {
+      "s27": 6088186514,
+      "s28_jpeg_s27_color": 6088186514,
+      "reduction_percent": 0.0
+    },
+    "rgb_conversion": {
+      "s27": 4725336024,
+      "s28_jpeg_s27_color": 4725336024,
+      "reduction_percent": 0.0
+    }
+  },
+  "groups": {
+    "whole": "",
+    "jpeg_and_glue": "",
+    "color": "",
+    "inverse": "jpeg_idct_islow s27_idct s28_idct s21_idct2",
+    "mcu": "decompress_onepass s28_zero4",
+    "entropy": "s21_pack decode_mcu encode_mcu_huff jpeg_fill_bit_buffer jpeg_huff_decode",
+    "forward": "s27_fused s28_fused",
+    "rgb_conversion": "s27_unpack s28_unpack s14_422 h2v1_merged_upsample"
+  },
+  "rows": [
+    {
+      "frame": 3163,
+      "jpg_sha256": "fd79ba7058f7dfbf9573eeaeafce4e09b0f9f25f54f6e6cf5cf5a4bbe6ebefc3",
+      "s27": 4511850888,
+      "s28_jpeg_s27_color": 4438286528
+    },
+    {
+      "frame": 3164,
+      "jpg_sha256": "99ea04b4486b197d466c06effa3c6f7a4b860abf24968f31413a74a723a77ca7",
+      "s27": 4580567998,
+      "s28_jpeg_s27_color": 4512528777
+    },
+    {
+      "frame": 3165,
+      "jpg_sha256": "d3182f7ef31c40d268a5826fce6dd249e91847ddddcda10b9f67ad2fde629811",
+      "s27": 4045292290,
+      "s28_jpeg_s27_color": 3979386188
+    },
+    {
+      "frame": 3166,
+      "jpg_sha256": "f4f48d554dc2432f1fa4305b12143e868644d058a6c75bb681ef2a430b156f3f",
+      "s27": 4307882280,
+      "s28_jpeg_s27_color": 4226571373
+    },
+    {
+      "frame": 3167,
+      "jpg_sha256": "0877f6a521924d51ac573cb8e74bfa5eed35fc0012f73ce388982eea210ea0a8",
+      "s27": 4152271850,
+      "s28_jpeg_s27_color": 4079107237
+    },
+    {
+      "frame": 3168,
+      "jpg_sha256": "fe2c7093128b53d659838cd57cb4d5a65ef005abd2852bd1635aef66ebd37d08",
+      "s27": 4394602183,
+      "s28_jpeg_s27_color": 4316773159
+    },
+    {
+      "frame": 3169,
+      "jpg_sha256": "f3751d80566ed3abb56eae967bfc8efb855185326d2cb779a01bd32182a3d75c",
+      "s27": 4601624572,
+      "s28_jpeg_s27_color": 4516353229
+    },
+    {
+      "frame": 3170,
+      "jpg_sha256": "3f76a8eb4e11877f73b3986282d9562d38d017c64ae01aea649b09042746b401",
+      "s27": 4241984528,
+      "s28_jpeg_s27_color": 4171496913
+    },
+    {
+      "frame": 3171,
+      "jpg_sha256": "faaa5075d27a35047705f7342b0c39cf6ec86688811521520a3c41b19ae13843",
+      "s27": 4052937247,
+      "s28_jpeg_s27_color": 3986218828
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+JPEG module unavailable|JPEG 模块或符号表异常
+Reopening after menu|返回拍摄后重新显影
+Temporary memory busy|正在等待可用内存
+Read or write failed|读写失败，检查卡上日志
+Backup already exists|已有同名备份，保留原片

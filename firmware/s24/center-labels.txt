@@ -1,0 +1,18 @@
+Film darkroom|显影中心
+See queued photos. Pause, resume or retry.|查看队列，可暂停、继续或重试。
+In progress|正在处理
+Waiting / ETA|等待 / 预计剩余
+Queue control|队列控制
+Waiting shot|等待照片
+Cancel shot|取消此张
+Recent result|最近结果
+Retry shot|重试此张
+SET again|再按 SET 确认
+Kept original|已取消并保留原片
+Queued|已重新排队
+Shutter busy|拍摄中
+Camera busy|机身忙
+Menu busy|等待退出菜单
+Stopping|正在停止
+Resume|继续
+Pause|暂停

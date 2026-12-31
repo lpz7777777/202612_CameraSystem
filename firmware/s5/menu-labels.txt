@@ -1,0 +1,4 @@
+Dial|拨轮
+Roll|换卷
+Tabs|栏目
+Ten films. Press Q to switch between rolls and list.|拨轮换卷，上下分类，左右换栏目。按 Q 切换列表。

@@ -1,0 +1,1074 @@
+{
+  "physical": false,
+  "pixels_verified": false,
+  "cap": 131072,
+  "layout": [
+    1728,
+    8
+  ],
+  "requested_wait": 30000,
+  "model_wait": 40,
+  "lock_pairs": 68,
+  "resource_counts_common": {
+    "decode": [
+      33,
+      21
+    ],
+    "dcf": [
+      24,
+      13
+    ],
+    "capture_0": [
+      25,
+      11
+    ],
+    "capture_1": [
+      30,
+      14
+    ],
+    "capture_2": [
+      25,
+      11
+    ],
+    "capture_5": [
+      35,
+      22
+    ],
+    "capture_6": [
+      33,
+      20
+    ],
+    "capture_15": [
+      42,
+      21
+    ],
+    "capture_16": [
+      42,
+      21
+    ],
+    "id_0": [
+      1,
+      1
+    ],
+    "id_1": [
+      1,
+      1
+    ],
+    "id_2": [
+      1,
+      1
+    ],
+    "id_3": [
+      1,
+      1
+    ],
+    "id_4": [
+      1,
+      1
+    ],
+    "id_5": [
+      1,
+      1
+    ],
+    "id_6": [
+      1,
+      1
+    ],
+    "id_7": [
+      1,
+      1
+    ],
+    "id_8": [
+      1,
+      1
+    ],
+    "id_9": [
+      1,
+      1
+    ],
+    "id_10": [
+      1,
+      1
+    ],
+    "id_11": [
+      1,
+      1
+    ],
+    "id_12": [
+      1,
+      1
+    ],
+    "id_13": [
+      1,
+      1
+    ],
+    "id_14": [
+      1,
+      1
+    ],
+    "id_15": [
+      1,
+      1
+    ],
+    "id_16": [
+      1,
+      1
+    ],
+    "id_17": [
+      1,
+      1
+    ],
+    "id_18": [
+      1,
+      1
+    ],
+    "id_19": [
+      1,
+      1
+    ],
+    "id_20": [
+      1,
+      1
+    ],
+    "id_21": [
+      1,
+      1
+    ],
+    "id_22": [
+      1,
+      1
+    ],
+    "id_23": [
+      1,
+      1
+    ],
+    "id_24": [
+      1,
+      1
+    ]
+  },
+  "without_callback_tags": {
+    "normal": {
+      "held": false,
+      "result": 0,
+      "length": 11244,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          null
+        ],
+        [
+          0,
+          null
+        ],
+        [
+          22,
+          null
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "missing_read": {
+      "held": false,
+      "result": 0,
+      "length": 11244,
+      "control_accepted": false,
+      "observed": [
+        [
+          0,
+          null
+        ],
+        [
+          22,
+          null
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "missing_write": {
+      "held": false,
+      "result": 9,
+      "length": 4008636142,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          null
+        ],
+        [
+          0,
+          null
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": true
+    },
+    "timeout": {
+      "held": false,
+      "result": 9,
+      "length": 4008636142,
+      "control_accepted": false,
+      "observed": [],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": true
+    },
+    "cancel": {
+      "held": false,
+      "result": 0,
+      "length": 0,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          null
+        ],
+        [
+          22,
+          null
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": false
+    },
+    "cancel_no_irq": {
+      "held": false,
+      "result": 9,
+      "length": 4008636142,
+      "control_accepted": false,
+      "observed": [],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true
+    },
+    "cancel_after_jp": {
+      "held": false,
+      "result": 0,
+      "length": 11244,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          null
+        ],
+        [
+          0,
+          null
+        ],
+        [
+          22,
+          null
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": false
+    },
+    "full": {
+      "held": false,
+      "result": 0,
+      "length": 131072,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          null
+        ],
+        [
+          0,
+          null
+        ],
+        [
+          22,
+          null
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "old_irq": {
+      "held": false,
+      "result": 0,
+      "length": 11244,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          null
+        ],
+        [
+          0,
+          null
+        ],
+        [
+          22,
+          null
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    }
+  },
+  "simulated_drain_only": true,
+  "protected": {
+    "normal": {
+      "held": false,
+      "result": 0,
+      "length": 11244,
+      "control_accepted": true,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          2
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "full": {
+      "held": false,
+      "result": 0,
+      "length": 131072,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          0
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "mixed": {
+      "held": false,
+      "result": 0,
+      "length": 11244,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          0
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "early": {
+      "held": false,
+      "result": 9,
+      "length": 4008636142,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          22,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": true
+    },
+    "early_pop": {
+      "held": false,
+      "result": 0,
+      "length": 11244,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          22,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          2
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "missing_read": {
+      "held": true,
+      "result": null,
+      "length": null,
+      "control_accepted": false,
+      "observed": [
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          2
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "missing_write": {
+      "held": true,
+      "result": null,
+      "length": null,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": true
+    },
+    "timeout": {
+      "held": true,
+      "result": null,
+      "length": null,
+      "control_accepted": false,
+      "observed": [],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": true
+    },
+    "active": {
+      "held": true,
+      "result": null,
+      "length": null,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          2
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "bounce": {
+      "held": true,
+      "result": null,
+      "length": null,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          2
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "no_fence": {
+      "held": true,
+      "result": null,
+      "length": null,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          2
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "old_irq": {
+      "held": true,
+      "result": null,
+      "length": null,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          2
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "old_request": {
+      "held": false,
+      "result": 0,
+      "length": 11244,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          2
+        ]
+      ],
+      "old_rejected": 2,
+      "cancelled": false,
+      "timeout": false
+    },
+    "jp_error": {
+      "held": false,
+      "result": 1,
+      "length": 4008636142,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          22,
+          0
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "missing_jp": {
+      "held": false,
+      "result": 9,
+      "length": 4008636142,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          22,
+          0
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": true
+    },
+    "cancel": {
+      "held": false,
+      "result": 0,
+      "length": 0,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          1
+        ],
+        [
+          22,
+          1
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": false
+    },
+    "cancel_read": {
+      "held": false,
+      "result": 0,
+      "length": 0,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          22,
+          1
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": false
+    },
+    "cancel_write": {
+      "held": false,
+      "result": 9,
+      "length": 4008636142,
+      "control_accepted": false,
+      "observed": [
+        [
+          22,
+          0
+        ],
+        [
+          28,
+          1
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true
+    },
+    "cancel_after_jp": {
+      "held": false,
+      "result": 0,
+      "length": 11244,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          1
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": false
+    },
+    "r_late": {
+      "held": false,
+      "result": 0,
+      "length": 11244,
+      "control_accepted": false,
+      "observed": [
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          2
+        ],
+        [
+          28,
+          0
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "jp_repeat": {
+      "held": false,
+      "result": 0,
+      "length": 11244,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          2
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "r_repeat": {
+      "held": false,
+      "result": 0,
+      "length": 11244,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          2
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "w_repeat": {
+      "held": false,
+      "result": 0,
+      "length": 11244,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          2
+        ],
+        [
+          22,
+          2
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "reverse_full": {
+      "held": false,
+      "result": 0,
+      "length": 131072,
+      "control_accepted": false,
+      "observed": [
+        [
+          22,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          28,
+          0
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "cancelled_full": {
+      "held": false,
+      "result": 9,
+      "length": 4008636142,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          22,
+          0
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true
+    },
+    "cancel_no_irq": {
+      "held": true,
+      "result": null,
+      "length": null,
+      "control_accepted": false,
+      "observed": [],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true
+    },
+    "cancel_early": {
+      "held": true,
+      "result": null,
+      "length": null,
+      "control_accepted": false,
+      "observed": [],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true
+    },
+    "cancel_retry": {
+      "held": false,
+      "result": 0,
+      "length": 0,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          1
+        ],
+        [
+          22,
+          1
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": false
+    },
+    "pop_before_jp": {
+      "held": false,
+      "result": 9,
+      "length": 4008636142,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          22,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": true
+    },
+    "length_0": {
+      "held": false,
+      "result": 0,
+      "length": 0,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          2
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "length_607": {
+      "held": false,
+      "result": 0,
+      "length": 607,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          2
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "length_608": {
+      "held": false,
+      "result": 0,
+      "length": 608,
+      "control_accepted": true,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          2
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "length_128587": {
+      "held": false,
+      "result": 0,
+      "length": 128587,
+      "control_accepted": true,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          2
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "length_128588": {
+      "held": false,
+      "result": 0,
+      "length": 128588,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          2
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    },
+    "length_131072": {
+      "held": false,
+      "result": 0,
+      "length": 131072,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          2
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": false,
+      "timeout": false
+    }
+  }
+}

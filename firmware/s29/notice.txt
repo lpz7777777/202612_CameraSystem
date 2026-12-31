@@ -1,0 +1,13 @@
+Studio S29 / optional playback study for 700D 1.1.5
+This pack retains the S28 core, S28.LOG, recipes and photo pipeline.
+jpwatch.mo is OFF by default. Load via Modules and restart normally.
+Use Debug > S29 JPEG trace with the queue empty. Select one scenario,
+wait for start, then use native controls. Return to the Studio menu
+or wait for the time limit. Half-shutter cancels without saving.
+Keep power on until the log is saved. Disable after use and reboot.
+Only ML/LOGS/JPxxxxxx.BIN files are added by a successful recording.
+Do not run other hardware diagnostics at the same time. No hardware
+JPEG requests or EDMAC writes are made by the observer.
+The following S28 documentation still applies.
+
+

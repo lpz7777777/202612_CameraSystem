@@ -1,0 +1,6 @@
+Studio S31 for EOS 700D.115
+USB capture requires Upload+ and an explicit SET on the camera. Test+ persists
+across boots. Only attach trusted USB hosts. SET on USB capture or USB Lab
+revokes it. Use autosave. No capture is triggered on startup or connection.
+Canon SDK shutter is a separate interface. Studio grants one request at a time.
+Power off normally only after card writes are complete.

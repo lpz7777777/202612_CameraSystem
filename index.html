@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EOS 700D · Studio S39 工程目录</title>
+<style>
+:root{color-scheme:dark;--gold:#ffc648;--muted:#abb0b8;--line:#36383e;--bg:#121315}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f6f4ef;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1120px;padding:0 5% 50px;margin:auto}a{color:inherit;text-decoration:none}a:hover,.gold{color:var(--gold)}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}header{padding:24px 0;border-bottom:1px solid var(--line);font-size:13px}
+header b{letter-spacing:.15em}header b:before{content:"";display:inline-block;width:28px;height:12px;transform:skewX(18deg);background:linear-gradient(90deg,#cb3e2c 42%,#fe842e 42% 68%,var(--gold) 68%);margin-right:14px}
+nav{display:flex;flex-wrap:wrap;gap:20px}small,footer,.mono{color:var(--muted);font:12px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.04em}
+.hero{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:5%;padding:45px 0 40px}
+h1{font-size:clamp(38px,5vw,63px);line-height:1.13;letter-spacing:-.04em;margin:15px 0 12px}h1 span{font-weight:300;color:var(--gold)}
+p{color:#c1c5cd;margin:0 0 24px}figure{margin:0;min-width:0}figure img{background:black;width:100%;display:block;aspect-ratio:3/2;object-fit:contain;border:1px solid var(--line);border-radius:12px}figcaption{margin-top:10px}
+.cta{background:var(--gold);color:#241602!important;border-radius:6px;padding:10px 16px;font-weight:650}.cta:hover{background:#ffda84}
+.link{display:flex;align-items:center;padding:10px 0}.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--line)}
+.strip a{background:#1c1e21;padding:18px;display:grid;gap:4px}.strip a:hover{background:#24272d}.strip small{letter-spacing:0}
+aside{padding:18px 0;color:#c6c7cd;font-size:14px}aside a{text-decoration:underline;text-underline-offset:4px}
+section{margin:12px 0 20px}h2{font-size:23px}input,button{font:inherit;color:inherit;background:none;border:1px solid var(--line);padding:7px 14px;border-radius:8px}
+button{cursor:pointer;font-size:14px}button[aria-pressed=true]{color:var(--gold);background:#342b17;border-color:#69502c}button:hover{border-color:var(--muted)}input{width:min(100%,350px)}
+#groups{gap:7px;margin-bottom:18px}#hits a{padding:13px 0;display:grid;grid-template-columns:90px 1.2fr 1fr;align-items:center;gap:10px;border-bottom:1px solid #2b2e32;overflow-wrap:anywhere}#hits small{font-size:12px;letter-spacing:0}
+#more{margin:18px auto}footer{margin-top:36px;border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:720px){.hero{grid-template-columns:1fr;gap:26px;padding:30px 0}.strip{grid-template-columns:1fr 1fr}#hits a{grid-template-columns:68px 1fr}#hits small{grid-column:2}input{width:100%;margin-bottom:14px}h2{margin:0}.strip a{padding:13px}}
+</style></head>
+<body><main>
+<header><b>700D &nbsp;/&nbsp; STUDIO</b><nav><a href="#directory">查找文件</a><a href="design/film-lab/index.html">胶片暗房</a><a href="previews/s10/index.html">快调预览 ↗</a></nav></header>
+<div class="hero">
+<div><small class="gold">EOS 700D &nbsp; / &nbsp; CANON 1.1.5</small>
+<h1>Studio <span>S39</span></h1>
+<p>三套中文仪表，十款胶片。DIGIC 5 已完成全宽图带的实机编解码验证，日常整图显影使用软件 Q95。</p>
+<nav><a class="cta" href="docs/studio-s39.md">本轮开发与验证　↗</a><a class="link" href="docs/s39-report.html">实拍报告 →</a><a class="link" href="research/s39/README.md">DIGIC 5 研究 →</a></nav>
+</div>
+<figure><a href="previews/s10/screens/A-home.png"><img src="previews/s10/screens/A-home.png" alt="S10 曜黑光圈仿真画面"></a>
+<figcaption class="line"><small>S10 仿真仪表　/　720 × 480</small><a href="previews/s24/README.md">机内图集 →</a><a href="previews/s10/index.html">试用快调 →</a></figcaption></figure>
+</div>
+<div class="strip">
+<a href="firmware/README.md"><b>01　固件开发</b><small>内核、CR2 读写与构建</small></a>
+<a href="emulation/README.md"><b>02　虚拟相机</b><small>仪表、菜单与回归测试</small></a>
+<a href="studio-link/README.md"><b>03　Studio Link</b><small>联机试拍、回看与授权</small></a>
+<a href="docs/BUILD.md"><b>04　构建验证</b><small>工具链、依赖与发布清单</small></a>
+</div>
+<aside><span class="gold">实机待验证　</span>佳能调整尺寸另存 M 曾触发资源管理错误。请保留原片，暂停在拍摄卡上复测。<a href="docs/studio-s29.md">查看故障记录</a></aside>
+<section id="directory">
+<div class="line"><h2>工程目录　<small id="n" aria-live="polite"></small></h2><input id="q" type="search" aria-label="查找文件" placeholder="按标题、版本或路径查找　 /"></div>
+<nav id="groups" aria-label="按用途筛选"></nav>
+<div id="hits"></div><button id="more">显示更多 ↓</button>
+</section>
+<footer><span>STUDIO 700D　/　LOCAL</span><nav><a href="README.md">目录说明</a><a href="docs/studio-next.md">开发计划</a><a href="docs/history/README.md">版本历史</a></nav></footer>
+</main>
+<script src="docs/catalog.js"></script>
+<script>
+const el=id=>document.getElementById(id), field=el('q'), groups=el('groups');
+let active='全部', limit=20;
+const links=[
+ ['说明','S39 操作与验证','docs/studio-s39.md'],
+ ['说明','S39 实拍分阶段对比','docs/s39-report.html'],
+ ['说明','构建环境与 87 项核验','docs/BUILD.md'],
+ ['固件','S39 机身开发','firmware/s39/README.md'],
+ ['联机','Studio Link','studio-link/README.md'],
+ ['研究','S39 分带编解码','research/s39/README.md'],
+ ['说明','开发计划','docs/studio-next.md'],
+ ['说明','版本索引','docs/versions.md']
+];
+const all=[...links,...items.filter(x=>!links.some(y=>x[2]===y[2]))];
+function draw(){
+ const words=field.value.toLowerCase().trim().split(/\s+/);
+ const result=all.filter(x=>(active==='全部'||active===x[0])&&words.every(w=>x.join(' ').toLowerCase().includes(w)));
+ el('n').textContent=result.length+' 项';
+ for(const b of groups.children)b.setAttribute('aria-pressed',String(b.textContent===active));
+ el('hits').replaceChildren(...result.slice(0,limit).map(([group,title,path])=>{
+  const a=document.createElement('a');a.href=path;
+  const g=document.createElement('small');g.textContent=group;
+  const label=document.createElement('span');label.textContent=title;
+  const p=document.createElement('small');p.textContent=path;
+  a.append(g,label,p);return a;
+ }));
+ if(!result.length)el('hits').textContent='没有匹配的文件。试试其他关键词，或切换到全部。';
+ el('more').style.display=result.length>limit?'block':'none';
+}
+for(const g of ['全部',...new Set(items.map(x=>x[0]))]){const b=document.createElement('button');b.textContent=g;b.onclick=()=>{active=g;limit=20;draw()};groups.append(b)}
+field.oninput=()=>{limit=20;draw()};el('more').onclick=()=>{limit+=40;draw()};
+document.onkeydown=e=>{if(e.key==='/'&&document.activeElement!==field){e.preventDefault();field.focus()}};
+draw();
+</script></body></html>

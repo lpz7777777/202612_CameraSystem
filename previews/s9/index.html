@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>曜黑光圈 · Studio S9</title>
+<style>
+*{box-sizing:border-box}body{background:#111112;color:#efefed;font:15px/1.65 'Segoe UI','Microsoft YaHei',sans-serif;margin:auto;max-width:1152px;padding:0 28px}
+nav,article,header,.controls{display:flex;align-items:center;justify-content:space-between;gap:18px}nav{padding:21px 0;border-bottom:1px solid #363637;font-weight:600}a{color:#ff9942;text-decoration:none}a:hover{text-decoration:underline}nav b{margin-right:auto;letter-spacing:1px}nav b:before{display:inline-block;content:"";background:#fe821b;transform:skew(-18deg);width:21px;height:13px;margin-right:12px}nav a:last-child{color:#b8b8b8}
+header{margin:30px 0 22px}h1,h2,p{margin:0}h1{font-size:clamp(28px,3.8vw,42px);letter-spacing:-.6px}h2{font-size:23px}p{color:#aaa}article{align-items:flex-start;gap:32px}section{width:720px;max-width:100%;min-width:0}img{width:100%;display:block;border:1px solid #353535;background:black;aspect-ratio:3/2}aside{flex:1;min-width:240px;max-width:330px}aside img{margin:12px 0}aside p{font-size:14px;line-height:1.8}aside button{padding:5px 14px;font-size:14px}button{background:#282829;color:#e9e9e9;border:1px solid #414142;cursor:pointer;border-radius:5px;font-size:19px;padding:7px 14px}button:hover,button.on{color:#ff963e;border-color:#ff963e}button:disabled{opacity:.3}input{min-width:0;flex:1;accent-color:#ff8b20;cursor:ew-resize}output{color:#ff8b20;font:bold 31px Consolas,monospace;min-width:76px}.controls{padding:17px 0}#count{color:#aaa;font:15px Consolas,monospace}footer{padding:17px 0;margin:24px 0;border-top:1px solid #393939;color:#999;font-size:13px}
+@media(max-width:880px){article{flex-direction:column}body{max-width:770px;padding:0 16px}nav{flex-wrap:wrap;gap:9px 18px}nav b{width:100%}aside{max-width:100%;width:100%}header{margin-top:15px}.controls{gap:8px;flex-wrap:wrap}#count{display:none}.controls button{padding:6px 10px}output{font-size:24px;min-width:62px}}
+</style></head><body>
+<nav><b>700D　/　STUDIO S9</b><a href="../s10/index.html">Q 与方向键预览 ↗</a><a href="../s8/index.html">S8 三款仪表</a></nav>
+<header><div><h1>曜黑光圈</h1><p>转动鼠标滚轮或按 ← →，观察相邻两档的叶片与橙色弧线。</p></div><span id="count"></span></header>
+<article><section><img id="lcd" alt="仿真仪表" src="screens/iris-035.png">
+<div class="controls"><output></output><button id="prev" aria-label="前一档">−</button><input aria-label="光圈档位" type="range" min="0" max="20" value="0"><button id="next" aria-label="后一档">＋</button></div></section>
+<aside><h2>快捷页切换主题</h2><img id="menu" src="screens/quick.png" alt="快捷菜单">
+<button class="on" data-view="quick">快捷页</button> <button data-view="picker">选择主题</button>
+<p style="margin-top:14px">在拍照待机页按垃圾桶，选第 7 项「仪表主题」。按 SET 后转动主拨轮预览，再按 SET 确认。</p><p>计算器仍在「工具」栏目。</p></aside></article>
+<footer>720 × 480 仿真原屏　/　F3.5 到 F36 的 21 组模拟输入用于观察绘制变化。固定的快门、焦距、ISO 和可选范围仅供演示。真实可用档位由镜头、焦距和机身设置决定。</footer>
+<script>
+const stops=[35,40,45,50,56,63,71,80,90,100,110,130,140,160,180,200,220,250,290,320,360]
+const el=q=>document.querySelector(q), slider=el('input'), lcd=el('#lcd')
+const images=stops.map(f=>{const pic=new Image;pic.src='screens/iris-'+String(f).padStart(3,'0')+'.png';return pic})
+function show(n){
+ n=Math.max(0,Math.min(stops.length-1,n));slider.value=n
+ lcd.src=images[n].src;el('output').value='F'+(stops[n]/10).toFixed(stops[n]<100?1:0)
+ el('#count').textContent=String(n+1).padStart(2,'0')+' / '+stops.length
+ el('#prev').disabled=n===0;el('#next').disabled=n===stops.length-1
+}
+function step(d){show(Number(slider.value)+d)}
+slider.oninput=()=>show(Number(slider.value))
+el('#prev').onclick=()=>step(-1);el('#next').onclick=()=>step(1)
+window.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}}
+let last=0;lcd.addEventListener('wheel',e=>{e.preventDefault();if(e.timeStamp-last>50||!last){step(Math.sign(e.deltaY));last=e.timeStamp}},{passive:false})
+for(const b of document.querySelectorAll('[data-view]')) b.onclick=()=>{el('#menu').src='screens/'+b.dataset.view+'.png';el('button.on').classList.remove('on');b.classList.add('on')}
+show(0)
+</script></body></html>

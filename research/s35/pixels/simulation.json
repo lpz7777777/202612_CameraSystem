@@ -1,0 +1,584 @@
+{
+  "real_hardware": false,
+  "source": "pre3200",
+  "pixel_source": "Simulated signed UYVY. IJG 10 full and 3/8 scale.",
+  "simulated": {
+    "method": "s35-sparse-v1",
+    "mask": [
+      255,
+      255,
+      255
+    ],
+    "refmask": [
+      65535,
+      65535
+    ],
+    "raw": {
+      "usable": 128,
+      "fit_points": 64,
+      "held_out": 64,
+      "primary_ref": 0,
+      "swapped": false,
+      "candidate": {
+        "order": "UYVY",
+        "chroma_origin": "signed",
+        "luma_range": "full",
+        "chroma_range": "full",
+        "matrix": "601"
+      },
+      "fit_loss": 0.2313,
+      "held_loss": 0.2258,
+      "on_holdout": {
+        "n": 64,
+        "mae": 0.2258,
+        "rmse": 0.2806,
+        "median_pixel_mae": 0.2293,
+        "p95_pixel_mae": 0.372,
+        "max_channel_error": 0.492,
+        "mae_rgb": [
+          0.2121,
+          0.2589,
+          0.2064
+        ],
+        "bias_rgb": [
+          -0.0273,
+          -0.0265,
+          0.0322
+        ],
+        "spread_mae": 0.3153,
+        "within_8": 64
+      },
+      "reference_metrics": [
+        {
+          "n": 128,
+          "mae": 0.2286,
+          "rmse": 0.2803,
+          "median_pixel_mae": 0.2173,
+          "p95_pixel_mae": 0.372,
+          "max_channel_error": 0.4983,
+          "mae_rgb": [
+            0.221,
+            0.2502,
+            0.2144
+          ],
+          "bias_rgb": [
+            0.0061,
+            -0.0663,
+            0.0231
+          ],
+          "spread_mae": 0.3287,
+          "within_8": 128
+        },
+        {
+          "n": 128,
+          "mae": 3.4735,
+          "rmse": 9.3273,
+          "median_pixel_mae": 1.5981,
+          "p95_pixel_mae": 8.8558,
+          "max_channel_error": 71.0259,
+          "mae_rgb": [
+            3.6144,
+            3.1356,
+            3.6705
+          ],
+          "bias_rgb": [
+            -0.7283,
+            -0.621,
+            -0.6644
+          ],
+          "spread_mae": 1.4432,
+          "within_8": 117
+        }
+      ],
+      "colourful": 17,
+      "shifted_median_mae": 75.5622,
+      "shifted_best_mae": 50.2676,
+      "margin_over_best_shift": 50.0418,
+      "supported": true,
+      "status": "spatial_match",
+      "discrimination": {
+        "order": {
+          "alternative": "VYUY",
+          "fit_gap": 10.0258,
+          "held_gap": 10.1189,
+          "distinguished": true
+        },
+        "chroma_origin": {
+          "alternative": "offset128",
+          "fit_gap": 41.7266,
+          "held_gap": 40.4625,
+          "distinguished": true
+        },
+        "luma_range": {
+          "alternative": "legal",
+          "fit_gap": 9.456,
+          "held_gap": 10.2274,
+          "distinguished": true
+        },
+        "chroma_range": {
+          "alternative": "legal",
+          "fit_gap": 0.6373,
+          "held_gap": 0.524,
+          "distinguished": false
+        },
+        "matrix": {
+          "alternative": "709",
+          "fit_gap": 0.4316,
+          "held_gap": 0.3862,
+          "distinguished": false
+        }
+      },
+      "half_layout_supported": true
+    },
+    "reduced": {
+      "usable": 128,
+      "fit_points": 64,
+      "held_out": 64,
+      "primary_ref": 1,
+      "swapped": false,
+      "candidate": {
+        "order": "UYVY",
+        "chroma_origin": "signed",
+        "luma_range": "full",
+        "chroma_range": "full",
+        "matrix": "601"
+      },
+      "fit_loss": 2.0478,
+      "held_loss": 1.4639,
+      "on_holdout": {
+        "n": 64,
+        "mae": 1.4639,
+        "rmse": 3.2586,
+        "median_pixel_mae": 0.9519,
+        "p95_pixel_mae": 3.6266,
+        "max_channel_error": 24.596,
+        "mae_rgb": [
+          1.4103,
+          1.3969,
+          1.5846
+        ],
+        "bias_rgb": [
+          -0.0616,
+          0.0171,
+          -0.1854
+        ],
+        "spread_mae": 0.6447,
+        "within_8": 62
+      },
+      "reference_metrics": [
+        {
+          "n": 128,
+          "mae": 2.5221,
+          "rmse": 5.7854,
+          "median_pixel_mae": 1.0756,
+          "p95_pixel_mae": 9.8604,
+          "max_channel_error": 44.0183,
+          "mae_rgb": [
+            2.5466,
+            2.3976,
+            2.622
+          ],
+          "bias_rgb": [
+            0.65,
+            0.473,
+            0.6317
+          ],
+          "spread_mae": 1.1662,
+          "within_8": 117
+        },
+        {
+          "n": 128,
+          "mae": 1.7559,
+          "rmse": 4.4222,
+          "median_pixel_mae": 0.9527,
+          "p95_pixel_mae": 4.9562,
+          "max_channel_error": 36.0259,
+          "mae_rgb": [
+            1.7242,
+            1.7123,
+            1.8311
+          ],
+          "bias_rgb": [
+            -0.0844,
+            -0.0817,
+            -0.0558
+          ],
+          "spread_mae": 0.6506,
+          "within_8": 122
+        }
+      ],
+      "colourful": 18,
+      "shifted_median_mae": 74.9536,
+      "shifted_best_mae": 49.8476,
+      "margin_over_best_shift": 48.3837,
+      "supported": true,
+      "status": "spatial_match",
+      "discrimination": {
+        "order": {
+          "alternative": "VYUY",
+          "fit_gap": 9.3448,
+          "held_gap": 9.5801,
+          "distinguished": true
+        },
+        "chroma_origin": {
+          "alternative": "offset128",
+          "fit_gap": 39.6071,
+          "held_gap": 39.2616,
+          "distinguished": true
+        },
+        "luma_range": {
+          "alternative": "legal",
+          "fit_gap": 8.2462,
+          "held_gap": 9.1263,
+          "distinguished": true
+        },
+        "chroma_range": {
+          "alternative": "legal",
+          "fit_gap": 0.3875,
+          "held_gap": 0.2379,
+          "distinguished": false
+        },
+        "matrix": {
+          "alternative": "709",
+          "fit_gap": 0.2378,
+          "held_gap": 0.231,
+          "distinguished": false
+        }
+      }
+    },
+    "swapped_control": {
+      "usable": 128,
+      "fit_points": 64,
+      "held_out": 64,
+      "primary_ref": 0,
+      "swapped": true,
+      "candidate": {
+        "order": "VYUY",
+        "chroma_origin": "signed",
+        "luma_range": "full",
+        "chroma_range": "legal",
+        "matrix": "601"
+      },
+      "fit_loss": 39.6468,
+      "held_loss": 38.7435,
+      "on_holdout": {
+        "n": 64,
+        "mae": 72.8412,
+        "rmse": 89.4926,
+        "median_pixel_mae": 56.5491,
+        "p95_pixel_mae": 179.5281,
+        "max_channel_error": 191.0,
+        "mae_rgb": [
+          74.2562,
+          69.7884,
+          74.479
+        ],
+        "bias_rgb": [
+          3.7281,
+          -1.2626,
+          -3.7581
+        ],
+        "spread_mae": 13.2638,
+        "within_8": 2
+      },
+      "reference_metrics": [
+        {
+          "n": 128,
+          "mae": 77.5886,
+          "rmse": 94.789,
+          "median_pixel_mae": 64.316,
+          "p95_pixel_mae": 183.9735,
+          "max_channel_error": 226.0,
+          "mae_rgb": [
+            78.9395,
+            75.0084,
+            78.818
+          ],
+          "bias_rgb": [
+            0.5473,
+            -0.4057,
+            0.2054
+          ],
+          "spread_mae": 13.7434,
+          "within_8": 2
+        },
+        {
+          "n": 128,
+          "mae": 77.6707,
+          "rmse": 94.9321,
+          "median_pixel_mae": 66.1493,
+          "p95_pixel_mae": 183.4068,
+          "max_channel_error": 225.0,
+          "mae_rgb": [
+            79.3325,
+            74.9915,
+            78.6882
+          ],
+          "bias_rgb": [
+            -0.1871,
+            -0.9604,
+            -0.4821
+          ],
+          "spread_mae": 13.7578,
+          "within_8": 2
+        }
+      ],
+      "colourful": 17,
+      "shifted_median_mae": 74.9976,
+      "shifted_best_mae": 11.5781,
+      "margin_over_best_shift": -61.2631,
+      "supported": false,
+      "status": "inconclusive",
+      "discrimination": {
+        "order": {
+          "alternative": "UYVY",
+          "fit_gap": 0.1504,
+          "held_gap": -1.1851,
+          "distinguished": false
+        },
+        "chroma_origin": {
+          "alternative": "offset128",
+          "fit_gap": 1.4418,
+          "held_gap": 1.7813,
+          "distinguished": false
+        },
+        "luma_range": {
+          "alternative": "legal",
+          "fit_gap": 0.3667,
+          "held_gap": -0.3083,
+          "distinguished": false
+        },
+        "chroma_range": {
+          "alternative": "full",
+          "fit_gap": 0.0182,
+          "held_gap": -1.1175,
+          "distinguished": false
+        },
+        "matrix": {
+          "alternative": "709",
+          "fit_gap": 0.0322,
+          "held_gap": -1.1851,
+          "distinguished": false
+        }
+      }
+    },
+    "exact_pixels_proven": false,
+    "device_acceleration_qualified": false
+  },
+  "controls": {
+    "shift_columns": {
+      "raw": {
+        "spatial_relation": false,
+        "candidate": {
+          "order": "UYVY",
+          "chroma_origin": "signed",
+          "luma_range": "full",
+          "chroma_range": "full",
+          "matrix": "709"
+        },
+        "held_mae": 59.3756,
+        "distinguished": []
+      },
+      "reduced": {
+        "spatial_relation": false,
+        "candidate": {
+          "order": "UYVY",
+          "chroma_origin": "signed",
+          "luma_range": "full",
+          "chroma_range": "full",
+          "matrix": "709"
+        },
+        "held_mae": 57.8983,
+        "distinguished": []
+      },
+      "swapped_control": {
+        "spatial_relation": false,
+        "candidate": {
+          "order": "YVYU",
+          "chroma_origin": "offset128",
+          "luma_range": "full",
+          "chroma_range": "legal",
+          "matrix": "601"
+        },
+        "held_mae": 98.6758,
+        "distinguished": []
+      }
+    },
+    "different_location": {
+      "raw": {
+        "spatial_relation": false,
+        "candidate": {
+          "order": "VYUY",
+          "chroma_origin": "signed",
+          "luma_range": "full",
+          "chroma_range": "legal",
+          "matrix": "601"
+        },
+        "held_mae": 69.1806,
+        "distinguished": []
+      },
+      "reduced": {
+        "spatial_relation": false,
+        "candidate": {
+          "order": "UYVY",
+          "chroma_origin": "signed",
+          "luma_range": "full",
+          "chroma_range": "legal",
+          "matrix": "709"
+        },
+        "held_mae": 67.3474,
+        "distinguished": []
+      },
+      "swapped_control": {
+        "spatial_relation": false,
+        "candidate": {
+          "order": "UYVY",
+          "chroma_origin": "signed",
+          "luma_range": "full",
+          "chroma_range": "legal",
+          "matrix": "709"
+        },
+        "held_mae": 62.0151,
+        "distinguished": []
+      }
+    },
+    "opposite_chroma_origin": {
+      "raw": {
+        "spatial_relation": true,
+        "candidate": {
+          "order": "UYVY",
+          "chroma_origin": "offset128",
+          "luma_range": "full",
+          "chroma_range": "full",
+          "matrix": "601"
+        },
+        "held_mae": 0.2258,
+        "distinguished": [
+          "order",
+          "chroma_origin",
+          "luma_range"
+        ]
+      },
+      "reduced": {
+        "spatial_relation": true,
+        "candidate": {
+          "order": "UYVY",
+          "chroma_origin": "offset128",
+          "luma_range": "full",
+          "chroma_range": "full",
+          "matrix": "601"
+        },
+        "held_mae": 1.4639,
+        "distinguished": [
+          "order",
+          "chroma_origin",
+          "luma_range"
+        ]
+      },
+      "swapped_control": {
+        "spatial_relation": false,
+        "candidate": {
+          "order": "VYUY",
+          "chroma_origin": "offset128",
+          "luma_range": "full",
+          "chroma_range": "legal",
+          "matrix": "601"
+        },
+        "held_mae": 72.8412,
+        "distinguished": []
+      }
+    },
+    "swap_half": {
+      "raw": {
+        "spatial_relation": false,
+        "candidate": {
+          "order": "VYUY",
+          "chroma_origin": "signed",
+          "luma_range": "full",
+          "chroma_range": "legal",
+          "matrix": "601"
+        },
+        "held_mae": 72.8412,
+        "distinguished": []
+      },
+      "reduced": {
+        "spatial_relation": true,
+        "candidate": {
+          "order": "UYVY",
+          "chroma_origin": "signed",
+          "luma_range": "full",
+          "chroma_range": "full",
+          "matrix": "601"
+        },
+        "held_mae": 1.4639,
+        "distinguished": [
+          "order",
+          "chroma_origin",
+          "luma_range"
+        ]
+      },
+      "swapped_control": {
+        "spatial_relation": true,
+        "candidate": {
+          "order": "UYVY",
+          "chroma_origin": "signed",
+          "luma_range": "full",
+          "chroma_range": "full",
+          "matrix": "601"
+        },
+        "held_mae": 0.2258,
+        "distinguished": [
+          "order",
+          "chroma_origin",
+          "luma_range"
+        ]
+      }
+    },
+    "byte_order": {
+      "raw": {
+        "spatial_relation": true,
+        "candidate": {
+          "order": "YVYU",
+          "chroma_origin": "signed",
+          "luma_range": "full",
+          "chroma_range": "full",
+          "matrix": "601"
+        },
+        "held_mae": 2.5814,
+        "distinguished": [
+          "order",
+          "chroma_origin",
+          "luma_range"
+        ]
+      },
+      "reduced": {
+        "spatial_relation": true,
+        "candidate": {
+          "order": "YVYU",
+          "chroma_origin": "signed",
+          "luma_range": "full",
+          "chroma_range": "full",
+          "matrix": "601"
+        },
+        "held_mae": 2.8014,
+        "distinguished": [
+          "order",
+          "chroma_origin",
+          "luma_range"
+        ]
+      },
+      "swapped_control": {
+        "spatial_relation": false,
+        "candidate": {
+          "order": "YVYU",
+          "chroma_origin": "signed",
+          "luma_range": "full",
+          "chroma_range": "full",
+          "matrix": "709"
+        },
+        "held_mae": 71.9512,
+        "distinguished": []
+      }
+    }
+  }
+}

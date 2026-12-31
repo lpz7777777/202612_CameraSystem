@@ -1,0 +1,2 @@
+USB Lab|USB 调试
+Upload + SET: screen and navigation / one photo / off. Until restart.|上传开启后，按 SET 选择画面、单拍或关闭。重启后关闭。

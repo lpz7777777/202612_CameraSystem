@@ -1,0 +1,4 @@
+Studio S37 for 700D.115
+CR2 I/O scheduling and bounded same-image JPEG measurements.
+Test+ probe only: aligned blocks and readback of the just-created source pair.
+No custom DMA programming. Retain both originals and all publication checks.

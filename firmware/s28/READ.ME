@@ -1,0 +1,130 @@
+Studio S28 / EOS 700D 1.1.5 / experimental in-camera film development
+
+S28 keeps S27 tickets and original backups. On a mature automatic job
+the sealed size and a fresh size check count as two observations.
+An idle JPEG worker can credit a slow transfer for one voluntary yield.
+Queue estimates account for the base JPEG and CR2 sizes. The CR2 worker
+can use extra normal pages, with each transfer still capped at 64 KiB.
+Log batch reports the transfer window. pace=sleeps/credits/sleep_ms/
+settled. The latter is a count of mature file size checks.
+S28 moves resident tables out of the small heap. A fragmented LUT can
+use 3 to 11 pages. On automatic memory pressure the same pre-publication
+job waits with its queue intact. Leave playback and LV, release the
+shutter, then wait at standby. If memory is still tight after four
+retries, free resources or pause then resume in Film darkroom. Turn off
+normally if necessary. Eligible S27 tickets resume on the next boot.
+Log alloc=pages/wait_ms/last_stage/small/largest/before/during (bytes).
+
+S28 tries a single 256 KiB JPEG arena, two pinned 128 KiB spans on
+fragmented heaps, then a temporary 256 KiB pool with 320 KiB retry.
+CR2 aligned reads is on by default. Turn it off before the next shot
+to compare with non-aligned reads. Both paths verify the complete candidate.
+S28.LOG records JPEG publication time, split arena use, source read
+times for each CR2 pass, and bytes moved to align input sectors.
+S28 keeps the full JPEG resolution, 4:2:2 sampling, calibrated color,
+EXIF, thumbnail, in-place CR2 preview layout and full output checks.
+Install the matching ML/FILM/JSTREAM.MO, symbols and autoexec.bin together.
+Quick > Preferences > Development order defaults to Paired.
+JPEG pair first allows one later JPEG to precede a pending CR2 preview.
+Native PLAY may keep showing the base image until BOTH stages finish.
+The darkroom marks queued CR2-only work. A published JPEG cannot be
+cancelled from the per-shot menu. Wait for the queue before deleting.
+I/O block limit defaults to Auto (up to 64 KiB; memory can lower it).
+Use smaller limits only to compare card wait times, never remove the
+card or switch the battery while busy.
+
+Quick > Film darkroom shows progress, estimates and recent results.
+Use SET to pause/resume, dial to browse, SET twice to confirm a
+pending cancellation or a permitted retry. The center can stay open
+during development. A pause is cooperative. Finish before ejecting.
+Profiles and stars > Load profile recalls C1 C200, C2 Portra 400 or
+C3 800T by default. SET twice on Save profile stores your own setup.
+Personal layout changes the Q grid, Quick order and LV finder.
+The Quick order refreshes on reopening. In a photo popup, press PLAY
+or LV to discard a preview and continue directly to Canon.
+In the 1x LV film selector hold LEFT to compare, RIGHT to hide the HUD.
+The four Z*.BMP files are optional framing guides under Overlay.
+
+Use P, Tv, Av or M with JPEG or RAW+JPEG, sRGB and a charged battery.
+Load a stock with SET. The Canon JPEG already carries the fast film look
+(Picture Style and both WB shifts). Studio backs up that exact file.
+Canon quick review and PLAY during development show the base image.
+With CR2 film preview on, the automatic worker also builds a new CR2
+for matching new full-size RAW + Large Fine JPEG pairs. It preserves the
+sensor data. It replaces the primary JPEG at its original offset, then
+relocates the two following strips without recompressing those strips. The CR2 container changes. Thumbnails
+and other embedded images stay original. Budget space for an extra RAW
+plus the embedded picture and the backup JPEG for each shot.
+ML/FILM/BACKUP/<folder> retains the original CR2 and base JPEG. Copy
+both to a computer. Wait for idle when possible before powering down.
+Shooting has priority. Keep the camera on until the queue finishes.
+Progress 35% +3 means one photo at 35 percent with three waiting.
+Up to 32 pending entries. A bounded look-ahead accepts only newly
+captured DCF filenames verified vacant before a job. Continuous shooting
+is still subject to the camera buffer, memory, numbering and card speed.
+Unverified shots and queue overflow retain their fast JPEG.
+Release the shutter to resume processing. Leave native playback or
+review to let ML commit the result while the camera is idle. Native menu
+and Live View changes can park filter data in a temporary OUT/*.CTX file.
+Release the shutter and return to stills standby to resume.
+S28 remembers eligible automatic work on this card under ML/FILM.
+A PND record identifies the original. JOK records JPEG completion.
+The queue may restart a frame after normal shutdown. It does not bring
+back deleted photos. Do not remove the card, battery or files during
+processing. Leave playback before expecting work to resume.
+Never pull the card while processing. Wait through CR2 progress. LUT OK means the selected work finished.
+JPG OK means the JPEG succeeded but the paired preview was skipped or
+failed. RAW ! means inspect the backup before taking more pictures.
+Studio releases the temporary linker and supports limited memory. If even
+the JPEG stream needs the photo pool, switching to a native menu or Live
+View can restart just that frame after returning. Normal shooting pauses
+the stream. The original and queue are retained while powered on.
+
+LUT E## shows the failing stage. ML/FILM/S28.LOG (then S28A.LOG to S28G.LOG) is a bounded, local,
+best-effort timing log. E00 means success.
+latency=wheel_count/P95/half_count/P95 in ms, bucket upper bounds.
+0 has no samples, 1001 exceeds one second. Software timings only.
+jpegus: thumbnail and finish time, in microseconds.
+crio: source read, output write and output readback us, then paired blocks.
+pair: split position (0 for paired processing), deferred ms included in wait.
+yieldus: samples and worst software release probe in us, not shutter lag. Times are milliseconds except tus and maxus (microseconds).
+paired=1 means a same-name CR2 was present. raw=1 means preview updated,
+0 off or not paired, 2 not eligible, 3 unsupported layout or mismatch,
+4 existing backup or temp, 5 memory, 6 space, 7 I/O, 8 verify, 9 cancel
+or source changed, 10 rename, 11 original restored, 12 inspect backup. Decoding and encoding include I/O.
+Wait and publish may overlap. E41-42 recipe, E43-46 module, E51-57 JPEG,
+E60-65 memory, E70-74 I/O or card space, E75 backup already present,
+E76-78 publish or restore, E79 checkpoint. Check BACKUP before doing
+anything else after E78. Save the log and affected files.
+
+In photo Live View at 1x, LV film color defaults to "On selection".
+This uses the enhanced preview only when browsing film stocks. After
+SET or MENU the Canon display resumes with the active Style and WB.
+"Native only" keeps Canon rendering even in the chooser. "Continuous LV+"
+keeps the enhanced preview during composition and may reduce frame rate.
+Photo processing is independent of all three preview modes.
+PLAY from stills standby goes directly to Canon playback. Use the
+native dial, magnify buttons and arrows. With RAW+JPEG the camera can
+choose the embedded preview or a cached image. See DCIM for the enhanced JPEG.
+Close playback for the final file swap. With JPEG alone, reopen playback
+after LUT OK if it was showing the earlier image. Do not delete, protect
+or edit a shot while development is pending. Deleting a RAW+JPEG photo
+in Canon playback can remove both files.
+No Studio viewer, prefetch thread or PV cache writes in S28. Old PV/*.BIN
+files may still contain photos. Existing files are not removed.
+Open Studio performance on the Debug tab for the last measurements.
+
+Example for a successful automatic result
+ DCIM/100CANON/IMG_9999.JPG           enhanced full-resolution JPEG
+ ML/FILM/BACKUP/100CANON/IMG_9999.JPG fast film look before enhancement
+If power loss interrupts renames and DCIM lacks a JPEG or CR2,
+copy the same filename from BACKUP into the matching DCIM subdirectory.
+Keep all photos if in doubt. TMP and CTX files are not original photos.
+On the film shelf (-) cancels pending work, otherwise toggles auto.
+(+) creates a manual extra copy under OUT from INPUT.JPG here if supplied,
+otherwise the last camera JPEG. It can grade an already developed image.
+OUT/rrnnnnnn.JPG uses the stock ID and six-digit copy number.
+01.BIN through 10.BIN contain the active 33x33x33 LUTs and parameters.
+ORIGINAL/*.CUB are exact .cube files and FILM.JSN is the JSON recipe book.
+JSTREAM.MO needs its matching symbol table. License in ORIGINAL/IJG.TXT.
+this software is based in part on the work of the Independent JPEG Group

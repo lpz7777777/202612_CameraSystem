@@ -1,0 +1,13 @@
+Studio performance|系统性能监测
+Read only. Turn dial to refresh. Measured since boot.|开机以来的测量值。转动拨轮刷新。
+CPU load|处理器负载
+Free / largest|可用 / 最大连续内存
+Paint / dial|绘制 / 拨轮响应
+Partial / pixels|局部占比 / 更新像素
+SD read / write|读卡 / 写卡
+Decode / LUT / encode|解码 / 调色 / 编码
+Verify / wait|校验 / 等待
+Cache / JPEG|快取 / 解码与用时
+Shot / job / view|拍摄 / 显影 / 回放唤醒
+LUT JPEG (BMP)|成片 (BMP)
+Viewer failed|成片回放异常

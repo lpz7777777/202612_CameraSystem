@@ -1,0 +1,12 @@
+Development log|显影记录
+Active / waiting|当前和等待
+Retry / review / skipped|重试 / 待查 / 跳过
+Last job|最近一次
+Job -1|前 1 次
+Job -2|前 2 次
+Job -3|前 3 次
+Job -4|前 4 次
+Job -5|前 5 次
+Retry preview|重试预览
+Check files|待查
+This boot only. Turn dial to refresh.|本次开机记录。转动拨轮刷新。

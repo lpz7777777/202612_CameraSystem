@@ -1,0 +1,2 @@
+USB remember|USB 长期
+SET: OFF / Read / Upload. All USB hosts. Saved on exit.|按 SET 选择关闭、读取或上传，关机后保留。所有 USB 设备可用。

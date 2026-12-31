@@ -1,0 +1,3 @@
+/* JSTREAM.MO SHA-256 fc6fb56cb5b04dfec70fb697bbd0fee0664db7e5de8ed6ed7c4af98a86abba7c */
+#define LAB_CODEC_BYTES 125780u
+#define LAB_CODEC_HASH 1023491073u

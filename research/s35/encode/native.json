@@ -1,0 +1,33 @@
+{
+  "source": "embedded JPEG example, modeled property server",
+  "bytes_matching": 589,
+  "frames": 7,
+  "header_sha256": "09845025b01a04473201a3ca249d7b44f4becfe0833f358e5889261d4e12a734",
+  "fault_changed_bytes": {
+    "0x30003": 0,
+    "0x30004": 1,
+    "0x30007": 1,
+    "0x30005": 0,
+    "0x30006": 0
+  },
+  "dimensions": [
+    [
+      180,
+      486
+    ],
+    [
+      160,
+      486
+    ],
+    [
+      160,
+      480
+    ],
+    [
+      160,
+      120
+    ]
+  ],
+  "non_header_bytes_verified": false,
+  "actual_dma_addresses_verified": false
+}

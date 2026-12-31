@@ -1,0 +1,12 @@
+# Preserve exact input bytes for the sealed firmware, including mixed legacy EOL.
+* -text
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.md text eol=lf
+*.png binary
+*.dat binary
+*.glyphs binary
+*.bin binary
+*.BIN binary
+*.gz binary
+*.CUB -text

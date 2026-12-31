@@ -1,0 +1,518 @@
+{
+  "scope": "700D.115 isolated ARM control, simulated devices and OS, IJG 10 pixels only",
+  "yuv_to_dcf": {
+    "configs": 32,
+    "resource_tables": 9,
+    "jp": [
+      160,
+      120,
+      "4:2:2"
+    ],
+    "fields": [
+      "return",
+      "length_or_null",
+      "block_indices",
+      "waits"
+    ],
+    "cases": {
+      "normal": [
+        0,
+        32768,
+        [
+          0
+        ],
+        1
+      ],
+      "missing": [
+        7,
+        null,
+        [],
+        0
+      ],
+      "lock_failure": [
+        1,
+        null,
+        [],
+        0
+      ],
+      "unlock_failure": [
+        1,
+        32768,
+        [
+          0
+        ],
+        1
+      ],
+      "timeout": [
+        0,
+        null,
+        [
+          0
+        ],
+        1
+      ],
+      "error": [
+        0,
+        null,
+        [
+          0
+        ],
+        1
+      ],
+      "abort": [
+        0,
+        null,
+        [
+          0
+        ],
+        1
+      ],
+      "input_abort": [
+        0,
+        null,
+        [
+          0
+        ],
+        1
+      ],
+      "only_pop": [
+        0,
+        null,
+        [
+          0
+        ],
+        1
+      ],
+      "only_jp": [
+        0,
+        32768,
+        [
+          0
+        ],
+        2
+      ],
+      "split": [
+        0,
+        32768,
+        [
+          0
+        ],
+        2
+      ],
+      "mixed": [
+        0,
+        null,
+        [
+          0
+        ],
+        1
+      ],
+      "exact": [
+        0,
+        131072,
+        [
+          0
+        ],
+        1
+      ],
+      "zero": [
+        0,
+        0,
+        [
+          0
+        ],
+        1
+      ],
+      "over": [
+        0,
+        131073,
+        [
+          0
+        ],
+        1
+      ],
+      "wrap": [
+        0,
+        135168,
+        [
+          0,
+          0
+        ],
+        1
+      ],
+      "full_after_jp": [
+        0,
+        32768,
+        [
+          0,
+          0
+        ],
+        2
+      ],
+      "cleanup_timeout": [
+        0,
+        32768,
+        [
+          0
+        ],
+        1
+      ],
+      "multiple": [
+        0,
+        118784,
+        [
+          0,
+          1,
+          2,
+          0
+        ],
+        1
+      ]
+    }
+  },
+  "yuv_to_jpeg": {
+    "configs": 28,
+    "fields": [
+      "selector",
+      "resources",
+      "R28",
+      "W21"
+    ],
+    "geometry_fields": [
+      "nx",
+      "ny",
+      "xb",
+      "yb_plus_one",
+      "total_bytes"
+    ],
+    "variant_zero": [
+      [
+        0,
+        25,
+        [
+          8,
+          215,
+          1152,
+          8,
+          17915904
+        ],
+        [
+          8,
+          431,
+          40,
+          1,
+          155520
+        ]
+      ],
+      [
+        1,
+        30,
+        [
+          8,
+          143,
+          1152,
+          12,
+          17915904
+        ],
+        [
+          8,
+          287,
+          36,
+          1,
+          93312
+        ]
+      ],
+      [
+        2,
+        25,
+        [
+          8,
+          107,
+          1152,
+          16,
+          17915904
+        ],
+        [
+          8,
+          215,
+          36,
+          2,
+          139968
+        ]
+      ],
+      [
+        5,
+        35,
+        null,
+        null
+      ],
+      [
+        6,
+        33,
+        null,
+        null
+      ],
+      [
+        15,
+        42,
+        [
+          0,
+          0,
+          10368,
+          1728,
+          17915904
+        ],
+        [
+          0,
+          0,
+          320,
+          320,
+          102400
+        ]
+      ],
+      [
+        16,
+        42,
+        [
+          0,
+          0,
+          10368,
+          1728,
+          17915904
+        ],
+        [
+          0,
+          0,
+          320,
+          240,
+          76800
+        ]
+      ]
+    ],
+    "read_too_large": 20,
+    "read_unknown": 8,
+    "lock_failure_start_requested": true,
+    "stale_length_after_error": 32768,
+    "full_block_indices": [
+      0,
+      0
+    ],
+    "coverage_segments": {
+      "W20": 31104,
+      "R28": 15552,
+      "W21": 3888
+    },
+    "observed_shape_candidates": {
+      "W20": [
+        [
+          17,
+          3
+        ],
+        [
+          576,
+          431
+        ],
+        [
+          576,
+          431
+        ]
+      ],
+      "R28": [
+        [
+          8,
+          215
+        ],
+        [
+          1152,
+          7
+        ],
+        [
+          1152,
+          7
+        ]
+      ],
+      "W21": [
+        [
+          8,
+          431
+        ],
+        [
+          40,
+          0
+        ],
+        [
+          40,
+          0
+        ]
+      ]
+    },
+    "W21_relative_offset": 9720
+  },
+  "image_play": {
+    "fields": [
+      "callback_code",
+      "semaphore_waits",
+      "event_bits",
+      "unmatched_unreg"
+    ],
+    "cases": {
+      "normal": [
+        0,
+        1,
+        [
+          2,
+          1
+        ],
+        0
+      ],
+      "lock_failure": [
+        0,
+        1,
+        [
+          2,
+          1
+        ],
+        0
+      ],
+      "unlock_failure": [
+        0,
+        1,
+        [
+          2,
+          1
+        ],
+        0
+      ],
+      "header_timeout": [
+        9,
+        2,
+        [],
+        3
+      ],
+      "header_error": [
+        3,
+        1,
+        [
+          2
+        ],
+        3
+      ],
+      "timeout": [
+        9,
+        2,
+        [
+          2
+        ],
+        0
+      ],
+      "jp_only": [
+        9,
+        2,
+        [
+          2
+        ],
+        0
+      ],
+      "w_only": [
+        9,
+        1,
+        [
+          2
+        ],
+        0
+      ],
+      "abort_jp": [
+        0,
+        1,
+        [
+          2,
+          1
+        ],
+        0
+      ],
+      "jp_abort": [
+        9,
+        1,
+        [
+          2
+        ],
+        0
+      ],
+      "jp_pop": [
+        0,
+        1,
+        [
+          2,
+          1
+        ],
+        0
+      ],
+      "jp_complete": [
+        0,
+        1,
+        [
+          2,
+          1
+        ],
+        0
+      ],
+      "cleanup_failure": [
+        9,
+        2,
+        [
+          2
+        ],
+        0
+      ],
+      "read_pending": [
+        0,
+        2,
+        [
+          2,
+          1
+        ],
+        0
+      ],
+      "jp_error": [
+        11,
+        2,
+        [
+          2,
+          2
+        ],
+        0
+      ]
+    }
+  },
+  "single": {
+    "geometry": [
+      1728,
+      8
+    ],
+    "raw_bytes": 27648,
+    "reference_bytes": 11244,
+    "jpeg_sha256": "0616c63c54d5986c70cfae5659c5be0c561002252068f64fc908fb7729910d36",
+    "raw_sha256": "49112b85cfa8c5614a971e689145d2c64df017f84778dc0d3ec506f45114c6a2",
+    "source_sha256": "68dc611ee4b096c9b241fe59a7b921df0c0f9d17891319bb61fa5c7843db134a",
+    "decode": {
+      "logical": 11244,
+      "padded": 12288,
+      "write": 27648,
+      "read_segments": 256,
+      "write_segments": 88,
+      "guarded_storage": 57344
+    },
+    "direct_print": {
+      "read": 27648,
+      "write_capacity": 131072,
+      "read_segments": 112,
+      "write_segments": 48,
+      "dqt_bytes_different": 118
+    },
+    "rejected_bad_maps": 5,
+    "model_event_orders": 6,
+    "model_negative_tests": 24,
+    "image_engine": "host IJG 10 only",
+    "real_driver_authorized": false
+  }
+}

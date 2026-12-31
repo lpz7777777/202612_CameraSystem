@@ -1,0 +1,40 @@
+Studio S12 / EOS 700D 1.1.5 / experimental in-camera film development
+
+Use P, Tv, Av or M with JPEG or RAW+JPEG, sRGB and a charged battery.
+Load a stock with SET. The Canon JPEG already carries the fast film look
+(Picture Style and both WB shifts). S12 backs up that exact file.
+Quick review is a reduced-resolution approximation on the built-in LCD.
+RAW data and the CR2 embedded preview remain untouched.
+Shooting has priority. Keep the camera on until the queue finishes.
+Progress 35% +3 means one photo at 35 percent with three waiting.
+Up to 32 pending entries. A bounded look-ahead accepts only newly
+captured DCF filenames verified vacant before a job. Continuous shooting
+is still subject to the camera buffer, memory, numbering and card speed.
+Unverified shots and queue overflow retain their fast JPEG.
+Holding the shutter or using playback can pause processing. Native menu
+and Live View changes can park filter data in a temporary OUT/*.CTX file.
+Release the shutter and return to stills standby to resume. Neither the
+queue nor interrupted work survives power off or card removal.
+Never pull the card while processing. LUT OK means a completed render.
+
+After completion press PLAY from stills standby for the read-only LUT JPEG
+viewer. It decodes the verified DCIM JPEG. Use left, right or the dial for
+up to 32 completed frames from this boot. PLAY again enters Canon playback,
+MENU or half-shutter exits. An unavailable viewer falls back to Canon.
+Canon native playback may show cached data or the original RAW preview.
+Do not use the delete button in the LUT viewer. Manage files in Canon.
+
+Example for a successful automatic result
+ DCIM/100CANON/IMG_3085.JPG           enhanced full-resolution JPEG
+ ML/FILM/BACKUP/100CANON/IMG_3085.JPG fast film look before enhancement
+If a power loss interrupts the pair of renames and DCIM lacks a JPEG,
+copy the same filename from BACKUP into the matching DCIM subdirectory.
+Keep all photos if in doubt. TMP and CTX files are not original photos.
+On the film shelf (-) cancels pending work, otherwise toggles auto.
+(+) creates a manual extra copy under OUT from INPUT.JPG here if supplied,
+otherwise the last camera JPEG. It can grade an already developed image.
+OUT/rrnnnnnn.JPG uses the stock ID and six-digit copy number.
+01.BIN through 10.BIN contain the active 33x33x33 LUTs and parameters.
+ORIGINAL/*.CUB are exact .cube files and FILM.JSN is the JSON recipe book.
+JSTREAM.MO needs its matching symbol table. License in ORIGINAL/IJG.TXT.
+this software is based in part on the work of the Independent JPEG Group

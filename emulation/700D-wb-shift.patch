@@ -1,0 +1,20 @@
+--- a/hw/eos/mpu_spells/700D.h
++++ b/hw/eos/mpu_spells/700D.h
+@@ -771,6 +771,17 @@
+     #include "UILock.h"
+     #include "CardFormat.h"
+     #include "MpuProperties.h"
++
++    /* Echo the signed 8-bit WB shift on each axis, like the existing
++     * WB mode handler. No persistence, color processing or lens model. */
++    { { 0x06, 0x05, 0x01, 0x10, ARG0, 0x00 }, .description = "PROP_WBS_GM", .out_spells = {
++        { 0x06, 0x05, 0x01, 0x10, ARG0, 0x00 },
++        { 0 } } },
++
++    { { 0x06, 0x05, 0x01, 0x11, ARG0, 0x00 }, .description = "PROP_WBS_BA", .out_spells = {
++        { 0x06, 0x05, 0x01, 0x11, ARG0, 0x00 },
++        { 0 } } },
++
+     #include "GPS.h"
+     #include "LiveView.h"
+     #include "Shutdown.h"

@@ -1,0 +1,578 @@
+{
+  "scope": "700D.115 ARM control only, synthetic JP and EDmac events, no device",
+  "direct_branches": {
+    "0xff4006a4": [
+      "0xff23947c",
+      "0xff239640",
+      "0xff3f9834"
+    ],
+    "0xff400f9c": [
+      "0xff239800",
+      "0xff3fa144"
+    ],
+    "0xff4010e0": [
+      "0xff239804",
+      "0xff3fa148"
+    ],
+    "0xff401610": [],
+    "0xff4014cc": [
+      "0xff401690"
+    ],
+    "0xff401694": [],
+    "0xff401758": []
+  },
+  "pack": {
+    "step": 4096,
+    "passed": 94,
+    "largest": 385024,
+    "failed_32_aligned": 262240
+  },
+  "tiles": [
+    {
+      "name": "Canon 3200",
+      "width": 5184,
+      "height": 8,
+      "max_tile_jpeg": 25118,
+      "pack_raw_ok": false,
+      "pack_32": 25120,
+      "physical_read": 28672,
+      "write": 82944,
+      "geometry": [
+        1,
+        33,
+        160,
+        64,
+        8
+      ],
+      "passed": 2
+    },
+    {
+      "name": "Canon 3200",
+      "width": 2592,
+      "height": 8,
+      "max_tile_jpeg": 14301,
+      "pack_raw_ok": false,
+      "pack_32": 14304,
+      "physical_read": 16384,
+      "write": 41472,
+      "geometry": [
+        1,
+        17,
+        160,
+        32,
+        8
+      ],
+      "passed": 4
+    },
+    {
+      "name": "Canon 3200",
+      "width": 1728,
+      "height": 8,
+      "max_tile_jpeg": 11288,
+      "pack_raw_ok": true,
+      "pack_32": 11296,
+      "physical_read": 12288,
+      "write": 27648,
+      "geometry": [
+        1,
+        11,
+        160,
+        128,
+        8
+      ],
+      "passed": 6
+    },
+    {
+      "name": "Canon 3200",
+      "width": 1296,
+      "height": 8,
+      "max_tile_jpeg": 9095,
+      "pack_raw_ok": false,
+      "pack_32": 9120,
+      "physical_read": 12288,
+      "write": 20736,
+      "geometry": [
+        1,
+        9,
+        160,
+        16,
+        8
+      ],
+      "passed": 8
+    },
+    {
+      "name": "Studio 3200",
+      "width": 5184,
+      "height": 8,
+      "max_tile_jpeg": 24451,
+      "pack_raw_ok": false,
+      "pack_32": 24480,
+      "physical_read": 24576,
+      "write": 82944,
+      "geometry": [
+        1,
+        33,
+        160,
+        64,
+        8
+      ],
+      "passed": 2
+    },
+    {
+      "name": "Studio 3200",
+      "width": 2592,
+      "height": 8,
+      "max_tile_jpeg": 13687,
+      "pack_raw_ok": false,
+      "pack_32": 13696,
+      "physical_read": 16384,
+      "write": 41472,
+      "geometry": [
+        1,
+        17,
+        160,
+        32,
+        8
+      ],
+      "passed": 4
+    },
+    {
+      "name": "Studio 3200",
+      "width": 1728,
+      "height": 8,
+      "max_tile_jpeg": 10669,
+      "pack_raw_ok": false,
+      "pack_32": 10688,
+      "physical_read": 12288,
+      "write": 27648,
+      "geometry": [
+        1,
+        11,
+        160,
+        128,
+        8
+      ],
+      "passed": 6
+    },
+    {
+      "name": "Studio 3200",
+      "width": 1296,
+      "height": 8,
+      "max_tile_jpeg": 8570,
+      "pack_raw_ok": true,
+      "pack_32": 8576,
+      "physical_read": 12288,
+      "write": 20736,
+      "geometry": [
+        1,
+        9,
+        160,
+        16,
+        8
+      ],
+      "passed": 8
+    },
+    {
+      "name": "Studio 3203",
+      "width": 5184,
+      "height": 8,
+      "max_tile_jpeg": 23722,
+      "pack_raw_ok": false,
+      "pack_32": 23744,
+      "physical_read": 24576,
+      "write": 82944,
+      "geometry": [
+        1,
+        33,
+        160,
+        64,
+        8
+      ],
+      "passed": 2
+    },
+    {
+      "name": "Studio 3203",
+      "width": 2592,
+      "height": 8,
+      "max_tile_jpeg": 12616,
+      "pack_raw_ok": true,
+      "pack_32": 12640,
+      "physical_read": 16384,
+      "write": 41472,
+      "geometry": [
+        1,
+        17,
+        160,
+        32,
+        8
+      ],
+      "passed": 4
+    },
+    {
+      "name": "Studio 3203",
+      "width": 1728,
+      "height": 8,
+      "max_tile_jpeg": 9983,
+      "pack_raw_ok": false,
+      "pack_32": 9984,
+      "physical_read": 12288,
+      "write": 27648,
+      "geometry": [
+        1,
+        11,
+        160,
+        128,
+        8
+      ],
+      "passed": 6
+    },
+    {
+      "name": "Studio 3203",
+      "width": 1296,
+      "height": 8,
+      "max_tile_jpeg": 7748,
+      "pack_raw_ok": true,
+      "pack_32": 7776,
+      "physical_read": 8192,
+      "write": 20736,
+      "geometry": [
+        1,
+        9,
+        160,
+        16,
+        8
+      ],
+      "passed": 8
+    },
+    {
+      "name": "Studio 3204",
+      "width": 5184,
+      "height": 8,
+      "max_tile_jpeg": 24201,
+      "pack_raw_ok": false,
+      "pack_32": 24224,
+      "physical_read": 24576,
+      "write": 82944,
+      "geometry": [
+        1,
+        33,
+        160,
+        64,
+        8
+      ],
+      "passed": 2
+    },
+    {
+      "name": "Studio 3204",
+      "width": 2592,
+      "height": 8,
+      "max_tile_jpeg": 12756,
+      "pack_raw_ok": true,
+      "pack_32": 12768,
+      "physical_read": 16384,
+      "write": 41472,
+      "geometry": [
+        1,
+        17,
+        160,
+        32,
+        8
+      ],
+      "passed": 4
+    },
+    {
+      "name": "Studio 3204",
+      "width": 1728,
+      "height": 8,
+      "max_tile_jpeg": 10149,
+      "pack_raw_ok": false,
+      "pack_32": 10176,
+      "physical_read": 12288,
+      "write": 27648,
+      "geometry": [
+        1,
+        11,
+        160,
+        128,
+        8
+      ],
+      "passed": 6
+    },
+    {
+      "name": "Studio 3204",
+      "width": 1296,
+      "height": 8,
+      "max_tile_jpeg": 7865,
+      "pack_raw_ok": false,
+      "pack_32": 7872,
+      "physical_read": 8192,
+      "write": 20736,
+      "geometry": [
+        1,
+        9,
+        160,
+        16,
+        8
+      ],
+      "passed": 8
+    }
+  ],
+  "divread": [
+    {
+      "initial_bytes": 4096,
+      "remaining": [
+        7192,
+        3096,
+        0
+      ],
+      "actions": [
+        "lock",
+        "input_suite",
+        "read_start",
+        "refill",
+        "refill",
+        "write_set",
+        "write_start"
+      ],
+      "callbacks": [],
+      "write": 27648
+    },
+    {
+      "initial_bytes": 8192,
+      "remaining": [
+        3096,
+        0
+      ],
+      "actions": [
+        "lock",
+        "input_suite",
+        "read_start",
+        "refill",
+        "write_set",
+        "write_start"
+      ],
+      "callbacks": [],
+      "write": 27648
+    },
+    {
+      "initial_bytes": 11288,
+      "remaining": [
+        0
+      ],
+      "actions": [
+        "lock",
+        "input_suite",
+        "read_start",
+        "write_set",
+        "write_start"
+      ],
+      "callbacks": [],
+      "write": 27648
+    }
+  ],
+  "limits": {
+    "oversized_sof": [
+      {
+        "path": "Dec",
+        "scale": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "header": [
+          5184,
+          3456
+        ],
+        "caller": [
+          1728,
+          8
+        ],
+        "write": 35831808
+      },
+      {
+        "path": "DivRead",
+        "scale": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "header": [
+          5184,
+          3456
+        ],
+        "caller": [
+          1728,
+          8
+        ],
+        "write": 35831808
+      },
+      {
+        "path": "Dec",
+        "scale": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "header": [
+          5184,
+          3456
+        ],
+        "caller": [
+          1728,
+          8
+        ],
+        "write": 17915904
+      },
+      {
+        "path": "DivRead",
+        "scale": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "header": [
+          5184,
+          3456
+        ],
+        "caller": [
+          1728,
+          8
+        ],
+        "write": 17915904
+      },
+      {
+        "path": "Dec",
+        "scale": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "header": [
+          5184,
+          3456
+        ],
+        "caller": [
+          1728,
+          8
+        ],
+        "write": 17915904
+      },
+      {
+        "path": "DivRead",
+        "scale": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "header": [
+          5184,
+          3456
+        ],
+        "caller": [
+          1728,
+          8
+        ],
+        "write": 17915904
+      },
+      {
+        "path": "Dec",
+        "scale": [
+          2,
+          1,
+          2,
+          1
+        ],
+        "header": [
+          5184,
+          3456
+        ],
+        "caller": [
+          1728,
+          8
+        ],
+        "write": 8957952
+      },
+      {
+        "path": "DivRead",
+        "scale": [
+          2,
+          1,
+          2,
+          1
+        ],
+        "header": [
+          5184,
+          3456
+        ],
+        "caller": [
+          1728,
+          8
+        ],
+        "write": 8957952
+      }
+    ],
+    "sample22_write": 55296,
+    "sample41_status": 3,
+    "completion": {
+      "complete_WJ": [
+        [
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "complete_JW": [
+        [
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "abort_WJ": [
+        [
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "abort_JW": [
+        [
+          2
+        ],
+        [
+          2
+        ]
+      ],
+      "pop_WJ": [
+        [
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "pop_JW": [
+        [
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    }
+  }
+}

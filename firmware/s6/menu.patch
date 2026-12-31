@@ -1,0 +1,373 @@
+--- a/src/menu.c
++++ b/src/menu.c
+@@ -205,6 +205,26 @@
+ //~ #define g_submenu_width 720
+ static int redraw_flood_stop = 0;
+ 
++/* Internal LCD, photo mode only. During the brief return to ShootOlcApp,
++ * defer any queued native redraw until the destination has taken over. */
++static volatile int studio_menu_lcd;
++static volatile int studio_direct_quick;
++static void piggyback_canon_menu(void);
++
++static int studio_shoot_dialog(void)
++{
++    extern thunk ShootOlcApp_handler;
++    return DISPLAY_IS_ON && !lv && !LV_PAUSED && !CURRENT_GUI_MODE &&
++           gui_state == GUISTATE_IDLE && !sensor_cleaning && !ml_shutdown_requested &&
++           !EXT_MONITOR_CONNECTED && !lens_info.job_state && !is_movie_mode() &&
++           (intptr_t)get_current_dialog_handler() == (intptr_t)&ShootOlcApp_handler;
++}
++static volatile int studio_menu_returning;
++int studio_menu_handoff(void)
++{
++    return studio_menu_returning;
++}
++
+ #define MENU_REDRAW 1
+ 
+ static int hist_countdown = 3; // histogram is slow, so draw it less often
+@@ -307,6 +327,54 @@
+ #define ST_QUICK (-19)
+ #define ST_FILM (-20)
+ #define ST_TOOLS (-21)
++/* 700D.115: the shooting MPU can use the dial itself when GUI mode is
++ * zero. Keep ML's standard live-view dialog behind an otherwise clear
++ * bitmap while browsing. No change to exposure or to Canon key settings. */
++static volatile int studio_preview;
++static volatile int studio_preview_clear;
++static volatile int studio_menu_opening;
++
++/* No drawing or locks in the GUI task. Re-queue the first composite as
++ * soon as the host has repainted, without waiting for the next timer tick. */
++void studio_host_changed(void)
++{
++    if (studio_direct_quick && menu_shown && !studio_shoot_dialog())
++        menu_redraw();
++    if (studio_menu_opening && studio_menu_lcd && menu_shown && !studio_preview &&
++        CURRENT_GUI_MODE == GUIMODE_ML_MENU && !canon_gui_front_buffer_disabled())
++        menu_redraw();
++}
++
++static int studio_preview_enter(void)
++{
++    if (studio_preview || !gui_sem || !DISPLAY_IS_ON || !LV_NON_PAUSED ||
++        EXT_MONITOR_CONNECTED || RECORDING || is_movie_mode() || sensor_cleaning ||
++        ml_shutdown_requested || menu_redraw_blocked) return 0;
++    if (menu_shown && CURRENT_GUI_MODE != GUIMODE_ML_MENU) return 0;
++    if (!menu_shown && (gui_state != GUISTATE_IDLE || CURRENT_GUI_MODE > 3)) return 0;
++    studio_preview_clear = 1;
++    studio_preview = 1;
++    if (!menu_shown) gui_open_menu();
++    return 1;
++}
++
++static int studio_preview_ready(void)
++{
++    return studio_preview == 1 && menu_shown && !studio_menu_opening &&
++           CURRENT_GUI_MODE == GUIMODE_ML_MENU && gui_state != GUISTATE_MENUDISP &&
++           DISPLAY_IS_ON && LV_NON_PAUSED && !EXT_MONITOR_CONNECTED &&
++           !is_movie_mode() && !RECORDING && !sensor_cleaning && !ml_shutdown_requested;
++}
++
++static void studio_preview_leave(void)
++{
++    if (studio_preview == 1)
++    {
++        studio_preview = 2;
++        if (menu_shown) gui_stop_menu();
++    }
++}
++
+ #include "film.inc"
+ static CONFIG_INT("studio.rolls",studio_rolls,1);
+ #include "studio_tools.inc"
+@@ -3059,7 +3127,7 @@
+         );
+     }
+ 
+-    if (!CURRENT_GUI_MODE)
++    if (!CURRENT_GUI_MODE && !studio_direct_quick)
+     {
+         // we can't use the scrollwheel
+         // and you need to be careful because you will change shooting settings while recording!
+@@ -4787,6 +4855,9 @@
+ static void
+ menu_redraw_do()
+ {
++    if (studio_preview) return;
++    if (studio_menu_opening && studio_menu_lcd && !canon_gui_front_buffer_disabled())
++        canon_gui_disable_front_buffer(0);
+     menu_damage = 0;
+     //~ g_submenu_width = 720;
+ 
+@@ -4875,7 +4946,7 @@
+             // copy image to main buffer
+             bmp_draw_to_idle(0);
+ 
+-            if (menu_redraw_cancel)
++            if (menu_redraw_cancel || !menu_shown || studio_preview)
+             {
+                 /* maybe next time */
+                 menu_redraw_cancel = 0;
+@@ -4958,6 +5029,26 @@
+ 
+ static int menu_ensure_canon_dialog()
+ {
++    /* Quick is a read-only landing page of shortcuts. Show it directly
++     * over the shooting screen. Physical dial input on this body requires
++     * a host dialog, so obtain one before showing any other menu. */
++    if (studio_direct_quick)
++    {
++        if (!studio_shoot_dialog()) return 0;
++        struct menu *top = get_selected_toplevel_menu();
++        if (top && top->icon == ST_QUICK && !SUBMENU_OR_EDIT && !menu_help_active &&
++            !customize_mode && !junkie_mode)
++        {
++            if (!canon_gui_front_buffer_disabled()) canon_gui_disable_front_buffer(0);
++            return 1;
++        }
++        if (!menu_shown) return 0;
++        studio_menu_opening = 1;
++        studio_direct_quick = 0;
++        piggyback_canon_menu();
++        studio_menu_opening = 0;
++        if (!menu_shown) return 0;
++    }
+ #ifndef CONFIG_VXWORKS
+     if (CURRENT_GUI_MODE != GUIMODE_ML_MENU && CURRENT_GUI_MODE != GUIMODE_PLAY)
+     {
+@@ -5218,6 +5309,9 @@
+ 
+     if (!menu_shown)
+         return 1;
++    /* The preview worker handles navigation before ML dispatch. A key
++     * that cancels preview must never activate a hidden menu entry. */
++    if (studio_preview) return 1;
+     if (!DISPLAY_IS_ON)
+     {
+         if (event->param != BGMT_PRESS_HALFSHUTTER)
+@@ -5269,6 +5363,12 @@
+ 
+     int menu_needs_full_redraw = 0; // if true, do not allow quick redraws
+     
++    if (button_code == BGMT_PLAY && !IS_FAKE(event) && menu &&
++        menu->icon == ST_FILM && studio_style && !customize_mode && !junkie_mode &&
++        !SUBMENU_OR_EDIT && !menu_lv_transparent_mode && !menu_help_active &&
++        studio_film_lv_from_menu(get_selected_menu_entry(menu)))
++        return 0;
++
+     if (shelf_handle_key(menu, button_code, roll_data != NULL))
+     {
+         menu_damage = 1;
+@@ -5695,6 +5795,25 @@
+     NotifyBoxHide();
+     if (new_gui_mode != (int)CURRENT_GUI_MODE) 
+     { 
++        if (studio_menu_lcd)
++        {
++            /* Retain ownership of the bitmap while Canon
++             * opens the host dialog. The stock flood task re-enables the
++             * native front buffer five times, exposing the Canon tabs. */
++            redraw_flood_stop = 0;
++            SetGUIRequestMode(new_gui_mode);
++            for (int i = 0; i < 30 && !ml_shutdown_requested; ++i)
++            {
++                if (CURRENT_GUI_MODE == new_gui_mode)
++                {
++                    if (!canon_gui_front_buffer_disabled() || i >= 4) break;
++                }
++                msleep(10);
++            }
++            canon_gui_disable_front_buffer(0);
++            redraw_flood_stop = 1;
++            return;
++        }
+         start_redraw_flood();
+         if (lv) bmp_off(); // mask out the underlying Canon menu :)
+         SetGUIRequestMode(new_gui_mode); msleep(200); 
+@@ -5729,7 +5848,13 @@
+ 
+     DryosDebugMsg(0, 15, "in menu_open");
+     
+-    if (studio_home && !junkie_mode)
++    if (studio_preview == 2)
++    {
++        studio_preview = 0;
++        return;
++    }
++    studio_menu_opening = 1;
++    if (!studio_preview && studio_home && !junkie_mode)
+     {
+         menu_first_by_icon = ST_QUICK;
+         select_menu_by_icon(ST_QUICK);
+@@ -5759,12 +5884,20 @@
+     customize_mode = 0;
+     menu_help_active = 0;
+     keyrepeat = 0;
++    studio_menu_lcd = DISPLAY_IS_ON && !EXT_MONITOR_CONNECTED && !is_movie_mode() &&
++                      !RECORDING && !LV_PAUSED && !sensor_cleaning && !ml_shutdown_requested &&
++                      gui_state == GUISTATE_IDLE && !CURRENT_GUI_MODE;
++    /* Transfer the dashboard's hold under BMP_LOCK before publishing
++     * menu_shown. The first menu frame is rendered in the idle bitmap. */
++    studio_direct_quick = studio_menu_lcd && !studio_preview && studio_style &&
++                          studio_home && !junkie_mode && studio_shoot_dialog();
++    if (studio_menu_lcd) canon_gui_disable_front_buffer(0);
+     menu_shown = 1;
+     //~ menu_hidden_should_display_help = 0;
+     if (lv)
+         menu_zebras_mirror_dirty = 1;
+ 
+-    piggyback_canon_menu();
++    if (!studio_direct_quick) piggyback_canon_menu();
+     canon_gui_disable_front_buffer(0);
+     if (lv && EXT_MONITOR_CONNECTED)
+         clrscr();
+@@ -5772,14 +5905,27 @@
+ #if !defined(CONFIG_XF605)
+     CancelDateTimer();
+ #endif
+-    menu_redraw_full();
++    studio_menu_opening = 0;
++    if (studio_preview == 2) gui_stop_menu();
++    else if (!studio_preview) menu_redraw_full();
+ }
+ 
+ static void menu_close() 
+ { 
+     if (!menu_shown)
+         return;
++    /* The redraw task may still be acquiring the host after the first
++     * selection. Let that bounded transition finish before releasing it. */
++    for (int i = 0; i < 35 && studio_menu_opening && !ml_shutdown_requested; ++i)
++        msleep(10);
++    int direct = studio_direct_quick;
++    studio_direct_quick = 0;
++    studio_menu_returning = studio_menu_lcd && !lv && studio_dashboard &&
++                            !ml_shutdown_requested && DISPLAY_IS_ON && !EXT_MONITOR_CONNECTED &&
++                            (direct ? studio_shoot_dialog() : CURRENT_GUI_MODE == GUIMODE_ML_MENU) &&
++                            !sensor_cleaning;
+     menu_shown = false;
++    studio_preview = 0;
+     shelf_reset();
+ 
+     customize_mode = 0;
+@@ -5788,7 +5934,28 @@
+     lens_focus_stop();
+     menu_lv_transparent_mode = 0;
+     
+-    close_canon_menu();
++    if (!direct) close_canon_menu();
++    studio_menu_lcd = 0;
++    if (studio_menu_returning)
++    {
++        /* Only wait for the actual shooting screen. Never draw a dashboard
++         * over a native control, photo review, warning or a shutdown. */
++        extern int studio_dashboard_resume(void);
++        int accepted = 0;
++        for (int i = 0; i < 35 && !ml_shutdown_requested && !lv &&
++                 !sensor_cleaning && !lens_info.job_state && !EXT_MONITOR_CONNECTED; ++i)
++        {
++            if (CURRENT_GUI_MODE && CURRENT_GUI_MODE != GUIMODE_ML_MENU) break;
++            if (DISPLAY_IS_ON && !CURRENT_GUI_MODE && display_idle())
++            {
++                accepted = studio_dashboard_resume();
++                if (accepted) break;
++            }
++            msleep(10);
++        }
++        studio_menu_returning = 0;
++        if (accepted) return;
++    }
+     canon_gui_enable_front_buffer(0);
+ 
+     #ifdef FEATURE_VRAM_RGBA
+--- a/src/studio_ui.inc
++++ b/src/studio_ui.inc
+@@ -154,12 +154,20 @@
+     }
+     if (!a || !a[0]) a="INFO  Help";
+     const int roll_hint=e->select==studio_film_select && !studio_rolls && roll_data;
+-    if (!warn && studio_film_lv_enabled && e->select==studio_jump && (unsigned)e->priv==1)
+-        b="SET opens. In photo LV hold SET and turn dial.";
++    if (studio_direct_quick && e->select==studio_jump && (unsigned)e->priv==1)
++        a="SET opens Film. Use the dial there.";
++    int film_lv=lv && !is_movie_mode() && !RECORDING;
++    int lv_hint=film_lv && e->select==studio_film_select && e->priv;
++    if (!warn && e->select==studio_jump && (unsigned)e->priv==1)
++    {
++        if (film_lv) b="Open Film, then press PLAY to preview.";
++        else if (studio_film_lv_enabled) b="SET opens. In photo LV hold SET and turn dial.";
++    }
+     if (!warn && edit_mode) b="Up / Down  Adjust     SET  Done";
+     if (!CURRENT_GUI_MODE && !warn) b="Use the arrow keys. The wheel controls the camera.";
+     bmp_fill(ST_RULE,0,414,720,1);
+-    st_text(a,21,416,roll_hint?532:678,FONT_MED,ST_TEXT,ST_INK,0);
++    st_text(a,21,416,lv_hint?354:roll_hint?532:678,FONT_MED,ST_TEXT,ST_INK,0);
++    if (lv_hint) st_text("PLAY  Preview",378,416,168,FONT_MED,ST_ACCENT,ST_INK,1);
+     if (roll_hint) st_text("Q  Rolls",555,416,142,FONT_MED,ST_ACCENT,ST_INK,1);
+     if (!audio_meters_are_drawn())
+     {
+--- a/src/shelf.inc
++++ b/src/shelf.inc
+@@ -151,6 +151,15 @@
+ {
+     bmp_fill(ST_RULE,18,439,684,1);
+     if (audio_meters_are_drawn()) return;
++    if (lv && !is_movie_mode() && !RECORDING && !restore)
++    {
++        shelf_key(19,60,"Dial","Roll",62,ST_TEXT,0);
++        shelf_key(162,42,0,"Shelf",62,ST_TEXT,2);
++        shelf_key(287,66,"PLAY","Preview",91,ST_ACCENT,0);
++        shelf_key(469,51,"SET","Load",63,ST_TEXT,0);
++        shelf_key(603,32,"Q","List",66,ST_TEXT,0);
++        return;
++    }
+     shelf_key(20,42,0,"Tabs",65,ST_TEXT,1);
+     shelf_key(150,62,"Dial","Roll",68,ST_TEXT,0);
+     shelf_key(301,42,0,"Shelf",70,ST_TEXT,2);
+--- a/src/s4_lv_hud.inc
++++ b/src/s4_lv_hud.inc
+@@ -2,19 +2,25 @@
+ void studio_film_lv_draw(void)
+ {
+     int id=studio_film_lv_id();
+-    if (id<1 || id>=COUNT(studio_film_stock)) return;
++    if (id<0 || id>=COUNT(studio_film_stock)) return;
+     BMP_LOCK(
+-        if (lv && DISPLAY_IS_ON && !gui_menu_shown() && studio_film_lv_active() &&
+-            !studio_film_powering_off() && liveview_display_idle())
++        if (studio_preview_ready() && studio_film_lv_active() && !studio_film_powering_off())
+         {
++            if (studio_preview_clear)
++            {
++                bmp_fill(COLOR_EMPTY,0,0,720,480);
++                studio_preview_clear=0;
++                bmp_on();
++            }
+             char number[12];
+-            snprintf(number,sizeof(number),"%02d",id);
++            if (id) snprintf(number,sizeof(number),"%02d",id);
++            else snprintf(number,sizeof(number),"--");
+             bmp_fill(ST_INK,58,51,604,44);
+             bmp_fill(ST_ACCENT,58,51,54,44);
+             st_text(number,70,57,41,FONT_MED,COLOR_BLACK,ST_ACCENT,0);
+-            st_text(studio_film_stock[id].name,123,57,351,FONT_MED_LARGE,ST_TEXT,ST_INK,0);
++            st_text(id?studio_film_stock[id].name:"Original",123,57,351,FONT_MED_LARGE,ST_TEXT,ST_INK,0);
+             st_text(studio_film_lv_status(),476,57,171,FONT_MED,ST_ACCENT,ST_INK,1);
+-            const char *tips="Dial: film    SET: keep    MENU: undo";
++            const char *tips="Dial or Up/Down    SET keep    MENU undo";
+             int w=MIN(544,bmp_string_width(FONT_MED,rbf_translate(tips)));
+             bmp_fill(ST_INK,340-w/2,384,w+40,37);
+             st_text(tips,360-w/2,386,w,FONT_MED,ST_TEXT,ST_INK,0);
+--- a/src/gui.c
++++ b/src/gui.c
+@@ -172,6 +172,8 @@
+         /* A status key can legitimately open a Canon control or warning. */
+         extern void studio_dashboard_check_dialog(void);
+         studio_dashboard_check_dialog();
++        extern void studio_host_changed(void);
++        studio_host_changed();
+         #endif
+     }
+ }

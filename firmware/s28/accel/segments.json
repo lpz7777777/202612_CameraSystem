@@ -1,0 +1,182 @@
+{
+  "module": "fc6fb56cb5b04dfec70fb697bbd0fee0664db7e5de8ed6ed7c4af98a86abba7c",
+  "rows": [
+    {
+      "frame": 3163,
+      "layers": [
+        11,
+        11,
+        11
+      ],
+      "exact": true,
+      "jpeg_bytes": 7484297,
+      "thumbnail_bytes": 9765,
+      "jpeg_sha256": "fd79ba7058f7dfbf9573eeaeafce4e09b0f9f25f54f6e6cf5cf5a4bbe6ebefc3",
+      "budget_used": 237064,
+      "spare": 25080,
+      "checks": 6916,
+      "arm": "ARM main 7484297 CRC32 d1e6d36f arena 237064 / 262144 color workspace 1047568 stack 1624 matches_host True"
+    },
+    {
+      "frame": 3164,
+      "layers": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        3
+      ],
+      "exact": true,
+      "jpeg_bytes": 6567904,
+      "thumbnail_bytes": 14256,
+      "jpeg_sha256": "99ea04b4486b197d466c06effa3c6f7a4b860abf24968f31413a74a723a77ca7",
+      "budget_used": 237064,
+      "spare": 25080,
+      "checks": 6916,
+      "arm": "ARM main 6567904 CRC32 29156899 arena 237064 / 262144 color workspace 1047568 stack 1624 matches_host True"
+    },
+    {
+      "frame": 3165,
+      "layers": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "exact": true,
+      "jpeg_bytes": 6873073,
+      "thumbnail_bytes": 8266,
+      "jpeg_sha256": "d3182f7ef31c40d268a5826fce6dd249e91847ddddcda10b9f67ad2fde629811",
+      "budget_used": 234472,
+      "spare": 27672,
+      "checks": 6916,
+      "arm": "ARM main 6873073 CRC32 08fd4c8e arena 234472 / 262144 color workspace 1047568 stack 1624 matches_host True"
+    },
+    {
+      "frame": 3166,
+      "layers": [
+        11,
+        11,
+        11
+      ],
+      "exact": true,
+      "jpeg_bytes": 8964207,
+      "thumbnail_bytes": 8058,
+      "jpeg_sha256": "f4f48d554dc2432f1fa4305b12143e868644d058a6c75bb681ef2a430b156f3f",
+      "budget_used": 234472,
+      "spare": 27672,
+      "checks": 6916,
+      "arm": "ARM main 8964207 CRC32 2ab57507 arena 234472 / 262144 color workspace 1047568 stack 1624 matches_host True"
+    },
+    {
+      "frame": 3167,
+      "layers": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        3
+      ],
+      "exact": true,
+      "jpeg_bytes": 7054560,
+      "thumbnail_bytes": 5920,
+      "jpeg_sha256": "0877f6a521924d51ac573cb8e74bfa5eed35fc0012f73ce388982eea210ea0a8",
+      "budget_used": 228880,
+      "spare": 33264,
+      "checks": 6916,
+      "arm": "ARM main 7054560 CRC32 e56b1b1f arena 228880 / 262144 color workspace 1047568 stack 1624 matches_host True"
+    },
+    {
+      "frame": 3168,
+      "layers": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "exact": true,
+      "jpeg_bytes": 8505841,
+      "thumbnail_bytes": 9255,
+      "jpeg_sha256": "fe2c7093128b53d659838cd57cb4d5a65ef005abd2852bd1635aef66ebd37d08",
+      "budget_used": 237064,
+      "spare": 25080,
+      "checks": 6916,
+      "arm": "ARM main 8505841 CRC32 ab0675cf arena 237064 / 262144 color workspace 1047568 stack 1624 matches_host True"
+    },
+    {
+      "frame": 3169,
+      "layers": [
+        11,
+        11,
+        11
+      ],
+      "exact": true,
+      "jpeg_bytes": 9065882,
+      "thumbnail_bytes": 13681,
+      "jpeg_sha256": "f3751d80566ed3abb56eae967bfc8efb855185326d2cb779a01bd32182a3d75c",
+      "budget_used": 237064,
+      "spare": 25080,
+      "checks": 6916,
+      "arm": "ARM main 9065882 CRC32 758b0e02 arena 237064 / 262144 color workspace 1047568 stack 1624 matches_host True"
+    },
+    {
+      "frame": 3170,
+      "layers": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        3
+      ],
+      "exact": true,
+      "jpeg_bytes": 7531682,
+      "thumbnail_bytes": 8953,
+      "jpeg_sha256": "3f76a8eb4e11877f73b3986282d9562d38d017c64ae01aea649b09042746b401",
+      "budget_used": 237064,
+      "spare": 25080,
+      "checks": 6916,
+      "arm": "ARM main 7531682 CRC32 6d02ddc0 arena 237064 / 262144 color workspace 1047568 stack 1624 matches_host True"
+    },
+    {
+      "frame": 3171,
+      "layers": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "exact": true,
+      "jpeg_bytes": 6839371,
+      "thumbnail_bytes": 6292,
+      "jpeg_sha256": "faaa5075d27a35047705f7342b0c39cf6ec86688811521520a3c41b19ae13843",
+      "budget_used": 228880,
+      "spare": 33264,
+      "checks": 6916,
+      "arm": "ARM main 6839371 CRC32 0e67d036 arena 228880 / 262144 color workspace 1047568 stack 1624 matches_host True"
+    }
+  ]
+}

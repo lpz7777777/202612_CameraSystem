@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>快捷面板 · EOS 700D Studio S10</title>
+<style>
+* { box-sizing: border-box }
+:root { --accent:#ff933d; --ink:#f1f0eb; --soft:#aaa9a6; --line:#39393a; --metal:#252526;
+  --mono:"Consolas","SFMono-Regular",monospace; background:#131314; color:var(--ink);
+  font:15px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif }
+:root[data-theme=C] { --accent:#ffd43c }
+:root[data-theme=E] { --accent:#89c9ff }
+body { margin:0 auto; max-width:1176px; padding:0 28px }
+a,button { color:inherit; text-decoration:none; font:inherit; -webkit-tap-highlight-color:transparent }
+button { padding:0; cursor:pointer; border:0; background:none; touch-action:manipulation }
+button:focus-visible,a:focus-visible { outline:2px solid var(--accent); outline-offset:4px }
+button,a { transition:color .14s,background-color .14s }
+a:hover { color:var(--accent) }
+svg { width:20px; height:20px; vertical-align:middle; stroke:currentColor; fill:none; stroke-width:1.7;
+  stroke-linecap:round; stroke-linejoin:round; flex:none }
+p,h1,h2,figure { margin:0 }
+nav,.brand,.head,.themes,.themes button,.stage,.strip,.caption,.keys,.labels,footer,.more,.rail {
+  display:flex; align-items:center }
+nav,.head,.stage,.keys,.caption,.labels,.more,footer { justify-content:space-between }
+nav { padding:20px 0; border-bottom:1px solid var(--line); gap:14px; font-size:14px }
+.brand { gap:10px; font:700 16px/1 var(--mono); letter-spacing:.07em }
+.logo { width:25px; height:25px; display:inline-grid; place-items:center;
+  background:var(--accent); border-radius:50% }
+.logo::after {content:""; width:10px; height:10px; background:#141414; transform:skew(-19deg) }
+.brand small { color:var(--soft); border-left:1px solid #555; padding-left:12px; font:13px/1.15 var(--mono); letter-spacing:.06em }
+.lab svg { margin-left:6px; color:var(--accent); width:16px }
+.head { margin:25px 0 20px; gap:20px }
+h1 { font-size:clamp(26px,3.2vw,36px); line-height:1.25; letter-spacing:.01em; font-weight:620 }
+.themes { gap:5px; border:1px solid var(--line); padding:4px; border-radius:11px; background:#0b0b0c }
+.themes button { padding:8px 14px; font-size:14px; color:var(--soft); border-radius:7px; gap:9px; white-space:nowrap }
+.themes button:hover,.strip button:hover { color:white }
+.themes [aria-pressed=true] { background:#2b2b2b; color:white; box-shadow:inset 0 1px 0 #404040 }
+.themes [aria-pressed=true] svg { color:var(--accent) }
+.themes svg { width:19px; height:19px }
+.stage { gap:24px; padding:19px 30px 19px 19px; border-radius:24px; align-items:stretch;
+  background:linear-gradient(115deg,#303031,#232324 64%,#2c2c2d); border:1px solid #3f3f40;
+  box-shadow:0 18px 44px #0005, inset 0 2px 2px #fff1, inset 0 -2px 2px #0008 }
+figure { flex:0 1 744px; align-self:center; min-width:0; background:#070708; padding:12px; border-radius:12px;
+  box-shadow:0 1px 1px #fff4, 0 -1px 2px #000d, inset 0 0 4px #000 }
+#open { display:block; cursor:zoom-in; width:100%; position:relative }
+#lcd { display:block; width:100%; height:auto; aspect-ratio:3/2; border-radius:2px; background:black }
+#open svg { position:absolute; right:6px; bottom:6px; padding:6px; width:30px; height:30px;
+  background:#161616dd; color:white; opacity:0; border-radius:5px; transition:opacity .2s }
+#open:hover svg,#open:focus-visible svg { opacity:1 }
+aside { flex:1 0 251px; max-width:274px; display:flex; flex-direction:column; justify-content:space-evenly; gap:10px;
+  position:relative; user-select:none }
+.labels { color:#c2c2bf; font-size:13px }
+.labels svg { width:16px }
+.rail { margin-top:6px; border-radius:12px; padding:4px; gap:10px; background:#101011;
+  box-shadow:inset 0 3px 6px #0008,0 1px 1px #fff3 }
+.rail>[data-delta]:hover { color:var(--accent) }
+.rail>[data-delta] { cursor:pointer; width:24px; min-height:34px; color:#bbb; text-align:center; font:22px/1 var(--mono) }
+#dial { display:block; height:42px; flex:1; position:relative; cursor:ew-resize; touch-action:none;
+  border:1px solid #111; border-radius:6px; overflow:hidden; background:#343434;
+  box-shadow:0 2px 7px #000 }
+#dial::before,#dial::after { content:""; inset:0; position:absolute }
+#dial::before { background:repeating-linear-gradient(to right,#111 0 2px,#626264 2px 4px,#444446 4px 7px,#242425 7px 10px) }
+#dial::after { background:linear-gradient(90deg,#000c,transparent 25% 75%,#000c),
+  linear-gradient(#000a,transparent 12%,#fff2 32%,transparent 52%,#0009) }
+#dial:hover::after { opacity:.65 }
+#dial.spin::before { animation:step .22s ease-out }
+@keyframes step { to { background-position:var(--travel,40px) 0 } }
+.keys { margin:3px 0; gap:14px }
+.key,.set { background:linear-gradient(#373739,#1f1f20); border-radius:50%; color:#fafafa; font-weight:600;
+  box-shadow:0 0 0 2px #111,0 2px 0 2px #121213,0 5px 7px #0009,inset 0 1px 1px #666 }
+.key { min-width:62px; height:43px; border-radius:22px; font:600 15px var(--mono); padding:0 17px }
+.key.q { border-radius:10px; font-size:23px }
+.key.q span { display:inline-block; font:600 20px/22px "Segoe UI",sans-serif; border-radius:5px; padding:0 5px; border:1.6px solid }
+.key[aria-pressed=true],.key:hover,.set:hover,.pad button:hover,.pad button[aria-pressed=true] { color:var(--accent) }
+.key:active,.set:active,.key.hit,.set.hit { transform:translateY(2px); color:var(--accent) }
+.lamp { width:7px; height:7px; border-radius:50%; background:#101011; box-shadow:0 1px #fff3 }
+.lamp.on { background:var(--accent); box-shadow:0 0 10px var(--accent) }
+.pad { position:relative; flex:none; width:222px; height:222px; margin:0 auto; border-radius:50%;
+  background:radial-gradient(circle,#141414 0 25%,#212122 26%,#39393a 55%,#202022 72%);
+  box-shadow:0 0 0 3px #0e0e0f,0 2px 1px 3px #fff3,inset 0 2px 2px #777,0 10px 15px #0007 }
+.pad button { position:absolute; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  width:66px; height:59px; left:calc(50% - 33px); gap:3px; font-size:13px; line-height:1.3; color:#e4e4e3; border-radius:25px }
+.pad .up { top:5px }
+.pad .down { bottom:5px }
+.pad .left,.pad .right { top:calc(50% - 29px); left:3px }
+.pad .right { left:auto; right:3px }
+.pad button.hit,.pad button:active { color:var(--accent); background:#1116 }
+.pad .set { width:66px; height:66px; top:calc(50% - 33px); font:600 18px/1 var(--mono); color:white;
+  border-radius:50%; border:1px solid #494949 }
+.tip { padding:13px 0 0; border-top:1px solid #48484a; min-height:85px }
+.tip b { font-size:17px; font-weight:600 }
+.tip p { font-size:14px; margin-top:5px; color:#c4c3c0; line-height:1.55 }
+.more { margin:25px 0 12px; gap:12px }
+h2 { font-size:16px; font-weight:600 }
+.more a { color:var(--soft); font-size:13px }
+.more a:hover { color:var(--accent) }
+.strip { gap:14px }
+.strip button { flex:1; min-width:0; color:var(--soft); text-align:left; font-size:14px }
+.strip img { width:100%; height:auto; display:block; border-radius:5px; aspect-ratio:3/2; background:#070708;
+  border:1px solid #464647; opacity:.72; transition:opacity .2s }
+.strip button:hover img,.strip [aria-current=true] img { opacity:1 }
+.strip [aria-current=true] img { outline:2px solid var(--accent); outline-offset:2px }
+.strip [aria-current=true] { color:var(--accent) }
+.strip span { display:block; margin-top:8px }
+.strip em { margin-right:7px; font:12px/1 var(--mono); color:#929292 }
+.caption { font-size:13px; color:var(--soft); margin:19px 0 10px; flex-wrap:wrap; gap:9px 18px }
+kbd { font:12px var(--mono); padding:2px 5px; border-radius:4px; background:var(--metal); border:1px solid #454548; color:#ddd }
+footer { border-top:1px solid var(--line); color:var(--soft); font-size:13px; margin-top:22px; padding:18px 0 30px; gap:20px }
+footer a { flex:none }
+dialog { width:min(96vw,1130px,138vh); border:0; border-radius:9px; padding:0; background:#080808 }
+dialog::backdrop { background:#0c0c0def }
+dialog img { display:block; width:100%; cursor:zoom-out }
+@media (max-width:1099px) {
+  body { padding:0 19px }
+  .stage { padding:14px 20px 14px 14px; gap:17px }
+  aside { flex-basis:220px; gap:8px }
+  .pad { width:196px; height:196px }
+  .pad .up { top:0 }
+  .pad .down { bottom:0 }
+  .pad .set { width:60px; height:60px; left:calc(50% - 30px); top:calc(50% - 30px) }
+  .pad .left { left:0 }
+  .pad .right { right:0 }
+  .strip em { display:none }
+  .key { height:38px }
+  #dial { height:35px }
+}
+@media (max-width:909px) {
+  body { max-width:820px; padding:0 14px }
+  .head { flex-wrap:wrap; gap:12px; margin:18px 0 14px }
+  .stage { flex-direction:column; align-items:center; padding:10px 10px 18px; border-radius:16px }
+  figure { width:100%; max-width:734px; flex:auto; padding:7px }
+  aside { width:100%; flex:auto; max-width:600px; display:grid; grid-template-columns:1fr 202px; gap:12px 22px;
+    align-items:center; padding:0 6px }
+  .pad { grid-column:2; grid-row:1 / 4 }
+  .strip { overflow-x:auto; margin:0 -8px; padding:5px 8px 10px; scroll-snap-type:x proximity }
+  .strip button { min-width:111px; scroll-snap-align:center }
+  .caption { margin-top:10px }
+}
+@media (max-width:545px) {
+  nav { padding:15px 0; font-size:12px }
+  .brand { gap:6px; font-size:14px }
+  .brand small { font-size:11px; padding-left:7px }
+  .logo { width:20px; height:20px }
+  .themes { width:100%; gap:2px }
+  .themes button { padding:7px 2px; flex:1; justify-content:center; font-size:13px; gap:4px }
+  .themes svg { width:16px }
+  .stage { gap:12px; padding:6px 6px 15px }
+  figure { padding:4px }
+  aside { grid-template-columns:1fr 165px; gap:7px 15px; padding:0 6px }
+  .pad { width:160px; height:160px; grid-row:1 / 3 }
+  .pad button { font-size:11px; height:49px; width:52px; left:calc(50% - 26px); gap:2px }
+  .pad svg { width:17px; height:17px }
+  .pad .set { width:48px; height:48px; font-size:14px; top:calc(50% - 24px); left:calc(50% - 24px) }
+  .pad .left,.pad .right { top:calc(50% - 24px) }
+  .keys { gap:4px; justify-content:space-around }
+  .lamp { display:none }
+  .key { padding:0 9px; min-width:43px; height:35px; font-size:13px }
+  .key.q span { font-size:16px; line-height:18px }
+  .rail { gap:1px }
+  .rail>[data-delta] { width:15px; font-size:15px }
+  .tip { grid-column:1 / 3; min-height:78px; padding:10px 4px 0 }
+  .tip p { font-size:13px }
+  footer { flex-wrap:wrap; gap:10px }
+  .caption { display:none }
+}
+@media (max-width:370px) {
+  .brand small,.themes svg,.labels svg { display:none }
+  aside { gap:6px 8px; padding:0 1px }
+  .rail>[data-delta] { width:13px }
+  .key { min-width:37px; padding:0 5px }
+}
+@media (prefers-reduced-motion:reduce) {
+  * { transition:none!important }
+  #dial.spin::before { animation:none }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="../../index.html"><i class="logo"></i>STUDIO S10<small>EOS 700D</small></a>
+  <a class="lab" href="../../design/film-lab/index.html">胶片实验室<svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</nav>
+<header class="head">
+  <h1>快捷面板</h1>
+  <div class="themes" role="group" aria-label="切换仪表主题">
+    <button data-theme="A" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m14 2.5-5 9M21.5 9H10m9 10-6-10m-3 12.5 6-9.5M2.5 15H14M5 5l6 10"/></svg>曜黑光圈</button>
+    <button data-theme="C" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="16" rx="2"/><path d="M6 5V2h5v3M4 9h9m-9 8h9m1-9h7v10h-7m3-7h1m-1 4h1"/></svg>柯达暗房</button>
+    <button data-theme="E" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m2 20 9-16 5 9 2-3 5 10ZM7 11l3.8 2 3.5-2.5M16 13l-2.5 4"/></svg>冰蓝航迹</button>
+  </div>
+</header>
+<main>
+  <div class="stage">
+    <figure>
+      <button id="open" aria-label="放大当前画面" title="点击放大">
+        <img src="screens/A-home.png" id="lcd" width="720" height="480" alt="曜黑光圈 · 拍摄待机" draggable="false">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+      </button>
+    </figure>
+    <aside aria-label="相机按键">
+      <div>
+        <div class="labels"><span>主拨轮</span><svg viewBox="0 0 24 24"><path d="M2 12h20M7 7l-5 5 5 5M17 7l5 5-5 5"/></svg></div>
+        <div class="rail"><button data-delta="-1" aria-label="向左拨动一格">−</button><button id="dial" data-key="dial" aria-label="拨动主拨轮" title="点击、拖动或滚动鼠标滚轮"></button><button data-delta="1" aria-label="向右拨动一格">+</button></div>
+      </div>
+      <div class="keys">
+        <button class="key q" data-key="q" title="Q 快捷面板"><span>Q</span></button>
+        <i class="lamp" aria-hidden="true"></i>
+        <button class="key" data-key="menu" title="返回 · Esc">MENU</button>
+      </div>
+      <div class="pad" role="group" aria-label="待机时按方向键直达">
+        <button class="up" data-key="wb" title="向上 · 白平衡"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>白平衡</button>
+        <button class="left" data-key="drive" title="向左 · 驱动模式"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="15" height="12" rx="1"/><path d="M5 5h15v12M8 2h15v12"/></svg>驱动</button>
+        <button class="right" data-key="af" title="向右 · 自动对焦"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5M9 12h6m-3-3v6"/></svg>AF</button>
+        <button class="down" data-key="style" title="向下 · 照片风格"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5.5"/><circle cx="8" cy="15" r="5.5"/><circle cx="16" cy="15" r="5.5"/></svg>风格</button>
+        <button class="set" data-key="set" title="选择 · Enter">SET</button>
+      </div>
+      <div class="tip" aria-live="polite" aria-atomic="true">
+        <b id="title">拍摄待机</b>
+        <p id="note">按 Q 打开六格面板。也可以直接按方向键，试试四个快捷入口。</p>
+      </div>
+    </aside>
+  </div>
+  <div class="more"><h2>仿真画面</h2><a id="original" href="screens/A-home.png" target="_blank" rel="noopener">720 × 480 原图 ↗</a></div>
+  <div role="group" aria-label="直接查看画面" class="strip"></div>
+  <div class="caption">
+    <span><kbd>Q</kbd> 快捷面板　 <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> 待机直达 · 六格导航</span>
+    <span><kbd>[</kbd> <kbd>]</kbd> 或鼠标滚轮拨动　 <kbd>Enter</kbd> 选择　 <kbd>Esc</kbd> 返回</span>
+  </div>
+</main>
+<footer>
+  <p>画面取自无镜头的 700D 仿真环境，每款主题收录 16 帧。拨轮可在两档预选值之间切换，SET 不会写入相机。画质需在佳能原厂界面确认。</p>
+  <a href="../s24/README.md">S24 机内图集 ↗</a>
+</footer>
+<dialog aria-label="画面放大预览"><button aria-label="关闭放大画面"><img alt=""></button></dialog>
+
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const themes = [...document.querySelectorAll('.themes button')];
+const keys = [...document.querySelectorAll('[data-key]')];
+const dialog = $('dialog');
+const views = {
+  home:'拍摄待机', q:'Q 六格面板', iso:'ISO 预选', wb:'白平衡',
+  style:'照片风格', drive:'驱动模式', af:'自动对焦'
+};
+// The filenames reflect the camera test's key sequence, not the visual row order.
+const grid=['q','cell-0','cell-1','cell-4','cell-3','cell-2'];
+const items=['感光度','白平衡','自动对焦','画质','驱动模式','曝光补偿'];
+const pickers=['edit','wb','af',null,'drive',null];
+const pairs=[['edit','iso'],['wb','wb-dial'],['drive','drive-dial'],['style','style-dial']];
+const frames=[...grid,...pairs.flat(),'home','af'];
+const notes={
+  home:'按 Q 打开六格面板。也可以直接按方向键，试试四个快捷入口。',
+  edit:'已打开感光度选择。向右拨动一格可以预选下一个 ISO 值。',
+  iso:'实机按 SET 后生效，按 MENU 则取消。向左拨一格可查看原值。',
+  wb:'向右拨动一格，查看白平衡预选变化。按 MENU 取消。',
+  drive:'向右拨动一格，查看下一种驱动模式。按 MENU 取消。',
+  style:'向右拨动一格，切换佳能照片风格。胶片模拟在魔灯菜单中选择。',
+  af:'仿真没有连接镜头，AF 当前不可用。实机需装上支持自动对焦的镜头并切到 AF。'
+};
+const gridNotes=[
+  '方向键移动选框。按 SET 展开感光度，或直接拨动主拨轮预选下一档。',
+  '按 SET 打开白平衡选择页。也可以直接拨动主拨轮预选下一档。',
+  '按 SET 查看自动对焦页。仿真环境没有镜头，无法调整 AF。',
+  '画质需在佳能原厂界面确认。预览未收录原厂菜单。',
+  '按 SET 打开驱动模式选择页，或直接拨动主拨轮切换单拍与连拍。',
+  '这组画面来自 M 档，曝光补偿不可调。按方向键查看其他参数。'
+];
+let theme='',frame='home',origin='home',revision=0;
+const cached={};
+const tabs=Object.keys(views).map((name,i)=>{
+  const button=document.createElement('button');
+  button.innerHTML='<img alt="" width="144" height="96"><span><em>0'+(i+1)+'</em>'+views[name]+'</span>';
+  button.dataset.view=name;
+  button.onclick=()=>show(name);
+  $('.strip').append(button);
+  return button;
+});
+const group=name=>grid.includes(name)?'q':name==='edit'?'iso':name.split('-')[0];
+const pairFor=name=>pairs.find(p=>p.includes(name));
+const hint=text=>{$('#note').textContent=text};
+function show(next,skin=theme,back) {
+  if (!frames.includes(next)) next='home';
+  if (!themes.some(b=>b.dataset.theme===skin)) skin='A';
+  const changed=theme!==skin;
+  theme=skin;
+  frame=next;
+  const view=group(frame), cell=grid.indexOf(frame), stamp=++revision;
+  origin=back || (view==='iso'?'q':'home');
+  const src=name=>'screens/'+theme+'-'+name+'.png';
+  document.documentElement.dataset.theme=theme;
+  themes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===theme));
+  tabs.forEach(button=>{
+    if(changed) button.firstElementChild.src=src(button.dataset.view);
+    button.setAttribute('aria-current',button.dataset.view===view);
+  });
+  keys.forEach(b=>{
+    const k=b.dataset.key;
+    if(k==='q'||Object.hasOwn(views,k)) b.setAttribute('aria-pressed',view===k||(k==='q'&&origin!=='home'));
+  });
+  $('.lamp').classList.toggle('on',frame!=='home');
+  const heading=cell<0?views[view]:'Q  ·  '+items[cell];
+  $('#title').textContent=heading;
+  hint(cell>=0?gridNotes[cell]:notes[frame]||'已预选下一档。向左拨回原值，或按 MENU 取消并返回。');
+  // Use the exact captured frames, including the 720 × 480 status bar. No synthetic values.
+  if(changed) for(const name of frames) {
+    const url=src(name);
+    if(!cached[url]) {cached[url]=new Image();cached[url].src=url}
+  }
+  const image=cached[src(frame)];
+  const update=()=>{
+    if(stamp!==revision) return;
+    if(!image.naturalWidth) {hint('未找到本地画面 '+src(frame));return}
+    $('#lcd').src=src(frame);
+    $('#lcd').alt=themes.find(b=>b.dataset.theme===theme).textContent+' · '+heading;
+    $('#original').href=src(frame);
+  };
+  if(image.complete) update(); else image.decode().then(update,update);
+  const hash='#'+theme+'-'+frame;
+  if(location.hash!==hash) history.replaceState(null,'',hash);
+}
+function restore() {
+  show(location.hash.slice(3),location.hash.charAt(1)||'A');
+}
+themes.forEach(b=>b.onclick=()=>show(frame,b.dataset.theme,origin));
+addEventListener('hashchange',restore);
+
+function move(cell,key) {
+  if(key==='wb'&&cell<3) {
+    hint('M 档从上排向上可选快门或光圈。本次仅录制了六格，按 ↓ 可到下一排。');
+    return;
+  }
+  const dx=key==='drive'?-1:key==='af'?1:0;
+  show(grid[dx?3*Math.floor(cell/3)+(cell%3+dx+3)%3:(cell+3)%6]);
+}
+function pick(cell,delta) {
+  const base=pickers[cell];
+  if(!base) return hint(gridNotes[cell]);
+  const pair=pairFor(base);
+  if(pair&&delta<0) return hint('录制从当前值开始，请向右拨动一格预选下一档。');
+  show(pair&&delta>0?pair[1]:base,theme,frame);
+}
+function step(delta) {
+  const pair=pairFor(frame);
+  if(!pair) return hint(frame==='home'?'先按 Q 或方向键打开选择页，再转动主拨轮。':notes.af);
+  const next=pair[delta>0?1:0];
+  if(next===frame) return hint(delta>0?'已到录制的最后一档，向左拨回原值。':'已是录制的第一档，向右拨动试试。');
+  show(next,theme,origin);
+}
+function press(key,delta=0) {
+  if(dialog.open) return;
+  const b=keys.find(k=>k.dataset.key===key);
+  if(!b) return;
+  const cell=grid.indexOf(frame);
+  if(!delta) delta=pairFor(frame)?.[1]===frame?-1:1;
+  const cls=key==='dial'?'spin':'hit';
+  if(key==='dial') b.style.setProperty('--travel',delta>0?'40px':'-40px');
+  b.classList.remove(cls); void b.offsetWidth; b.classList.add(cls);
+  clearTimeout(b.release);
+  b.release=setTimeout(()=>b.classList.remove(cls),240);
+  if(key==='menu') return show(origin);
+  if(key==='q') return show(frame==='home'?'q':'home');
+  if(key==='set') {
+    if(frame==='home') return hint('先按 Q 进入快捷面板，再按 SET 展开感光度。');
+    if(cell>=0) return pick(cell,0);
+    const prev=frame;
+    show(origin);
+    hint(prev==='af'?'未连接镜头，未调整对焦模式。':'已返回。预览切换固定画面，不保存新数值。');
+    return;
+  }
+  if(key==='dial') return cell>=0?pick(cell,delta):step(delta);
+  if(frame==='home') return show(key);
+  if(cell>=0) return move(cell,key);
+  step(key==='af'||key==='style'?1:-1);
+}
+keys.forEach(b=>b.onclick=()=>press(b.dataset.key));
+const shortcuts={ArrowUp:'wb',ArrowDown:'style',ArrowLeft:'drive',ArrowRight:'af',
+  KeyQ:'q',KeyM:'menu',Escape:'menu',Enter:'set',NumpadEnter:'set',BracketLeft:'dial',BracketRight:'dial'};
+let tabNavigation=false;
+addEventListener('pointerdown',()=>{tabNavigation=false});
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||dialog.open) return;
+  if(e.key==='Tab') tabNavigation=true;
+  const key=shortcuts[e.code];
+  if(!key || (key==='set'&&tabNavigation&&e.target.matches('button,a'))) return;
+  tabNavigation=false;
+  e.preventDefault();
+  if(!e.repeat) press(key,e.code==='BracketLeft'?-1:1);
+});
+let lastStep=0;
+$('.stage').addEventListener('wheel',e=>{
+  if(dialog.open||e.ctrlKey) return;
+  if(!e.target.closest('.rail')&&frame==='home') return;
+  e.preventDefault();
+  const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+  if(d&&(!lastStep||performance.now()-lastStep>260)){press('dial',Math.sign(d));lastStep=performance.now()}
+},{passive:false});
+const dial=$('#dial');
+document.querySelectorAll('[data-delta]').forEach(b=>b.onclick=()=>press('dial',Number(b.dataset.delta)));
+let down,dragged=false;
+dial.onpointerdown=e=>{down=e.clientX;dragged=false;dial.setPointerCapture(e.pointerId)};
+dial.onpointermove=e=>{
+  if(down===undefined||dragged||Math.abs(e.clientX-down)<11) return;
+  dragged=true;
+  press('dial',Math.sign(e.clientX-down));
+};
+dial.onlostpointercapture=()=>{down=undefined};
+dial.onclick=e=>{if(!dragged||!e.detail) press('dial');dragged=false};
+$('#open').onclick=()=>{
+  $('dialog img').src=$('#lcd').src;
+  $('dialog img').alt=$('#lcd').alt;
+  dialog.showModal();
+};
+dialog.onclick=()=>dialog.close();
+restore();
+</script>
+</body>
+</html>

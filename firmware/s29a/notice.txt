@@ -1,0 +1,11 @@
+Studio S29.1 / EOS 700D 1.1.5
+S28.LOG includes play=drops/resumes/refused/last_bytes. Playback can
+release the shooting pool and restart only the unfinished JPEG.
+Optional jpwatch.mo (JP29 v3) is off by default. Enable and reboot
+only for a specific test. Start with an empty queue. Playback and
+resize traces wait for the native action. Return to standby, then
+open the ML menu with TRASH and wait for SAVED. A half press cancels.
+Do not use Resize on important photos. Native editing remains under
+investigation. This observer never requests a hardware JPEG operation.
+The following S28 documentation still applies.
+

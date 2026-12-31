@@ -1,0 +1,4 @@
+Reading photo|读取原图
+Image unavailable|原图读取失败
+Fast film|快速预览
+Native detail|原图细节

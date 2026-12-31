@@ -1,0 +1,50 @@
+[
+  {
+    "number": 3200,
+    "reference_bytes": 6828994,
+    "tiles": 1296,
+    "max_tile_bytes": 10677,
+    "raw_samples": 35831808,
+    "ijg_identical": true
+  },
+  {
+    "number": 3210,
+    "reference_bytes": 6585994,
+    "tiles": 1296,
+    "max_tile_bytes": 9728,
+    "raw_samples": 35831808,
+    "ijg_identical": true
+  },
+  {
+    "number": 3211,
+    "reference_bytes": 6583251,
+    "tiles": 1296,
+    "max_tile_bytes": 9446,
+    "raw_samples": 35831808,
+    "ijg_identical": true
+  },
+  {
+    "number": 3212,
+    "reference_bytes": 6625052,
+    "tiles": 1296,
+    "max_tile_bytes": 9757,
+    "raw_samples": 35831808,
+    "ijg_identical": true
+  },
+  {
+    "number": 3213,
+    "reference_bytes": 6439963,
+    "tiles": 1296,
+    "max_tile_bytes": 9594,
+    "raw_samples": 35831808,
+    "ijg_identical": true
+  },
+  {
+    "number": 3214,
+    "reference_bytes": 6458448,
+    "tiles": 1296,
+    "max_tile_bytes": 9816,
+    "raw_samples": 35831808,
+    "ijg_identical": true
+  }
+]

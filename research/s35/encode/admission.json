@@ -1,0 +1,141 @@
+{
+  "physical": false,
+  "reset": [
+    {
+      "stage": 1,
+      "delay": 0,
+      "observe_only": false,
+      "polls": [
+        1,
+        1
+      ],
+      "replies": [
+        0,
+        0
+      ],
+      "reached_start_on_failure": false,
+      "retained": false,
+      "control_accepted": true
+    },
+    {
+      "stage": 1,
+      "delay": 9,
+      "observe_only": false,
+      "polls": [
+        10,
+        1
+      ],
+      "replies": [
+        0,
+        0
+      ],
+      "reached_start_on_failure": false,
+      "retained": false,
+      "control_accepted": true
+    },
+    {
+      "stage": 1,
+      "delay": 10,
+      "observe_only": false,
+      "polls": [
+        10
+      ],
+      "replies": [
+        29
+      ],
+      "reached_start_on_failure": false,
+      "retained": true,
+      "control_accepted": false,
+      "active_channels": [],
+      "native_cancel_abort": []
+    },
+    {
+      "stage": 1,
+      "delay": 10,
+      "observe_only": true,
+      "polls": [
+        10
+      ],
+      "replies": [
+        29
+      ],
+      "reached_start_on_failure": true,
+      "retained": true,
+      "control_accepted": false,
+      "active_channels": [],
+      "native_cancel_abort": []
+    },
+    {
+      "stage": 2,
+      "delay": 0,
+      "observe_only": false,
+      "polls": [
+        1,
+        1
+      ],
+      "replies": [
+        0,
+        0
+      ],
+      "reached_start_on_failure": false,
+      "retained": false,
+      "control_accepted": true
+    },
+    {
+      "stage": 2,
+      "delay": 9,
+      "observe_only": false,
+      "polls": [
+        1,
+        10
+      ],
+      "replies": [
+        0,
+        0
+      ],
+      "reached_start_on_failure": false,
+      "retained": false,
+      "control_accepted": true
+    },
+    {
+      "stage": 2,
+      "delay": 10,
+      "observe_only": false,
+      "polls": [
+        1,
+        10
+      ],
+      "replies": [
+        0,
+        29
+      ],
+      "reached_start_on_failure": false,
+      "retained": true,
+      "control_accepted": false,
+      "active_channels": [
+        22
+      ],
+      "native_cancel_abort": []
+    },
+    {
+      "stage": 2,
+      "delay": 10,
+      "observe_only": true,
+      "polls": [
+        1,
+        10
+      ],
+      "replies": [
+        0,
+        29
+      ],
+      "reached_start_on_failure": true,
+      "retained": true,
+      "control_accepted": false,
+      "active_channels": [
+        22
+      ],
+      "native_cancel_abort": []
+    }
+  ]
+}

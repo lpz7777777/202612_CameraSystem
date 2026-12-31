@@ -1,0 +1,54 @@
+{
+  "s29b_lease": {
+    "sha256": "3da7e2ef71a540a8e5b63cc7e83f87fd01ddb17c4e266869ef7b8e28beceae60",
+    "samples": 242,
+    "status_without_uptime": 2,
+    "span_ms": 158031,
+    "max_gap_ms": 750,
+    "nonzero_count": {
+      "busy": 0,
+      "play": 0,
+      "resumes": 0,
+      "refused": 0,
+      "state": 0,
+      "queued": 0
+    },
+    "available_fields": [
+      "battery",
+      "build",
+      "busy",
+      "cr2",
+      "dec_ms",
+      "enc_ms",
+      "error",
+      "event",
+      "film",
+      "lut_ms",
+      "magic",
+      "ms",
+      "paused",
+      "play",
+      "progress",
+      "queued",
+      "received",
+      "refused",
+      "resumes",
+      "state",
+      "time",
+      "ttl",
+      "uptime_ms",
+      "write"
+    ]
+  },
+  "s30_local_arm": {
+    "elf_sha256": "713300be5192e756c65e500b85836d7e9dccb384f22a9fc983977368638057d5",
+    "exported_functions_with_matching_disassembly": [
+      "SW1",
+      "SW2",
+      "fake_simple_button",
+      "get_gui_mode",
+      "get_halfshutter_pressed",
+      "lens_take_picture"
+    ]
+  }
+}

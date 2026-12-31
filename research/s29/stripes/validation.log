@@ -1,0 +1,34 @@
+PASS separate and packed tables produce identical merged data
+PASS rejected incompatible DQT - incompatible quantization/Huffman tables
+PASS rejected incompatible DHT - incompatible quantization/Huffman tables
+PASS rejected sampling 420 - SOF0 sampling
+PASS rejected height mismatch - unexpected band parameters
+PASS rejected progressive SOF - unknown marker or unsupported encoding
+PASS rejected bad SOS - scan parameters
+PASS rejected in-band APP1 - unexpected band parameters
+PASS rejected partial marker - outer markers
+PASS rejected absent band - missing band
+PASS rejected extra band - band order
+PASS rejected out of order - band order
+PASS rejected bad height - unsupported strip height
+PASS rejected embedded restart - unexpected in-scan marker
+PASS rejected wrong RST order - unexpected in-scan marker
+PASS rejected missing RST - unexpected in-scan marker
+PASS rejected zero DRI - DRI
+PASS rejected multiple scans - unexpected in-scan marker
+PASS rejected duplicated table - invalid table index
+PASS rejected table length - short table
+PASS rejected bad stuffed byte - empty or partial scan
+PASS 3166 4 DRI coefficient transcodes matched stripes and were rejected by S28 cr_scan; 4 exact roundtrips
+PASS 3167 4 DRI coefficient transcodes matched stripes and were rejected by S28 cr_scan; 4 exact roundtrips
+PASS 3168 4 DRI coefficient transcodes matched stripes and were rejected by S28 cr_scan; 4 exact roundtrips
+PASS 3169 4 DRI coefficient transcodes matched stripes and were rejected by S28 cr_scan; 4 exact roundtrips
+PASS 3170 4 DRI coefficient transcodes matched stripes and were rejected by S28 cr_scan; 4 exact roundtrips
+PASS 3171 4 DRI coefficient transcodes matched stripes and were rejected by S28 cr_scan; 4 exact roundtrips
+PASS 3172 4 DRI coefficient transcodes matched stripes and were rejected by S28 cr_scan; 4 exact roundtrips
+PASS 3173 4 DRI coefficient transcodes matched stripes and were rejected by S28 cr_scan; 4 exact roundtrips
+PASS 3174 4 DRI coefficient transcodes matched stripes and were rejected by S28 cr_scan; 4 exact roundtrips
+PASS 3175 4 DRI coefficient transcodes matched stripes and were rejected by S28 cr_scan; 4 exact roundtrips
+PASS 3176 4 DRI coefficient transcodes matched stripes and were rejected by S28 cr_scan; 4 exact roundtrips
+PASS 3177 4 DRI coefficient transcodes matched stripes and were rejected by S28 cr_scan; 4 exact roundtrips
+PASS 12 original Studio JPEGs accepted by S28 cr_scan, 48 DRI refusals, 48 exact returns

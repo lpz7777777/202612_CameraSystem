@@ -1,0 +1,818 @@
+{
+  "simulation_only": true,
+  "hardware_pixels_verified": false,
+  "active_request_allowed": false,
+  "outer_admission": {
+    "double": {
+      "submit": 1,
+      "state": 2,
+      "started": false,
+      "blocked": true
+    },
+    "race": {
+      "submit": 0,
+      "state": 1,
+      "started": false,
+      "blocked": true
+    },
+    "separate": {
+      "submit": 0,
+      "state": 1,
+      "started": false,
+      "blocked": true
+    }
+  },
+  "native": {
+    "thumb160": {
+      "normal": {
+        "code": 0,
+        "blocked": false,
+        "started": [
+          25,
+          18
+        ],
+        "cleanup_waits": [],
+        "drain_notifications": [],
+        "reset_code": [
+          0
+        ],
+        "reset_spins": 0,
+        "handle": 3,
+        "armed": 0,
+        "cleanup_flags": [
+          [
+            1,
+            1
+          ]
+        ],
+        "waits": [
+          [
+            "0xff400430",
+            0,
+            1
+          ],
+          [
+            "0xff3f9848",
+            1000,
+            0
+          ],
+          [
+            "0xff3fa15c",
+            1000,
+            0
+          ]
+        ]
+      },
+      "stuck_reset": {
+        "code": 0,
+        "blocked": false,
+        "started": [
+          25,
+          18
+        ],
+        "cleanup_waits": [],
+        "drain_notifications": [],
+        "reset_code": [
+          29
+        ],
+        "reset_spins": 10,
+        "handle": 3,
+        "armed": 0,
+        "cleanup_flags": [
+          [
+            1,
+            1
+          ]
+        ],
+        "waits": [
+          [
+            "0xff400430",
+            0,
+            1
+          ],
+          [
+            "0xff3f9848",
+            1000,
+            0
+          ],
+          [
+            "0xff3fa15c",
+            1000,
+            0
+          ]
+        ]
+      },
+      "drop_read": {
+        "code": null,
+        "blocked": true,
+        "started": [
+          25,
+          18
+        ],
+        "cleanup_waits": [
+          [
+            25,
+            0
+          ]
+        ],
+        "drain_notifications": [],
+        "reset_code": [],
+        "reset_spins": 0,
+        "handle": 2,
+        "armed": 6,
+        "cleanup_flags": [],
+        "waits": [
+          [
+            "0xff400430",
+            0,
+            1
+          ],
+          [
+            "0xff3f9848",
+            1000,
+            0
+          ],
+          [
+            "0xff3fa15c",
+            1000,
+            0
+          ],
+          [
+            "0xff4007f8",
+            0,
+            0
+          ]
+        ]
+      },
+      "drop_write": {
+        "code": null,
+        "blocked": true,
+        "started": [
+          25,
+          18
+        ],
+        "cleanup_waits": [
+          [
+            25,
+            0
+          ],
+          [
+            18,
+            0
+          ]
+        ],
+        "drain_notifications": [
+          25
+        ],
+        "reset_code": [
+          0
+        ],
+        "reset_spins": 0,
+        "handle": 2,
+        "armed": 6,
+        "cleanup_flags": [],
+        "waits": [
+          [
+            "0xff400430",
+            0,
+            1
+          ],
+          [
+            "0xff3f9848",
+            1000,
+            0
+          ],
+          [
+            "0xff3fa15c",
+            1000,
+            0
+          ],
+          [
+            "0xff4007f8",
+            0,
+            0
+          ],
+          [
+            "0xff4008bc",
+            0,
+            0
+          ]
+        ]
+      },
+      "wait_error": {
+        "code": 17,
+        "blocked": false,
+        "started": [
+          25,
+          18
+        ],
+        "cleanup_waits": [
+          [
+            25,
+            0
+          ],
+          [
+            18,
+            0
+          ]
+        ],
+        "drain_notifications": [],
+        "reset_code": [
+          0
+        ],
+        "reset_spins": 0,
+        "handle": 3,
+        "armed": 0,
+        "cleanup_flags": [
+          [
+            0,
+            0
+          ]
+        ],
+        "waits": [
+          [
+            "0xff400430",
+            0,
+            1
+          ],
+          [
+            "0xff3f9848",
+            1000,
+            0
+          ],
+          [
+            "0xff3fa15c",
+            1000,
+            0
+          ],
+          [
+            "0xff4007f8",
+            0,
+            0
+          ],
+          [
+            "0xff4008bc",
+            0,
+            0
+          ]
+        ]
+      },
+      "cross": {
+        "code": 17,
+        "blocked": false,
+        "started": [
+          25,
+          18
+        ],
+        "cleanup_waits": [
+          [
+            25,
+            0
+          ],
+          [
+            18,
+            0
+          ]
+        ],
+        "drain_notifications": [
+          25,
+          25
+        ],
+        "reset_code": [
+          0
+        ],
+        "reset_spins": 0,
+        "handle": 3,
+        "armed": 0,
+        "cleanup_flags": [
+          [
+            0,
+            1
+          ]
+        ],
+        "waits": [
+          [
+            "0xff400430",
+            0,
+            1
+          ],
+          [
+            "0xff3f9848",
+            1000,
+            0
+          ],
+          [
+            "0xff3fa15c",
+            1000,
+            0
+          ],
+          [
+            "0xff4007f8",
+            0,
+            0
+          ],
+          [
+            "0xff4008bc",
+            0,
+            0
+          ]
+        ]
+      },
+      "duplicate": {
+        "code": 17,
+        "blocked": false,
+        "started": [
+          25,
+          18
+        ],
+        "cleanup_waits": [
+          [
+            25,
+            0
+          ],
+          [
+            18,
+            1
+          ]
+        ],
+        "drain_notifications": [
+          25,
+          25
+        ],
+        "reset_code": [
+          0
+        ],
+        "reset_spins": 0,
+        "handle": 3,
+        "armed": 0,
+        "cleanup_flags": [
+          [
+            0,
+            1
+          ]
+        ],
+        "waits": [
+          [
+            "0xff400430",
+            0,
+            1
+          ],
+          [
+            "0xff3f9848",
+            1000,
+            0
+          ],
+          [
+            "0xff3fa15c",
+            1000,
+            0
+          ],
+          [
+            "0xff4007f8",
+            0,
+            0
+          ],
+          [
+            "0xff4008bc",
+            0,
+            1
+          ]
+        ]
+      },
+      "cancel_pixels": {
+        "code": 0,
+        "blocked": false,
+        "started": [
+          25,
+          18
+        ],
+        "cleanup_waits": [
+          [
+            18,
+            0
+          ]
+        ],
+        "drain_notifications": [],
+        "reset_code": [
+          0
+        ],
+        "reset_spins": 0,
+        "handle": 3,
+        "armed": 0,
+        "cleanup_flags": [
+          [
+            1,
+            1
+          ]
+        ],
+        "waits": [
+          [
+            "0xff400430",
+            0,
+            1
+          ],
+          [
+            "0xff3f9848",
+            1000,
+            0
+          ],
+          [
+            "0xff3fa15c",
+            1000,
+            0
+          ],
+          [
+            "0xff4008bc",
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "imageplay1728": {
+      "normal": {
+        "code": 0,
+        "blocked": false,
+        "started": [
+          25,
+          18
+        ],
+        "cleanup_waits": [],
+        "drain_notifications": [],
+        "reset_code": [
+          0
+        ],
+        "reset_spins": 0,
+        "handle": 3,
+        "armed": 0,
+        "cleanup_flags": [
+          [
+            1,
+            1
+          ]
+        ],
+        "waits": [
+          [
+            "0xff400430",
+            0,
+            1
+          ]
+        ]
+      },
+      "stuck_reset": {
+        "code": 0,
+        "blocked": false,
+        "started": [
+          25,
+          18
+        ],
+        "cleanup_waits": [],
+        "drain_notifications": [],
+        "reset_code": [
+          29
+        ],
+        "reset_spins": 10,
+        "handle": 3,
+        "armed": 0,
+        "cleanup_flags": [
+          [
+            1,
+            1
+          ]
+        ],
+        "waits": [
+          [
+            "0xff400430",
+            0,
+            1
+          ]
+        ]
+      },
+      "drop_read": {
+        "code": null,
+        "blocked": true,
+        "started": [
+          25,
+          18
+        ],
+        "cleanup_waits": [
+          [
+            25,
+            0
+          ]
+        ],
+        "drain_notifications": [],
+        "reset_code": [],
+        "reset_spins": 0,
+        "handle": 2,
+        "armed": 6,
+        "cleanup_flags": [],
+        "waits": [
+          [
+            "0xff400430",
+            0,
+            1
+          ],
+          [
+            "0xff4007f8",
+            0,
+            0
+          ]
+        ]
+      },
+      "drop_write": {
+        "code": null,
+        "blocked": true,
+        "started": [
+          25,
+          18
+        ],
+        "cleanup_waits": [
+          [
+            25,
+            0
+          ],
+          [
+            18,
+            0
+          ]
+        ],
+        "drain_notifications": [
+          25
+        ],
+        "reset_code": [
+          0
+        ],
+        "reset_spins": 0,
+        "handle": 2,
+        "armed": 6,
+        "cleanup_flags": [],
+        "waits": [
+          [
+            "0xff400430",
+            0,
+            1
+          ],
+          [
+            "0xff4007f8",
+            0,
+            0
+          ],
+          [
+            "0xff4008bc",
+            0,
+            0
+          ]
+        ]
+      },
+      "wait_error": {
+        "code": 9,
+        "blocked": false,
+        "started": [
+          25,
+          18
+        ],
+        "cleanup_waits": [
+          [
+            25,
+            0
+          ],
+          [
+            18,
+            0
+          ]
+        ],
+        "drain_notifications": [],
+        "reset_code": [
+          0
+        ],
+        "reset_spins": 0,
+        "handle": 3,
+        "armed": 0,
+        "cleanup_flags": [
+          [
+            0,
+            0
+          ]
+        ],
+        "waits": [
+          [
+            "0xff400430",
+            0,
+            1
+          ],
+          [
+            "0xff4007f8",
+            0,
+            0
+          ],
+          [
+            "0xff4008bc",
+            0,
+            0
+          ]
+        ]
+      },
+      "cross": {
+        "code": 9,
+        "blocked": false,
+        "started": [
+          25,
+          18
+        ],
+        "cleanup_waits": [
+          [
+            25,
+            0
+          ],
+          [
+            18,
+            0
+          ]
+        ],
+        "drain_notifications": [
+          25,
+          25
+        ],
+        "reset_code": [
+          0
+        ],
+        "reset_spins": 0,
+        "handle": 3,
+        "armed": 0,
+        "cleanup_flags": [
+          [
+            0,
+            1
+          ]
+        ],
+        "waits": [
+          [
+            "0xff400430",
+            0,
+            1
+          ],
+          [
+            "0xff4007f8",
+            0,
+            0
+          ],
+          [
+            "0xff4008bc",
+            0,
+            0
+          ]
+        ]
+      },
+      "duplicate": {
+        "code": 9,
+        "blocked": false,
+        "started": [
+          25,
+          18
+        ],
+        "cleanup_waits": [
+          [
+            25,
+            0
+          ],
+          [
+            18,
+            1
+          ]
+        ],
+        "drain_notifications": [
+          25,
+          25
+        ],
+        "reset_code": [
+          0
+        ],
+        "reset_spins": 0,
+        "handle": 3,
+        "armed": 0,
+        "cleanup_flags": [
+          [
+            0,
+            1
+          ]
+        ],
+        "waits": [
+          [
+            "0xff400430",
+            0,
+            1
+          ],
+          [
+            "0xff4007f8",
+            0,
+            0
+          ],
+          [
+            "0xff4008bc",
+            0,
+            1
+          ]
+        ]
+      },
+      "cancel_pixels": {
+        "code": 0,
+        "blocked": false,
+        "started": [
+          25,
+          18
+        ],
+        "cleanup_waits": [
+          [
+            18,
+            0
+          ]
+        ],
+        "drain_notifications": [],
+        "reset_code": [
+          0
+        ],
+        "reset_spins": 0,
+        "handle": 3,
+        "armed": 0,
+        "cleanup_flags": [
+          [
+            1,
+            1
+          ]
+        ],
+        "waits": [
+          [
+            "0xff400430",
+            0,
+            1
+          ],
+          [
+            "0xff4008bc",
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "previous_write_callback": {
+      "new_write_delivered": false,
+      "previous_write_delivered": true,
+      "same_handler_and_argument": true,
+      "indistinguishable_observations": true,
+      "observed": {
+        "code": 0,
+        "blocked": false,
+        "started": [
+          25,
+          18
+        ],
+        "cleanup_waits": [],
+        "drain_notifications": [],
+        "reset_code": [
+          0
+        ],
+        "reset_spins": 0,
+        "handle": 3,
+        "armed": 0,
+        "cleanup_flags": [
+          [
+            1,
+            1
+          ]
+        ],
+        "waits": [
+          [
+            "0xff400430",
+            0,
+            1
+          ],
+          [
+            "0xff3f9848",
+            1000,
+            0
+          ],
+          [
+            "0xff3fa15c",
+            1000,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "monitor": {
+    "preconditions": 12,
+    "event_orders": 24,
+    "legal_orders": 8,
+    "stop_steps": 14,
+    "stop_faults": 280,
+    "cancel_positions": 15,
+    "early_errors": 20,
+    "ignored_old_events": 15,
+    "clock_origins": 5,
+    "rollover": true,
+    "real_dma_control": false,
+    "physical_stop_proven": false
+  }
+}

@@ -1,0 +1,6 @@
+CR2 film preview|CR2 胶片预览
+New RAW + L Fine pairs. Keep original CR2 in BACKUP. Uses extra space.|仅新拍 RAW 加大优 JPEG。备份原始 CR2，占用更多空间。
+JPEG and CR2 preview saved|进阶图和 CR2 主预览已保存
+JPEG only. Check log|仅存进阶 JPEG，请查日志
+Check RAW backup|请检查 RAW 备份
+Writing CR2 preview|更新 CR2 预览

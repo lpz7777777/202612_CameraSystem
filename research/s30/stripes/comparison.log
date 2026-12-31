@@ -1,0 +1,8 @@
+PASS alternating black/white boundaries exactly reproduced
+PASS 3180 4 exact continuous, 4 DRI controls, RGB and CR2 gate
+PASS 3179 4 exact continuous, 4 DRI controls, RGB and CR2 gate
+PASS 3178 4 exact continuous, 4 DRI controls, RGB and CR2 gate
+PASS 3181 4 exact continuous, 4 DRI controls, RGB and CR2 gate
+PASS 3182 4 exact continuous, 4 DRI controls, RGB and CR2 gate
+PASS 3166 4 exact continuous, 4 DRI controls, RGB and CR2 gate
+PASS 3172 4 exact continuous, 4 DRI controls, RGB and CR2 gate

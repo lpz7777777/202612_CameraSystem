@@ -1,0 +1,162 @@
+[
+  {
+    "name": "Canon 3200",
+    "scan_and_core_sha256": "2375530410eeaa83eccdb1b49471993e42add3ac763963d40eebe231880921fc",
+    "width": 5184,
+    "tiles": 432,
+    "cap": 385024,
+    "maximum": 25118,
+    "total": 7135055,
+    "samples": 35831808
+  },
+  {
+    "name": "Canon 3200",
+    "scan_and_core_sha256": "2375530410eeaa83eccdb1b49471993e42add3ac763963d40eebe231880921fc",
+    "width": 2592,
+    "tiles": 864,
+    "cap": 196608,
+    "maximum": 14301,
+    "total": 7391464,
+    "samples": 35831808
+  },
+  {
+    "name": "Canon 3200",
+    "scan_and_core_sha256": "2375530410eeaa83eccdb1b49471993e42add3ac763963d40eebe231880921fc",
+    "width": 1728,
+    "tiles": 1296,
+    "cap": 131072,
+    "maximum": 11288,
+    "total": 7647865,
+    "samples": 35831808
+  },
+  {
+    "name": "Canon 3200",
+    "scan_and_core_sha256": "2375530410eeaa83eccdb1b49471993e42add3ac763963d40eebe231880921fc",
+    "width": 1296,
+    "tiles": 1728,
+    "cap": 98304,
+    "maximum": 9095,
+    "total": 7904338,
+    "samples": 35831808
+  },
+  {
+    "name": "Studio 3200",
+    "scan_and_core_sha256": "106e16f2c9985c3d4fa008af969397b3e34a8d0de131dba7574d5d2fdf9d4577",
+    "width": 5184,
+    "tiles": 432,
+    "cap": 385024,
+    "maximum": 24451,
+    "total": 7076423,
+    "samples": 35831808
+  },
+  {
+    "name": "Studio 3200",
+    "scan_and_core_sha256": "106e16f2c9985c3d4fa008af969397b3e34a8d0de131dba7574d5d2fdf9d4577",
+    "width": 2592,
+    "tiles": 864,
+    "cap": 196608,
+    "maximum": 13687,
+    "total": 7339574,
+    "samples": 35831808
+  },
+  {
+    "name": "Studio 3200",
+    "scan_and_core_sha256": "106e16f2c9985c3d4fa008af969397b3e34a8d0de131dba7574d5d2fdf9d4577",
+    "width": 1728,
+    "tiles": 1296,
+    "cap": 131072,
+    "maximum": 10669,
+    "total": 7603098,
+    "samples": 35831808
+  },
+  {
+    "name": "Studio 3200",
+    "scan_and_core_sha256": "106e16f2c9985c3d4fa008af969397b3e34a8d0de131dba7574d5d2fdf9d4577",
+    "width": 1296,
+    "tiles": 1728,
+    "cap": 98304,
+    "maximum": 8570,
+    "total": 7866212,
+    "samples": 35831808
+  },
+  {
+    "name": "Studio 3203",
+    "scan_and_core_sha256": "a24d599733b1dcbd5cfc644d1d24ea0edf6bf1958aefeb1892cc768be2531084",
+    "width": 5184,
+    "tiles": 432,
+    "cap": 385024,
+    "maximum": 23722,
+    "total": 7130648,
+    "samples": 35831808
+  },
+  {
+    "name": "Studio 3203",
+    "scan_and_core_sha256": "a24d599733b1dcbd5cfc644d1d24ea0edf6bf1958aefeb1892cc768be2531084",
+    "width": 2592,
+    "tiles": 864,
+    "cap": 196608,
+    "maximum": 12616,
+    "total": 7394017,
+    "samples": 35831808
+  },
+  {
+    "name": "Studio 3203",
+    "scan_and_core_sha256": "a24d599733b1dcbd5cfc644d1d24ea0edf6bf1958aefeb1892cc768be2531084",
+    "width": 1728,
+    "tiles": 1296,
+    "cap": 131072,
+    "maximum": 9983,
+    "total": 7657565,
+    "samples": 35831808
+  },
+  {
+    "name": "Studio 3203",
+    "scan_and_core_sha256": "a24d599733b1dcbd5cfc644d1d24ea0edf6bf1958aefeb1892cc768be2531084",
+    "width": 1296,
+    "tiles": 1728,
+    "cap": 98304,
+    "maximum": 7748,
+    "total": 7920784,
+    "samples": 35831808
+  },
+  {
+    "name": "Studio 3204",
+    "scan_and_core_sha256": "9bdd2835639721844ace6b87704d342f6cbfc152fa5ad849aaa08252c488cfeb",
+    "width": 5184,
+    "tiles": 432,
+    "cap": 385024,
+    "maximum": 24201,
+    "total": 7146121,
+    "samples": 35831808
+  },
+  {
+    "name": "Studio 3204",
+    "scan_and_core_sha256": "9bdd2835639721844ace6b87704d342f6cbfc152fa5ad849aaa08252c488cfeb",
+    "width": 2592,
+    "tiles": 864,
+    "cap": 196608,
+    "maximum": 12756,
+    "total": 7409194,
+    "samples": 35831808
+  },
+  {
+    "name": "Studio 3204",
+    "scan_and_core_sha256": "9bdd2835639721844ace6b87704d342f6cbfc152fa5ad849aaa08252c488cfeb",
+    "width": 1728,
+    "tiles": 1296,
+    "cap": 131072,
+    "maximum": 10149,
+    "total": 7672529,
+    "samples": 35831808
+  },
+  {
+    "name": "Studio 3204",
+    "scan_and_core_sha256": "9bdd2835639721844ace6b87704d342f6cbfc152fa5ad849aaa08252c488cfeb",
+    "width": 1296,
+    "tiles": 1728,
+    "cap": 98304,
+    "maximum": 7865,
+    "total": 7936024,
+    "samples": 35831808
+  }
+]

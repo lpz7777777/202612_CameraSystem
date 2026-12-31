@@ -1,0 +1,4 @@
+Studio USB|USB 联机
+USB install|USB 更新
+SET: off / read / upload. Connect USB after enabling.|按 SET 选择关闭、读取或上传，再连接 USB。
+Check package, compare code, press SET again.|先检查文件，核对后再次按 SET 更新。

@@ -1,0 +1,3 @@
+USB capture|USB 试拍
+SET with Upload+ to allow repeated USB shots after reboot. SET again to revoke.|需要 Upload+。开启后允许USB 主机重复单拍，重启保留。再按 SET 关闭。
+

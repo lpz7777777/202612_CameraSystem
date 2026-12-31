@@ -1,0 +1,4 @@
+Studio S33 for EOS 700D.115
+Optional Test+ capture diagnostics report small-heap counters and passive
+R28/W22 measurements in RAM. No JPEG engine programming or ROM changes.
+

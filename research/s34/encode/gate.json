@@ -1,0 +1,289 @@
+{
+  "device": false,
+  "model_only": true,
+  "reference": [
+    {
+      "ports": [
+        25,
+        18
+      ],
+      "selector_adapter": false,
+      "width": 1728,
+      "height": 8,
+      "offset": 0,
+      "read": 27648,
+      "write": 131072,
+      "scale": 100,
+      "dqt_diff": 118
+    },
+    {
+      "ports": [
+        25,
+        18
+      ],
+      "selector_adapter": true,
+      "width": 1728,
+      "height": 8,
+      "offset": 0,
+      "read": 27648,
+      "write": 131072,
+      "scale": 100,
+      "dqt_diff": 0
+    },
+    {
+      "ports": [
+        28,
+        22
+      ],
+      "selector_adapter": false,
+      "width": 1728,
+      "height": 8,
+      "offset": 0,
+      "read": 27648,
+      "write": 131072,
+      "scale": 100,
+      "dqt_diff": 118
+    },
+    {
+      "ports": [
+        28,
+        22
+      ],
+      "selector_adapter": true,
+      "width": 1728,
+      "height": 8,
+      "offset": 0,
+      "read": 27648,
+      "write": 131072,
+      "scale": 100,
+      "dqt_diff": 0
+    }
+  ],
+  "candidates": [
+    {
+      "parts": 1,
+      "width": 5184,
+      "calls": 432,
+      "read_bytes": 82944,
+      "entropy_limit": 383940,
+      "jpeg_limit": 384547,
+      "write_bytes": 385024,
+      "packed_payload": 467968,
+      "band_payload": 467968
+    },
+    {
+      "parts": 2,
+      "width": 2592,
+      "calls": 864,
+      "read_bytes": 41472,
+      "entropy_limit": 191970,
+      "jpeg_limit": 192577,
+      "write_bytes": 196608,
+      "packed_payload": 238080,
+      "band_payload": 279552
+    },
+    {
+      "parts": 3,
+      "width": 1728,
+      "calls": 1296,
+      "read_bytes": 27648,
+      "entropy_limit": 127980,
+      "jpeg_limit": 128587,
+      "write_bytes": 131072,
+      "packed_payload": 158720,
+      "band_payload": 214016
+    },
+    {
+      "parts": 4,
+      "width": 1296,
+      "calls": 1728,
+      "read_bytes": 20736,
+      "entropy_limit": 95985,
+      "jpeg_limit": 96592,
+      "write_bytes": 98304,
+      "packed_payload": 119040,
+      "band_payload": 181248
+    },
+    {
+      "parts": 6,
+      "width": 864,
+      "calls": 2592,
+      "read_bytes": 13824,
+      "entropy_limit": 63990,
+      "jpeg_limit": 64597,
+      "write_bytes": 65536,
+      "packed_payload": 79360,
+      "band_payload": 148480
+    },
+    {
+      "parts": 9,
+      "width": 576,
+      "calls": 3888,
+      "read_bytes": 9216,
+      "entropy_limit": 42660,
+      "jpeg_limit": 43267,
+      "write_bytes": 45056,
+      "packed_payload": 54272,
+      "band_payload": 128000
+    },
+    {
+      "parts": 12,
+      "width": 432,
+      "calls": 5184,
+      "read_bytes": 6912,
+      "entropy_limit": 31995,
+      "jpeg_limit": 32602,
+      "write_bytes": 32768,
+      "packed_payload": 39680,
+      "band_payload": 115712
+    }
+  ],
+  "control": {
+    "normal": {
+      "code": 0,
+      "size": 11244,
+      "attempts": 1,
+      "model_accept": true
+    },
+    "exact": {
+      "code": 0,
+      "size": 131072,
+      "attempts": 1,
+      "model_accept": false
+    },
+    "reverse": {
+      "code": 9,
+      "size": null,
+      "attempts": 1,
+      "model_accept": false
+    },
+    "reverse_pop": {
+      "code": 0,
+      "size": 8192,
+      "attempts": 1,
+      "model_accept": false
+    },
+    "reverse_full": {
+      "code": 0,
+      "size": 131072,
+      "attempts": 1,
+      "model_accept": false
+    },
+    "timeout": {
+      "code": 9,
+      "size": null,
+      "attempts": 1,
+      "model_accept": false
+    },
+    "jp_error": {
+      "code": 1,
+      "size": null,
+      "attempts": 1,
+      "model_accept": false
+    },
+    "early": {
+      "code": 9,
+      "size": null,
+      "attempts": 1,
+      "model_accept": false
+    },
+    "write_pop": {
+      "code": 0,
+      "size": 8192,
+      "attempts": 1,
+      "model_accept": false
+    },
+    "write_abort": {
+      "code": 0,
+      "size": 8192,
+      "attempts": 1,
+      "model_accept": false
+    },
+    "tiny": {
+      "code": 0,
+      "size": 0,
+      "attempts": 1,
+      "model_accept": false
+    },
+    "retry": {
+      "code": 0,
+      "size": 8192,
+      "attempts": 2,
+      "model_accept": false
+    },
+    "cancel": {
+      "code": 0,
+      "size": 0,
+      "attempts": 1,
+      "model_accept": false
+    },
+    "cancel_R": {
+      "code": 0,
+      "size": 0,
+      "attempts": 1,
+      "model_accept": false
+    },
+    "cancel_W": {
+      "code": 9,
+      "size": null,
+      "attempts": 1,
+      "model_accept": false
+    },
+    "cancel_both": {
+      "code": 9,
+      "size": null,
+      "attempts": 1,
+      "model_accept": false
+    },
+    "cancel_core": {
+      "code": 0,
+      "size": 0,
+      "attempts": 1,
+      "model_accept": false
+    },
+    "lock_error": {
+      "code": 0,
+      "size": 8192,
+      "attempts": 1,
+      "model_accept": false
+    }
+  },
+  "cancel_no_irq": {
+    "mock_timeout_code": 9,
+    "actions": [
+      "lock",
+      "start22",
+      "start28",
+      "abort28",
+      "abort22",
+      "unlock"
+    ]
+  },
+  "blocked_wait": {
+    "callbacks_held": 6,
+    "actions": [
+      "lock",
+      "start22",
+      "start28",
+      "abort28",
+      "abort22"
+    ],
+    "external_stop": true,
+    "allow_release": false
+  },
+  "denied_before_port_start": {
+    "dqt": "quant",
+    "lock": "resource",
+    "source": "source",
+    "unaligned": "capacity",
+    "rounded": "capacity",
+    "narrow": "scaler",
+    "pitch": "read",
+    "backstep": "read",
+    "tail": "loops",
+    "loop": "loops",
+    "alias": "write",
+    "overlap": "write",
+    "oversize": "loops"
+  }
+}

@@ -1,0 +1,2 @@
+Return to standby to finish|退出回放并返回待机后保存
+Develop new JPEGs. PLAY uses Canon playback.|新拍照片自动显影，回放使用佳能界面。

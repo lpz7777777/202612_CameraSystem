@@ -1,0 +1,25 @@
+{
+  "photo": "IMG_3239.JPG",
+  "version": "S37",
+  "sample": "20261223-005859-652135",
+  "film": 8,
+  "recipe": 2716427182,
+  "jpeg_layout": 1,
+  "lut_parts": 1,
+  "source_size": 6733538,
+  "source_sha256": "f4d24b4d40104250930926a5ecae30e12e86fa096b5f8478fe022f0ff6f02417",
+  "camera_size": 6398293,
+  "arm_size": 6398293,
+  "camera_sha256": "b3a1562fde04f14f917b2313914d9e9f1124aedbe986002305f123fee3a15533",
+  "arm_sha256": "b3a1562fde04f14f917b2313914d9e9f1124aedbe986002305f123fee3a15533",
+  "thumbnail_bytes": 12501,
+  "complete_jpeg_identical": true,
+  "metadata_preserved": true,
+  "module_sha256": "8253dcee6afb9f93c71b0d401612e85c383bc083a18011d9acca4f601696ea42",
+  "lut_sha256": "d4763f401c109b12c84dfca0b366b03a11413f2d742db30f08a0979bc6652aba",
+  "trace": [
+    "ARM opened + decoded thumbnail; arena 143152",
+    "ARM thumbnail processed + rewritten; color workspace 19016",
+    "ARM main 6398293 CRC32 e6374f49 arena 235136 / 262144 color workspace 1047568 stack 1624 matches_host True"
+  ]
+}

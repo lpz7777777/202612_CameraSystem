@@ -1,0 +1,916 @@
+{
+  "scope": "Offline ARM 700D.115 with synthetic events; no encoded image or timing",
+  "tiles": [
+    {
+      "parts": 1,
+      "width": 5184,
+      "height": 8,
+      "blocks_per_photo": 432,
+      "read": 82944,
+      "entropy_cap": 383940,
+      "jpeg_cap": 384547,
+      "write": 385024,
+      "input_plus_output": 467968,
+      "band_plus_output": 467968,
+      "maps_verified": 1,
+      "covered_once": 82944
+    },
+    {
+      "parts": 2,
+      "width": 2592,
+      "height": 8,
+      "blocks_per_photo": 864,
+      "read": 41472,
+      "entropy_cap": 191970,
+      "jpeg_cap": 192577,
+      "write": 196608,
+      "input_plus_output": 238080,
+      "band_plus_output": 279552,
+      "maps_verified": 2,
+      "covered_once": 82944
+    },
+    {
+      "parts": 3,
+      "width": 1728,
+      "height": 8,
+      "blocks_per_photo": 1296,
+      "read": 27648,
+      "entropy_cap": 127980,
+      "jpeg_cap": 128587,
+      "write": 131072,
+      "input_plus_output": 158720,
+      "band_plus_output": 214016,
+      "maps_verified": 3,
+      "covered_once": 82944
+    },
+    {
+      "parts": 4,
+      "width": 1296,
+      "height": 8,
+      "blocks_per_photo": 1728,
+      "read": 20736,
+      "entropy_cap": 95985,
+      "jpeg_cap": 96592,
+      "write": 98304,
+      "input_plus_output": 119040,
+      "band_plus_output": 181248,
+      "maps_verified": 4,
+      "covered_once": 82944
+    },
+    {
+      "parts": 6,
+      "width": 864,
+      "height": 8,
+      "blocks_per_photo": 2592,
+      "read": 13824,
+      "entropy_cap": 63990,
+      "jpeg_cap": 64597,
+      "write": 65536,
+      "input_plus_output": 79360,
+      "band_plus_output": 148480,
+      "maps_verified": 6,
+      "covered_once": 82944
+    },
+    {
+      "parts": 9,
+      "width": 576,
+      "height": 8,
+      "blocks_per_photo": 3888,
+      "read": 9216,
+      "entropy_cap": 42660,
+      "jpeg_cap": 43267,
+      "write": 45056,
+      "input_plus_output": 54272,
+      "band_plus_output": 128000,
+      "maps_verified": 9,
+      "covered_once": 82944
+    },
+    {
+      "parts": 12,
+      "width": 432,
+      "height": 8,
+      "blocks_per_photo": 5184,
+      "read": 6912,
+      "entropy_cap": 31995,
+      "jpeg_cap": 32602,
+      "write": 32768,
+      "input_plus_output": 39680,
+      "band_plus_output": 115712,
+      "maps_verified": 12,
+      "covered_once": 82944
+    }
+  ],
+  "layouts": [
+    "band",
+    "packed"
+  ],
+  "geometry": {
+    "complete_raster_cases": [
+      [
+        5184,
+        8,
+        82944
+      ],
+      [
+        5184,
+        16,
+        165888
+      ],
+      [
+        5184,
+        24,
+        248832
+      ],
+      [
+        5184,
+        32,
+        331776
+      ],
+      [
+        5184,
+        64,
+        663552
+      ],
+      [
+        5184,
+        3456,
+        35831808
+      ],
+      [
+        2592,
+        8,
+        41472
+      ],
+      [
+        1728,
+        8,
+        27648
+      ],
+      [
+        1296,
+        8,
+        20736
+      ],
+      [
+        16,
+        8,
+        256
+      ],
+      [
+        32,
+        8,
+        512
+      ],
+      [
+        144,
+        8,
+        2304
+      ]
+    ],
+    "last_row_verified": true,
+    "capacity_probes": 24,
+    "test_5185x9": [
+      5184,
+      8
+    ],
+    "test_5184x8192": "driver assertion",
+    "write_roundup": 32
+  },
+  "events": {
+    "normal": {
+      "code": 0,
+      "length": 8192,
+      "started": 1,
+      "scale_bytes": [
+        100
+      ],
+      "actions": [
+        "lock",
+        "start18",
+        "start25",
+        "partial18",
+        "unlock"
+      ],
+      "events": [
+        [
+          "Rcomplete",
+          0
+        ],
+        [
+          "JP",
+          0
+        ],
+        [
+          "Wcomplete",
+          1
+        ]
+      ],
+      "diagnostics": []
+    },
+    "exact": {
+      "code": 0,
+      "length": 385024,
+      "started": 1,
+      "scale_bytes": [
+        100
+      ],
+      "actions": [
+        "lock",
+        "start18",
+        "start25",
+        "partial18",
+        "unlock"
+      ],
+      "events": [
+        [
+          "Rcomplete",
+          0
+        ],
+        [
+          "JP",
+          0
+        ],
+        [
+          "Wcomplete",
+          1
+        ]
+      ],
+      "diagnostics": []
+    },
+    "reverse": {
+      "code": 9,
+      "length": null,
+      "started": 1,
+      "scale_bytes": [
+        100
+      ],
+      "actions": [
+        "lock",
+        "start18",
+        "start25",
+        "partial18",
+        "unlock"
+      ],
+      "events": [
+        [
+          "Wcomplete",
+          0
+        ],
+        [
+          "JP",
+          0
+        ],
+        [
+          "Rcomplete",
+          0
+        ]
+      ],
+      "diagnostics": [
+        "ERR_ID_JPEG_TIMEOUT"
+      ]
+    },
+    "reverse_full": {
+      "code": 0,
+      "length": 385024,
+      "started": 1,
+      "scale_bytes": [
+        100
+      ],
+      "actions": [
+        "lock",
+        "start18",
+        "start25",
+        "unlock"
+      ],
+      "events": [
+        [
+          "Wcomplete",
+          0
+        ],
+        [
+          "JP",
+          1
+        ],
+        [
+          "Rcomplete",
+          1
+        ]
+      ],
+      "diagnostics": []
+    },
+    "reverse_pop": {
+      "code": 0,
+      "length": 8192,
+      "started": 1,
+      "scale_bytes": [
+        100
+      ],
+      "actions": [
+        "lock",
+        "start18",
+        "start25",
+        "partial18",
+        "unlock"
+      ],
+      "events": [
+        [
+          "Wcomplete",
+          0
+        ],
+        [
+          "JP",
+          0
+        ],
+        [
+          "Rcomplete",
+          0
+        ],
+        [
+          "Wpop",
+          1
+        ]
+      ],
+      "diagnostics": []
+    },
+    "early": {
+      "code": 9,
+      "length": null,
+      "started": 1,
+      "scale_bytes": [
+        100
+      ],
+      "actions": [
+        "lock",
+        "start18",
+        "start25",
+        "unlock"
+      ],
+      "events": [
+        [
+          "Rcomplete",
+          0
+        ],
+        [
+          "Wcomplete",
+          0
+        ]
+      ],
+      "diagnostics": [
+        "ERR_ID_JPEG_TIMEOUT"
+      ]
+    },
+    "timeout": {
+      "code": 9,
+      "length": null,
+      "started": 1,
+      "scale_bytes": [
+        100
+      ],
+      "actions": [
+        "lock",
+        "start18",
+        "start25",
+        "unlock"
+      ],
+      "events": [],
+      "diagnostics": [
+        "ERR_ID_JPEG_TIMEOUT"
+      ]
+    },
+    "jp_error": {
+      "code": 1,
+      "length": null,
+      "started": 1,
+      "scale_bytes": [
+        100
+      ],
+      "actions": [
+        "lock",
+        "start18",
+        "start25",
+        "unlock"
+      ],
+      "events": [
+        [
+          "JPerr",
+          1
+        ]
+      ],
+      "diagnostics": [
+        "ERR_ID_JPEG_IC_ERROR"
+      ]
+    },
+    "write_pop": {
+      "code": 0,
+      "length": 8192,
+      "started": 1,
+      "scale_bytes": [
+        100
+      ],
+      "actions": [
+        "lock",
+        "start18",
+        "start25",
+        "partial18",
+        "unlock"
+      ],
+      "events": [
+        [
+          "Rcomplete",
+          0
+        ],
+        [
+          "JP",
+          0
+        ],
+        [
+          "Wpop",
+          1
+        ]
+      ],
+      "diagnostics": []
+    },
+    "write_abort": {
+      "code": 0,
+      "length": 8192,
+      "started": 1,
+      "scale_bytes": [
+        100
+      ],
+      "actions": [
+        "lock",
+        "start18",
+        "start25",
+        "partial18",
+        "unlock"
+      ],
+      "events": [
+        [
+          "Rcomplete",
+          0
+        ],
+        [
+          "JP",
+          0
+        ],
+        [
+          "Wabort",
+          1
+        ]
+      ],
+      "diagnostics": []
+    },
+    "tiny": {
+      "code": 0,
+      "length": 0,
+      "started": 1,
+      "scale_bytes": [
+        100
+      ],
+      "actions": [
+        "lock",
+        "start18",
+        "start25",
+        "partial18",
+        "unlock"
+      ],
+      "events": [
+        [
+          "Rcomplete",
+          0
+        ],
+        [
+          "JP",
+          0
+        ],
+        [
+          "Wcomplete",
+          1
+        ]
+      ],
+      "diagnostics": []
+    },
+    "retry": {
+      "code": 0,
+      "length": 8192,
+      "started": 2,
+      "scale_bytes": [
+        100,
+        102
+      ],
+      "actions": [
+        "lock",
+        "start18",
+        "start25",
+        "partial18",
+        "unlock",
+        "lock",
+        "start18",
+        "start25",
+        "partial18",
+        "unlock"
+      ],
+      "events": [
+        [
+          "Rcomplete",
+          0
+        ],
+        [
+          "JP",
+          0
+        ],
+        [
+          "Wcomplete",
+          1
+        ],
+        [
+          "Rcomplete",
+          0
+        ],
+        [
+          "JP",
+          0
+        ],
+        [
+          "Wcomplete",
+          1
+        ]
+      ],
+      "diagnostics": []
+    },
+    "exhaust": {
+      "code": 13,
+      "length": null,
+      "started": 50,
+      "scale_bytes": [
+        100,
+        102,
+        104,
+        106,
+        108,
+        111,
+        113,
+        116,
+        119,
+        121,
+        125,
+        128,
+        131,
+        135,
+        138,
+        142,
+        147,
+        151,
+        156,
+        161,
+        166,
+        172,
+        178,
+        185,
+        192,
+        200,
+        208,
+        217,
+        227,
+        238,
+        250,
+        7,
+        21,
+        38,
+        56,
+        77,
+        101,
+        128,
+        160,
+        198,
+        244,
+        43,
+        113,
+        202,
+        65,
+        232,
+        226,
+        130,
+        196,
+        136
+      ],
+      "actions": [
+        "lock",
+        "start18",
+        "start25",
+        "partial18",
+        "unlock",
+        "lock",
+        "start18",
+        "start25",
+        "partial18",
+        "unlock"
+      ],
+      "events": [
+        [
+          "Rcomplete",
+          0
+        ],
+        [
+          "JP",
+          0
+        ],
+        [
+          "Wcomplete",
+          1
+        ],
+        [
+          "Rcomplete",
+          0
+        ],
+        [
+          "JP",
+          0
+        ],
+        [
+          "Wcomplete",
+          1
+        ]
+      ],
+      "diagnostics": []
+    },
+    "cancel": {
+      "code": 0,
+      "length": 0,
+      "started": 1,
+      "scale_bytes": [
+        100
+      ],
+      "actions": [
+        "lock",
+        "start18",
+        "start25",
+        "abort25",
+        "abort18",
+        "unlock"
+      ],
+      "events": [
+        [
+          "cancel",
+          0
+        ],
+        [
+          "Rabort",
+          0
+        ],
+        [
+          "Wabort",
+          1
+        ]
+      ],
+      "diagnostics": []
+    },
+    "cancel_R": {
+      "code": 0,
+      "length": 0,
+      "started": 1,
+      "scale_bytes": [
+        100
+      ],
+      "actions": [
+        "lock",
+        "start18",
+        "start25",
+        "abort18",
+        "unlock"
+      ],
+      "events": [
+        [
+          "Rcomplete",
+          0
+        ],
+        [
+          "cancel",
+          0
+        ],
+        [
+          "Wabort",
+          1
+        ]
+      ],
+      "diagnostics": []
+    },
+    "cancel_W": {
+      "code": 9,
+      "length": null,
+      "started": 1,
+      "scale_bytes": [
+        100
+      ],
+      "actions": [
+        "lock",
+        "start18",
+        "start25",
+        "abort25",
+        "unlock"
+      ],
+      "events": [
+        [
+          "Wcomplete",
+          0
+        ],
+        [
+          "cancel",
+          0
+        ],
+        [
+          "Rabort",
+          0
+        ]
+      ],
+      "diagnostics": [
+        "ERR_ID_JPEG_TIMEOUT"
+      ]
+    },
+    "cancel_both": {
+      "code": 9,
+      "length": null,
+      "started": 1,
+      "scale_bytes": [
+        100
+      ],
+      "actions": [
+        "lock",
+        "start18",
+        "start25",
+        "unlock"
+      ],
+      "events": [
+        [
+          "Wcomplete",
+          0
+        ],
+        [
+          "Rcomplete",
+          0
+        ],
+        [
+          "cancel",
+          0
+        ]
+      ],
+      "diagnostics": [
+        "ERR_ID_JPEG_TIMEOUT"
+      ]
+    },
+    "cancel_core": {
+      "code": 0,
+      "length": 0,
+      "started": 1,
+      "scale_bytes": [
+        100
+      ],
+      "actions": [
+        "lock",
+        "start18",
+        "start25",
+        "abort25",
+        "abort18",
+        "unlock"
+      ],
+      "events": [
+        [
+          "cancel",
+          0
+        ],
+        [
+          "JPerr",
+          1
+        ],
+        [
+          "Wabort",
+          1
+        ],
+        [
+          "Rabort",
+          1
+        ]
+      ],
+      "diagnostics": []
+    },
+    "lock_error": {
+      "code": 0,
+      "length": 8192,
+      "started": 1,
+      "scale_bytes": [
+        100
+      ],
+      "actions": [
+        "lock",
+        "start18",
+        "start25",
+        "partial18",
+        "unlock"
+      ],
+      "events": [
+        [
+          "Rcomplete",
+          0
+        ],
+        [
+          "JP",
+          0
+        ],
+        [
+          "Wcomplete",
+          1
+        ]
+      ],
+      "diagnostics": []
+    }
+  },
+  "tables": {
+    "header_checks": [
+      "3200 pre",
+      "3200 post",
+      "3201 post",
+      "3202 post"
+    ],
+    "studio_core": "57dc763b33912ed21975520e18fe4536bd3ae65b6d493b11264aa08b8f1b7d6e",
+    "supported_qs": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40,
+      42,
+      44,
+      46,
+      48,
+      50,
+      52,
+      54,
+      56,
+      58,
+      60,
+      62,
+      64,
+      66,
+      68,
+      70,
+      72,
+      74,
+      76,
+      78,
+      80,
+      82,
+      84,
+      86,
+      88,
+      90,
+      92,
+      94,
+      96,
+      98
+    ],
+    "first_scale": 100,
+    "selectors": [
+      {
+        "selector": 0,
+        "huffman_equal": true,
+        "dqt_words_sha256": "c6263662f69fc7088e6b51de54a2bffa422b3745f9a90434d2384508d964e410",
+        "dqt_direct_mismatches_studio": 118,
+        "dqt_direct_mismatches_camera": 69,
+        "different_multisets_even_without_order": true
+      },
+      {
+        "selector": 1,
+        "huffman_equal": true,
+        "dqt_words_sha256": "33a3f4d754491ac07ed7f9cffbea29f0e45371dbe1b4d6a6862aa97690592999",
+        "dqt_direct_mismatches_studio": 121,
+        "dqt_direct_mismatches_camera": 123,
+        "different_multisets_even_without_order": true
+      },
+      {
+        "selector": 2,
+        "huffman_equal": true,
+        "dqt_words_sha256": "8f4f116ed9a47217b0fed4b011b29ba74c501a4419efe4d2ff678b2ebf955119",
+        "dqt_direct_mismatches_studio": 126,
+        "dqt_direct_mismatches_camera": 128,
+        "different_multisets_even_without_order": true
+      }
+    ],
+    "guest_table_bytes_exact": true,
+    "real_hardware_effect_unknown": true
+  }
+}

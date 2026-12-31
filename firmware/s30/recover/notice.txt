@@ -1,0 +1,5 @@
+Studio S30.2 / 700D.115
+After restarting, press SET on USB install to check a complete staged file.
+Confirm only the exact code issued by your computer. Never reuse an old code.
+Diagnostics io 1-8 classify rare staging failures. No automatic installation.
+

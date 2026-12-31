@@ -1,0 +1,101 @@
+{
+  "original_identical": true,
+  "original_frame": 3200,
+  "exif_offset": 11160,
+  "thumbnail_bytes": 13411,
+  "header_sha256": "09845025b01a04473201a3ca249d7b44f4becfe0833f358e5889261d4e12a734",
+  "can_infer_source_address": false,
+  "observations": [
+    {
+      "number": 3200,
+      "ifd1": 13411,
+      "developed_exif": 12787,
+      "max_y": [
+        2,
+        2
+      ],
+      "edge_ratio": [
+        0.32833,
+        0.33561
+      ]
+    },
+    {
+      "number": 3215,
+      "ifd1": 14133,
+      "developed_exif": 13404,
+      "max_y": [
+        3,
+        3
+      ],
+      "edge_ratio": [
+        0.32855,
+        0.3362
+      ]
+    },
+    {
+      "number": 3216,
+      "ifd1": 12671,
+      "developed_exif": 12209,
+      "max_y": [
+        2,
+        2
+      ],
+      "edge_ratio": [
+        0.33167,
+        0.33352
+      ]
+    },
+    {
+      "number": 3217,
+      "ifd1": 12663,
+      "developed_exif": 12219,
+      "max_y": [
+        2,
+        3
+      ],
+      "edge_ratio": [
+        0.33185,
+        0.33308
+      ]
+    },
+    {
+      "number": 3218,
+      "ifd1": 12735,
+      "developed_exif": 12196,
+      "max_y": [
+        3,
+        2
+      ],
+      "edge_ratio": [
+        0.3318,
+        0.33252
+      ]
+    },
+    {
+      "number": 3219,
+      "ifd1": 12670,
+      "developed_exif": 12226,
+      "max_y": [
+        2,
+        3
+      ],
+      "edge_ratio": [
+        0.33047,
+        0.33041
+      ]
+    },
+    {
+      "number": 3220,
+      "ifd1": 12687,
+      "developed_exif": 12195,
+      "max_y": [
+        3,
+        3
+      ],
+      "edge_ratio": [
+        0.3313,
+        0.33088
+      ]
+    }
+  ]
+}

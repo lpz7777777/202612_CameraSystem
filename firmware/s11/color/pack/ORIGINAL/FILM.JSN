@@ -1,0 +1,989 @@
+{
+  "version": 1,
+  "space": "sRGB",
+  "edge": 33,
+  "order": "red-fastest",
+  "films": [
+    {
+      "id": 1,
+      "name": "Kodak Gold 200",
+      "base": {
+        "style": 2,
+        "ba": 4,
+        "gm": 0
+      },
+      "cubeName": "01-Kodak-Gold-200.cube",
+      "archive": "01.CUB",
+      "binary": "01.BIN",
+      "fnv1a32": "64312d3f",
+      "recipe": {
+        "note": "蜂蜜色高光，树影轻抬",
+        "curve": [
+          11,
+          35,
+          66,
+          102,
+          142,
+          178,
+          209,
+          234,
+          248
+        ],
+        "hue": [
+          [
+            18,
+            5,
+            -8
+          ],
+          [
+            9,
+            -1,
+            -16
+          ],
+          [
+            14,
+            2,
+            -5
+          ],
+          [
+            -7,
+            0,
+            1
+          ],
+          [
+            -8,
+            0,
+            -3
+          ],
+          [
+            5,
+            -3,
+            -6
+          ]
+        ],
+        "low": "#527e77",
+        "high": "#ffbc52",
+        "amount": [
+          37,
+          51,
+          109,
+          21,
+          19,
+          18
+        ]
+      },
+      "settings": {
+        "strength": 100,
+        "curve": 100,
+        "knots": [
+          11,
+          35,
+          66,
+          102,
+          142,
+          178,
+          209,
+          234,
+          248
+        ],
+        "black": 0,
+        "white": 0,
+        "shadows": 37,
+        "highlights": 51,
+        "low": "#527e77",
+        "high": "#ffbc52",
+        "map": 100,
+        "saturation": 109,
+        "grain": 21,
+        "halo": 19,
+        "sharp": 18,
+        "tone": true,
+        "color": true,
+        "texture": true
+      }
+    },
+    {
+      "id": 2,
+      "name": "Kodak Portra 400",
+      "base": {
+        "style": 3,
+        "ba": 3,
+        "gm": -1
+      },
+      "cubeName": "02-Kodak-Portra-400.cube",
+      "archive": "02.CUB",
+      "binary": "02.BIN",
+      "fnv1a32": "e23c537d",
+      "recipe": {
+        "note": "浅玫瑰肤色，柔和过渡",
+        "curve": [
+          16,
+          39,
+          70,
+          105,
+          139,
+          170,
+          199,
+          225,
+          245
+        ],
+        "hue": [
+          [
+            6,
+            7,
+            8
+          ],
+          [
+            10,
+            -6,
+            1
+          ],
+          [
+            9,
+            -4,
+            10
+          ],
+          [
+            -5,
+            -5,
+            1
+          ],
+          [
+            -6,
+            0,
+            -6
+          ],
+          [
+            7,
+            -2,
+            0
+          ]
+        ],
+        "low": "#548281",
+        "high": "#ffb89d",
+        "amount": [
+          25,
+          49,
+          92,
+          17,
+          12,
+          8
+        ]
+      },
+      "settings": {
+        "strength": 100,
+        "curve": 100,
+        "knots": [
+          16,
+          39,
+          70,
+          105,
+          139,
+          170,
+          199,
+          225,
+          245
+        ],
+        "black": 0,
+        "white": 0,
+        "shadows": 25,
+        "highlights": 49,
+        "low": "#548281",
+        "high": "#ffb89d",
+        "map": 100,
+        "saturation": 92,
+        "grain": 17,
+        "halo": 12,
+        "sharp": 8,
+        "tone": true,
+        "color": true,
+        "texture": true
+      }
+    },
+    {
+      "id": 3,
+      "name": "Kodak Ektar 100",
+      "base": {
+        "style": 4,
+        "ba": 1,
+        "gm": -1
+      },
+      "cubeName": "03-Kodak-Ektar-100.cube",
+      "archive": "03.CUB",
+      "binary": "03.BIN",
+      "fnv1a32": "aa5acd54",
+      "recipe": {
+        "note": "饱满的红色与利落细节",
+        "curve": [
+          3,
+          23,
+          55,
+          92,
+          133,
+          172,
+          205,
+          235,
+          254
+        ],
+        "hue": [
+          [
+            17,
+            -9,
+            -7
+          ],
+          [
+            5,
+            1,
+            -5
+          ],
+          [
+            1,
+            7,
+            -3
+          ],
+          [
+            -5,
+            6,
+            5
+          ],
+          [
+            -8,
+            -2,
+            14
+          ],
+          [
+            3,
+            -5,
+            7
+          ]
+        ],
+        "low": "#355771",
+        "high": "#ffd1a3",
+        "amount": [
+          25,
+          19,
+          118,
+          8,
+          8,
+          42
+        ]
+      },
+      "settings": {
+        "strength": 100,
+        "curve": 100,
+        "knots": [
+          3,
+          23,
+          55,
+          92,
+          133,
+          172,
+          205,
+          235,
+          254
+        ],
+        "black": 0,
+        "white": 0,
+        "shadows": 25,
+        "highlights": 19,
+        "low": "#355771",
+        "high": "#ffd1a3",
+        "map": 100,
+        "saturation": 118,
+        "grain": 8,
+        "halo": 8,
+        "sharp": 42,
+        "tone": true,
+        "color": true,
+        "texture": true
+      }
+    },
+    {
+      "id": 4,
+      "name": "Kodak UltraMax 400",
+      "base": {
+        "style": 2,
+        "ba": 1,
+        "gm": 1
+      },
+      "cubeName": "04-Kodak-UltraMax-400.cube",
+      "archive": "04.CUB",
+      "binary": "04.BIN",
+      "fnv1a32": "cce0a348",
+      "recipe": {
+        "note": "澄蓝天空与暖橙中间调",
+        "curve": [
+          8,
+          29,
+          60,
+          96,
+          135,
+          169,
+          202,
+          232,
+          251
+        ],
+        "hue": [
+          [
+            10,
+            0,
+            -7
+          ],
+          [
+            11,
+            0,
+            -3
+          ],
+          [
+            5,
+            4,
+            -6
+          ],
+          [
+            -10,
+            1,
+            4
+          ],
+          [
+            -16,
+            5,
+            15
+          ],
+          [
+            4,
+            1,
+            0
+          ]
+        ],
+        "low": "#316094",
+        "high": "#ffb75b",
+        "amount": [
+          30,
+          33,
+          111,
+          28,
+          15,
+          28
+        ]
+      },
+      "settings": {
+        "strength": 100,
+        "curve": 100,
+        "knots": [
+          8,
+          29,
+          60,
+          96,
+          135,
+          169,
+          202,
+          232,
+          251
+        ],
+        "black": 0,
+        "white": 0,
+        "shadows": 30,
+        "highlights": 33,
+        "low": "#316094",
+        "high": "#ffb75b",
+        "map": 100,
+        "saturation": 111,
+        "grain": 28,
+        "halo": 15,
+        "sharp": 28,
+        "tone": true,
+        "color": true,
+        "texture": true
+      }
+    },
+    {
+      "id": 5,
+      "name": "Kodak Ektachrome E100",
+      "base": {
+        "style": 6,
+        "ba": -2,
+        "gm": -1
+      },
+      "cubeName": "05-Kodak-Ektachrome-E100.cube",
+      "archive": "05.CUB",
+      "binary": "05.BIN",
+      "fnv1a32": "00397450",
+      "recipe": {
+        "note": "干净冷白，细腻灰阶",
+        "curve": [
+          2,
+          24,
+          57,
+          91,
+          128,
+          164,
+          198,
+          229,
+          252
+        ],
+        "hue": [
+          [
+            9,
+            -3,
+            1
+          ],
+          [
+            1,
+            1,
+            -7
+          ],
+          [
+            -8,
+            4,
+            2
+          ],
+          [
+            -7,
+            7,
+            3
+          ],
+          [
+            -1,
+            -4,
+            6
+          ],
+          [
+            4,
+            -2,
+            2
+          ]
+        ],
+        "low": "#354570",
+        "high": "#bddeff",
+        "amount": [
+          22,
+          16,
+          105,
+          6,
+          4,
+          33
+        ]
+      },
+      "settings": {
+        "strength": 100,
+        "curve": 100,
+        "knots": [
+          2,
+          24,
+          57,
+          91,
+          128,
+          164,
+          198,
+          229,
+          252
+        ],
+        "black": 0,
+        "white": 0,
+        "shadows": 22,
+        "highlights": 16,
+        "low": "#354570",
+        "high": "#bddeff",
+        "map": 100,
+        "saturation": 105,
+        "grain": 6,
+        "halo": 4,
+        "sharp": 33,
+        "tone": true,
+        "color": true,
+        "texture": true
+      }
+    },
+    {
+      "id": 6,
+      "name": "Fuji C200",
+      "base": {
+        "style": 5,
+        "ba": -1,
+        "gm": 2
+      },
+      "cubeName": "06-Fuji-C200.cube",
+      "archive": "06.CUB",
+      "binary": "06.BIN",
+      "fnv1a32": "f7a5245e",
+      "recipe": {
+        "note": "薄荷绿树影，杏色暖光",
+        "curve": [
+          13,
+          40,
+          74,
+          110,
+          144,
+          177,
+          205,
+          230,
+          248
+        ],
+        "hue": [
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            -8,
+            5,
+            8
+          ],
+          [
+            -9,
+            11,
+            15
+          ],
+          [
+            -1,
+            8,
+            6
+          ],
+          [
+            -7,
+            8,
+            -6
+          ],
+          [
+            -4,
+            2,
+            1
+          ]
+        ],
+        "low": "#449478",
+        "high": "#ffd89a",
+        "amount": [
+          42,
+          23,
+          97,
+          18,
+          9,
+          12
+        ]
+      },
+      "settings": {
+        "strength": 100,
+        "curve": 100,
+        "knots": [
+          13,
+          40,
+          74,
+          110,
+          144,
+          177,
+          205,
+          230,
+          248
+        ],
+        "black": 0,
+        "white": 0,
+        "shadows": 42,
+        "highlights": 23,
+        "low": "#449478",
+        "high": "#ffd89a",
+        "map": 100,
+        "saturation": 97,
+        "grain": 18,
+        "halo": 9,
+        "sharp": 12,
+        "tone": true,
+        "color": true,
+        "texture": true
+      }
+    },
+    {
+      "id": 7,
+      "name": "Fuji Superia X-TRA 400",
+      "base": {
+        "style": 2,
+        "ba": -2,
+        "gm": 2
+      },
+      "cubeName": "07-Fuji-Superia-X-TRA-400.cube",
+      "archive": "07.CUB",
+      "binary": "07.BIN",
+      "fnv1a32": "a4e64627",
+      "recipe": {
+        "note": "青绿暗部，洋红色亮部",
+        "curve": [
+          8,
+          26,
+          57,
+          94,
+          131,
+          167,
+          202,
+          234,
+          250
+        ],
+        "hue": [
+          [
+            11,
+            -3,
+            5
+          ],
+          [
+            -6,
+            7,
+            1
+          ],
+          [
+            -6,
+            9,
+            6
+          ],
+          [
+            -7,
+            12,
+            -1
+          ],
+          [
+            -10,
+            11,
+            7
+          ],
+          [
+            10,
+            -8,
+            7
+          ]
+        ],
+        "low": "#1b997e",
+        "high": "#ff9fcb",
+        "amount": [
+          39,
+          32,
+          108,
+          31,
+          19,
+          25
+        ]
+      },
+      "settings": {
+        "strength": 100,
+        "curve": 100,
+        "knots": [
+          8,
+          26,
+          57,
+          94,
+          131,
+          167,
+          202,
+          234,
+          250
+        ],
+        "black": 0,
+        "white": 0,
+        "shadows": 39,
+        "highlights": 32,
+        "low": "#1b997e",
+        "high": "#ff9fcb",
+        "map": 100,
+        "saturation": 108,
+        "grain": 31,
+        "halo": 19,
+        "sharp": 25,
+        "tone": true,
+        "color": true,
+        "texture": true
+      }
+    },
+    {
+      "id": 8,
+      "name": "Fuji Velvia 50",
+      "base": {
+        "style": 4,
+        "ba": -1,
+        "gm": -2
+      },
+      "cubeName": "08-Fuji-Velvia-50.cube",
+      "archive": "08.CUB",
+      "binary": "08.BIN",
+      "fnv1a32": "9a00b862",
+      "recipe": {
+        "note": "浓郁蓝绿，深邃阴影",
+        "curve": [
+          2,
+          18,
+          48,
+          88,
+          130,
+          174,
+          212,
+          241,
+          254
+        ],
+        "hue": [
+          [
+            9,
+            -5,
+            2
+          ],
+          [
+            1,
+            0,
+            -4
+          ],
+          [
+            -6,
+            10,
+            -4
+          ],
+          [
+            -4,
+            0,
+            4
+          ],
+          [
+            7,
+            -11,
+            15
+          ],
+          [
+            11,
+            -8,
+            12
+          ]
+        ],
+        "low": "#49458a",
+        "high": "#ffc5bd",
+        "amount": [
+          27,
+          17,
+          126,
+          6,
+          6,
+          39
+        ]
+      },
+      "settings": {
+        "strength": 100,
+        "curve": 100,
+        "knots": [
+          2,
+          18,
+          48,
+          88,
+          130,
+          174,
+          212,
+          241,
+          254
+        ],
+        "black": 0,
+        "white": 0,
+        "shadows": 27,
+        "highlights": 17,
+        "low": "#49458a",
+        "high": "#ffc5bd",
+        "map": 100,
+        "saturation": 126,
+        "grain": 6,
+        "halo": 6,
+        "sharp": 39,
+        "tone": true,
+        "color": true,
+        "texture": true
+      }
+    },
+    {
+      "id": 9,
+      "name": "CineStill 800T",
+      "base": {
+        "style": 5,
+        "ba": -5,
+        "gm": -2
+      },
+      "cubeName": "09-CineStill-800T.cube",
+      "archive": "09.CUB",
+      "binary": "09.BIN",
+      "fnv1a32": "58cdd0dc",
+      "recipe": {
+        "note": "钨丝灯蓝调，暖红光晕",
+        "curve": [
+          8,
+          29,
+          64,
+          104,
+          143,
+          178,
+          208,
+          232,
+          247
+        ],
+        "hue": [
+          [
+            21,
+            -6,
+            -8
+          ],
+          [
+            12,
+            -7,
+            -2
+          ],
+          [
+            -9,
+            4,
+            10
+          ],
+          [
+            -13,
+            9,
+            14
+          ],
+          [
+            -12,
+            10,
+            14
+          ],
+          [
+            8,
+            -5,
+            2
+          ]
+        ],
+        "low": "#126baf",
+        "high": "#ff8e56",
+        "amount": [
+          56,
+          32,
+          100,
+          37,
+          76,
+          13
+        ]
+      },
+      "settings": {
+        "strength": 100,
+        "curve": 100,
+        "knots": [
+          8,
+          29,
+          64,
+          104,
+          143,
+          178,
+          208,
+          232,
+          247
+        ],
+        "black": 0,
+        "white": 0,
+        "shadows": 56,
+        "highlights": 32,
+        "low": "#126baf",
+        "high": "#ff8e56",
+        "map": 100,
+        "saturation": 100,
+        "grain": 37,
+        "halo": 76,
+        "sharp": 13,
+        "tone": true,
+        "color": true,
+        "texture": true
+      }
+    },
+    {
+      "id": 10,
+      "name": "Kodak Tri-X 400",
+      "base": {
+        "style": 7,
+        "ba": 0,
+        "gm": 0
+      },
+      "cubeName": "10-Kodak-Tri-X-400.cube",
+      "archive": "10.CUB",
+      "binary": "10.BIN",
+      "fnv1a32": "04855c76",
+      "recipe": {
+        "note": "强反差黑白，粗颗粒",
+        "curve": [
+          6,
+          21,
+          47,
+          88,
+          137,
+          180,
+          213,
+          236,
+          250
+        ],
+        "hue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "mono": true,
+        "low": "#5685ac",
+        "high": "#ffcd82",
+        "amount": [
+          0,
+          0,
+          100,
+          51,
+          7,
+          29
+        ]
+      },
+      "settings": {
+        "strength": 100,
+        "curve": 100,
+        "knots": [
+          6,
+          21,
+          47,
+          88,
+          137,
+          180,
+          213,
+          236,
+          250
+        ],
+        "black": 0,
+        "white": 0,
+        "shadows": 0,
+        "highlights": 0,
+        "low": "#5685ac",
+        "high": "#ffcd82",
+        "map": 100,
+        "saturation": 100,
+        "grain": 51,
+        "halo": 7,
+        "sharp": 29,
+        "tone": true,
+        "color": true,
+        "texture": true
+      }
+    }
+  ]
+}

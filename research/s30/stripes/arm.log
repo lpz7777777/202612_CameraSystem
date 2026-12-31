@@ -1,0 +1,3 @@
+PASS 3178 full ARM replay exact, image pipeline slots 4646177635 js_write + js_finish slots 1519312104
+PASS ARM strict all strips exact, fast 0 state 1068 stack watermark 152 slots 1188868117
+PASS ARM trusted all strips exact, fast 432 state 1068 stack watermark 152 slots 190924916

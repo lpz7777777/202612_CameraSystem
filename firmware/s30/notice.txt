@@ -1,0 +1,13 @@
+Studio S30 for EOS 700D 1.1.5 / Studio Link 1
+Debug > USB remember: SET cycles OFF / Read / Upload. Default OFF.
+If enabled, the saved setting applies to ALL connected USB hosts.
+The normal Studio USB entry clears a remembered grant with one SET.
+Always verify the package code on the camera before confirming.
+JPEG I/O can use separate pinned pages. CR2 records batch pressure.
+S28.LOG keeps its existing data and adds S30 per-job counters.
+Use automatic chunk size for the full adaptive policy.
+Only install paired core, symbols and the matching JSTREAM.MO.
+Keep a known working card reader and S29.2 rollback files.
+The camera still uses software JPEG. No experimental hardware calls.
+Earlier release notes follow.
+

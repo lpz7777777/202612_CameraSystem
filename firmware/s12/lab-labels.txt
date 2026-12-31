@@ -1,0 +1,12 @@
+LUT JPEG|LUT 成片
+PLAY  Canon   MENU  Exit|PLAY  佳能回放   MENU  退出
+Cannot open LUT JPEG|无法查看显影成片
+Waiting for idle. Leave Live View.|等待空闲，退出取景或回放后继续
+Back up and develop newly captured JPEGs.|新拍照片排队显影，保留基础胶片 JPEG。
+Check original backup|请从 BACKUP 目录恢复基础胶片图
+Queue full|队列已满，新照片仅保留基础胶片
+Paused|暂停
+No workspace|可用内存不足，已保留基础胶片
+Fast film JPEG|基础胶片 JPEG
+Queued|待显影
+Finish current frame|等待写入

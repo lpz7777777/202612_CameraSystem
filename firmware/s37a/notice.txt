@@ -1,0 +1,2 @@
+Studio S37.1 for 700D.115
+Private 1 KiB CR2 carry area. Preserve heap reserves, backup and readback.

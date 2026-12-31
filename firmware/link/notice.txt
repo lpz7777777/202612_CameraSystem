@@ -1,0 +1,9 @@
+Studio S29.2 / Studio Link 1 for Canon EOS 700D 1.1.5
+USB access defaults to off. Debug > Studio USB: press physical SET
+once for read only. Connect a Mini-B data cable after enabling.
+Run studio-link/Start.cmd on Windows. Close EOS Utility first.
+For development packages use Upload, finish and release the PC session,
+disconnect, check on camera and compare the code before pressing SET
+again. Use a charged battery. Do not power off during installation.
+Keep a reader and the previous release for recovery. No ROM writes.
+

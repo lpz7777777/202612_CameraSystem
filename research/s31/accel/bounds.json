@@ -1,0 +1,31 @@
+{
+  "profile": "57dc763b33912ed21975520e18fe4536bd3ae65b6d493b11264aa08b8f1b7d6e",
+  "inputs": 2,
+  "prefix_and_EOI": 607,
+  "bounds": [
+    {
+      "height": 8,
+      "entropy_cap": 383940,
+      "without_APP": 384547,
+      "aligned_4k": 385024
+    },
+    {
+      "height": 16,
+      "entropy_cap": 767880,
+      "without_APP": 768487,
+      "aligned_4k": 770048
+    },
+    {
+      "height": 24,
+      "entropy_cap": 1151820,
+      "without_APP": 1152427,
+      "aligned_4k": 1155072
+    },
+    {
+      "height": 32,
+      "entropy_cap": 1535760,
+      "without_APP": 1536367,
+      "aligned_4k": 1540096
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "case": "pre3200",
+    "split_slots": 767054779,
+    "join_slots": 756352755,
+    "byte_exact": true
+  },
+  {
+    "case": "post3200",
+    "split_slots": 753551619,
+    "join_slots": 742286415,
+    "byte_exact": true
+  }
+]

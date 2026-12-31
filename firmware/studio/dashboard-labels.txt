@@ -1,0 +1,11 @@
+Focal length|焦距
+No lens|未装镜头
+Film|胶片
+Tap for Canon|轻触返回佳能
+Daylight|日光
+Shade|阴影
+Cloudy|阴天
+Tungsten|白炽灯
+Fluorescent|荧光灯
+Flash|闪光灯
+Custom|自定义

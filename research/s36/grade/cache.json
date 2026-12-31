@@ -1,0 +1,200 @@
+{
+  "3200": {
+    "pixels": 17915904,
+    "active": 10061184,
+    "glow": 4898944,
+    "distinct_rgb": 448559,
+    "rgb": {
+      "neighbor_pct": 18.10268,
+      "8": {
+        "direct_pct": 55.83897,
+        "lru_pct": 56.83401,
+        "xor_pct": 55.57055,
+        "max_pct": 67.56044
+      },
+      "16": {
+        "direct_pct": 59.40699,
+        "lru_pct": 59.39365,
+        "xor_pct": 58.62918,
+        "max_pct": 74.96691
+      },
+      "32": {
+        "direct_pct": 64.34194,
+        "lru_pct": 63.99438,
+        "xor_pct": 63.60962,
+        "max_pct": 80.97259
+      },
+      "infinite_pct": 97.49631
+    },
+    "rgb_halo": {
+      "neighbor_pct": 17.37351,
+      "8": {
+        "direct_pct": 49.64655,
+        "lru_pct": 50.44026,
+        "max_pct": 61.24985
+      },
+      "16": {
+        "direct_pct": 52.63645,
+        "lru_pct": 51.44229,
+        "max_pct": 69.46016
+      },
+      "32": {
+        "direct_pct": 57.63174,
+        "lru_pct": 56.47324,
+        "max_pct": 75.94339
+      },
+      "infinite_pct": 90.14191
+    },
+    "rgb_halo_detail": {
+      "neighbor_pct": 0.01639,
+      "8": {
+        "direct_pct": 0.31008,
+        "lru_pct": 0.36194,
+        "max_pct": 3.23648
+      },
+      "16": {
+        "direct_pct": 0.34982,
+        "lru_pct": 0.38082,
+        "max_pct": 4.41735
+      },
+      "32": {
+        "direct_pct": 0.43633,
+        "lru_pct": 0.39716,
+        "max_pct": 5.98021
+      },
+      "infinite_pct": 29.73615
+    }
+  },
+  "3163": {
+    "pixels": 17915904,
+    "active": 8133376,
+    "glow": 4111063,
+    "distinct_rgb": 207128,
+    "rgb": {
+      "neighbor_pct": 21.86143,
+      "8": {
+        "direct_pct": 50.85751,
+        "lru_pct": 52.15714,
+        "xor_pct": 50.36298,
+        "max_pct": 63.31357
+      },
+      "16": {
+        "direct_pct": 54.44211,
+        "lru_pct": 53.2679,
+        "xor_pct": 53.62759,
+        "max_pct": 72.6413
+      },
+      "32": {
+        "direct_pct": 60.70846,
+        "lru_pct": 56.98261,
+        "xor_pct": 59.82747,
+        "max_pct": 81.01687
+      },
+      "infinite_pct": 98.84389
+    },
+    "rgb_halo": {
+      "neighbor_pct": 19.89757,
+      "8": {
+        "direct_pct": 44.05563,
+        "lru_pct": 45.03407,
+        "max_pct": 55.89341
+      },
+      "16": {
+        "direct_pct": 46.52419,
+        "lru_pct": 45.84761,
+        "max_pct": 64.69261
+      },
+      "32": {
+        "direct_pct": 51.45664,
+        "lru_pct": 46.8474,
+        "max_pct": 72.3758
+      },
+      "infinite_pct": 93.47955
+    },
+    "rgb_halo_detail": {
+      "neighbor_pct": 0.00588,
+      "8": {
+        "direct_pct": 0.08451,
+        "lru_pct": 0.10078,
+        "max_pct": 1.7714
+      },
+      "16": {
+        "direct_pct": 0.0952,
+        "lru_pct": 0.10448,
+        "max_pct": 2.44815
+      },
+      "32": {
+        "direct_pct": 0.11872,
+        "lru_pct": 0.10749,
+        "max_pct": 3.34705
+      },
+      "infinite_pct": 18.59441
+    }
+  },
+  "3171": {
+    "pixels": 17915904,
+    "active": 2504576,
+    "glow": 1126097,
+    "distinct_rgb": 25523,
+    "rgb": {
+      "neighbor_pct": 35.02722,
+      "8": {
+        "direct_pct": 79.50384,
+        "lru_pct": 79.38399,
+        "xor_pct": 78.5262,
+        "max_pct": 88.49033
+      },
+      "16": {
+        "direct_pct": 84.16668,
+        "lru_pct": 83.12975,
+        "xor_pct": 83.234,
+        "max_pct": 94.73341
+      },
+      "32": {
+        "direct_pct": 89.08169,
+        "lru_pct": 95.5525,
+        "xor_pct": 88.51398,
+        "max_pct": 97.8813
+      },
+      "infinite_pct": 99.85754
+    },
+    "rgb_halo": {
+      "neighbor_pct": 34.30592,
+      "8": {
+        "direct_pct": 76.97677,
+        "lru_pct": 76.7429,
+        "max_pct": 86.22654
+      },
+      "16": {
+        "direct_pct": 81.43433,
+        "lru_pct": 79.50075,
+        "max_pct": 92.85183
+      },
+      "32": {
+        "direct_pct": 86.43418,
+        "lru_pct": 93.00298,
+        "max_pct": 96.38042
+      },
+      "infinite_pct": 99.41717
+    },
+    "rgb_halo_detail": {
+      "neighbor_pct": 0.0099,
+      "8": {
+        "direct_pct": 0.27461,
+        "lru_pct": 0.32558,
+        "max_pct": 3.42161
+      },
+      "16": {
+        "direct_pct": 0.33196,
+        "lru_pct": 0.36503,
+        "max_pct": 4.78191
+      },
+      "32": {
+        "direct_pct": 0.44747,
+        "lru_pct": 0.41712,
+        "max_pct": 6.63776
+      },
+      "infinite_pct": 50.49583
+    }
+  }
+}

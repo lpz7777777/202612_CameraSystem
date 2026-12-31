@@ -1,0 +1,8 @@
+Development order|显影顺序
+Paired|逐张完成
+JPEG pair first|连拍优先
+Prefer two JPEGs in a burst. The first CR2 preview may wait.|连续两张先出 JPEG，首张进阶回放可能稍晚。
+I/O block limit|读写分块上限
+Upper limit for the next transfer. Auto allows up to 64 KiB.|每次传输上限。自动最多 64 KiB，内存不足自动减小。
+CR2 aligned reads|CR2 对齐读取
+Align CR2 source reads. Turn off for the S25 copy method.|生成预览时对齐读取。关闭后使用 S25 复制方式。

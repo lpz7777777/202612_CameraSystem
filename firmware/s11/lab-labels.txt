@@ -1,0 +1,18 @@
+Film JPEG development|自动显影至原名
+Back up and develop newly captured JPEGs.|新拍的 JPEG 显影后放回原名，另存佳能原图。
++ Develop|+ 显影
+- Cancel|- 取消
+- Auto ON|- 自动开
+- Auto OFF|- 自动关
+Waiting for idle. Leave Live View.|等待相机空闲，请退出实时取景
+Invalid film data|胶片数据缺失或校验失败
+Check source JPEG|未找到可用的原始 JPEG
+Insufficient RAM|相机可用内存不足
+Check card or space|请检查卡和可用空间
+Development cancelled|已取消显影
+Use JPEG or RAW+JPEG|显影需要 JPEG 或 RAW+JPEG
+Developing|正在显影
+Saved copy|已显影
+Check original backup|请从卡上 BACKUP 目录恢复佳能原图
+Auto on. + Develop, - Auto off|自动显影已开，放大键显影，缩小键关闭自动
+Auto off. + Develop, - Auto on|自动显影已关，放大键显影，缩小键开启自动

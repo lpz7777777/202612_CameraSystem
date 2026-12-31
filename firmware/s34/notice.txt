@@ -1,0 +1,5 @@
+Studio S34 for 700D.115
+Test+ adds bounded RAM-only heap attribution and per-channel telemetry.
+The JPEG module and film outputs remain compatible with S33.
+No direct engine or DMA reconfiguration. No firmware ROM changes.
+

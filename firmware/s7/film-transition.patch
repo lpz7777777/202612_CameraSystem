@@ -1,0 +1,110 @@
+--- a/src/menu.c
++++ b/src/menu.c
+@@ -334,6 +334,32 @@
+ static volatile int studio_preview_clear;
+ static volatile int studio_menu_opening;
+ 
++#ifdef CONFIG_700D_115
++/* Quick is already on the internal LCD. To route the physical dial we
++ * still need the ordinary Canon menu underneath Film. The 1.1.5 host
++ * presents a clear and then its own menu even with front redraw held.
++ * At just those two flips carry the visible 720x480 into the pending
++ * bitmap. This runs before the swap, never from a timer after it.
++ * No waits, locks, allocations or changes to the display transition. */
++static volatile unsigned studio_film_flips;
++void studio_film_before_flip(void)
++{
++    unsigned left = studio_film_flips;
++    if (!left || !studio_menu_opening || !studio_menu_lcd || !menu_shown ||
++        studio_preview || lv || LV_PAUSED || EXT_MONITOR_CONNECTED ||
++        !DISPLAY_IS_ON || sensor_cleaning || ml_shutdown_requested ||
++        lens_info.job_state || gui_state != GUISTATE_PLAYMENU ||
++        (CURRENT_GUI_MODE != 0 && CURRENT_GUI_MODE != GUIMODE_MENU) ||
++        !canon_gui_front_buffer_disabled()) return;
++
++    /* The cable flag can lag. Match the LCD crop in BMP_VRAM_START
++     * and skip unexpected or unavailable buffers during a hot-plug. */
++    if (((uintptr_t)bmp_vram_raw() & 0xfff) != 0x100) return;
++    studio_film_flips = left - 1;
++    bmp_idle_copy(0, 0);
++}
++#endif
++
+ /* No drawing or locks in the GUI task. Re-queue the first composite as
+  * soon as the host has repainted, without waiting for the next timer tick. */
+ void studio_host_changed(void)
+@@ -4852,6 +4878,17 @@
+ 
+ CONFIG_INT("menu.upside.down", menu_upside_down, 0);
+ 
++#ifdef FEATURE_COLOR_SCHEME
++static void studio_menu_accents(void)
++{
++    alter_bitmap_palette_entry(COLOR_DARK_GREEN1_MOD, COLOR_GREEN1, 100, 100);
++    alter_bitmap_palette_entry(COLOR_DARK_GREEN2_MOD, COLOR_GREEN1, 200, 200);
++    alter_bitmap_palette_entry(COLOR_DARK_ORANGE_MOD,   COLOR_ORANGE, 160, 160);
++    alter_bitmap_palette_entry(COLOR_DARK_CYAN1_MOD,   COLOR_CYAN, 60, 60);
++    alter_bitmap_palette_entry(COLOR_DARK_CYAN2_MOD,   COLOR_CYAN, 128, 128);
++}
++#endif
++
+ static void
+ menu_redraw_do()
+ {
+@@ -4990,13 +5027,9 @@
+     if (!bmp_color_scheme)
+     {
+         // adjust some colors for better contrast
+-        alter_bitmap_palette_entry(COLOR_DARK_GREEN1_MOD, COLOR_GREEN1, 100, 100);
+-        alter_bitmap_palette_entry(COLOR_DARK_GREEN2_MOD, COLOR_GREEN1, 200, 200);
++        studio_menu_accents();
+         alter_bitmap_palette_entry(COLOR_GREEN2, COLOR_GREEN2, 300, 256);
+         //~ alter_bitmap_palette_entry(COLOR_ORANGE, COLOR_ORANGE, 160, 160);
+-        alter_bitmap_palette_entry(COLOR_DARK_ORANGE_MOD,   COLOR_ORANGE, 160, 160);
+-        alter_bitmap_palette_entry(COLOR_DARK_CYAN1_MOD,   COLOR_CYAN, 60, 60);
+-        alter_bitmap_palette_entry(COLOR_DARK_CYAN2_MOD,   COLOR_CYAN, 128, 128);
+         // alter_bitmap_palette_entry(COLOR_DARK_YELLOW_MOD,   COLOR_YELLOW, 128, 128);
+ 
+         if (RECORDING)
+@@ -5045,7 +5078,23 @@
+         if (!menu_shown) return 0;
+         studio_menu_opening = 1;
+         studio_direct_quick = 0;
++#ifdef CONFIG_700D_115
++        studio_film_flips = (top && top->icon == ST_FILM) ? 2 : 0;
++#endif
+         piggyback_canon_menu();
++#ifdef CONFIG_700D_115
++        studio_film_flips = 0;
++#ifdef FEATURE_COLOR_SCHEME
++        /* Canon resets these palette slots during the handoff. The usual
++         * end-of-render update is too late for the first roll's leader. */
++        if (top && top->icon == ST_FILM && !bmp_color_scheme &&
++            menu_shown && !ml_shutdown_requested && !lv &&
++            !EXT_MONITOR_CONNECTED && MENU_MODE)
++        {
++            studio_menu_accents();
++        }
++#endif
++#endif
+         studio_menu_opening = 0;
+         if (!menu_shown) return 0;
+     }
+--- a/src/state-object.c
++++ b/src/state-object.c
+@@ -142,6 +142,15 @@
+ {
+     int old_state = self->current_state;
+ 
++#ifdef CONFIG_700D_115
++    /* Display input 15 precedes the bitmap page flip on 700D 1.1.5. */
++    if (self == DISPLAY_STATE && input == 15)
++    {
++        extern void studio_film_before_flip(void);
++        studio_film_before_flip();
++    }
++#endif
++
+ #ifdef FEATURE_SHOW_STATE_FPS
+     if (self == DISPLAY_STATE) {
+         state_matrix[old_state][input]++;

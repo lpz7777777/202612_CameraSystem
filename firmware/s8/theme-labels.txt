@@ -1,0 +1,9 @@
+Dashboard theme|仪表主题
+Black Iris|曜黑光圈
+Film Lab|柯达暗房
+Blue Ridge|冰蓝航迹
+Press SET, turn the dial, then SET to confirm.|按 SET，再转拨轮选主题。按 SET 确认。
+Set Photo dashboard to Studio.|请将「拍摄仪表」设为「现代」。
+Remaining|剩余
+Original|原始
+No lens|无镜头

@@ -1,0 +1,200 @@
+--- a/src/gui-common.c
++++ b/src/gui-common.c
+@@ -464,6 +464,10 @@
+         event->param == GMT_GUICMD_OPEN_SLOT_COVER || 
+         event->param == GMT_GUICMD_LOCK_OFF)
+     {
++        #ifdef CONFIG_700D_115
++        extern void studio_dashboard_suspend(void);
++        studio_dashboard_suspend();
++        #endif
+         pre_shutdown_requested = 4;
+         info_led_on(); _card_led_on();
+         return 1;
+@@ -489,6 +493,11 @@
+     if (event->param != GMT_OLC_INFO_CHANGED)
+         last_time_active = get_seconds_clock();
+ 
++    #ifdef CONFIG_700D_115
++    extern int studio_dashboard_event(int key);
++    if (!studio_dashboard_event(event->param)) return 0;
++    #endif
++
+     /* convert Q replacement events into BGMT_Q */
+     if (handle_Q_button_equiv(event) == 0) return 0;
+ 
+--- a/src/gui.c
++++ b/src/gui.c
+@@ -167,6 +167,12 @@
+         void(*f)(struct event *) = funcs[index];
+         if (f != NULL)
+             f(event);
++
++        #ifdef CONFIG_700D_115
++        /* A status key can legitimately open a Canon control or warning. */
++        extern void studio_dashboard_check_dialog(void);
++        studio_dashboard_check_dialog();
++        #endif
+     }
+ }
+ 
+--- a/src/lens.c
++++ b/src/lens.c
+@@ -2028,6 +2028,14 @@
+ {
+     const uint32_t state = *(uint32_t*) buf;
+     lens_info.job_state = state;
++    #ifdef CONFIG_700D_115
++    if (state)
++    {
++        /* Return the LCD to Canon even if shoot_task is busy taking a photo. */
++        extern void studio_dashboard_capture(void);
++        studio_dashboard_capture();
++    }
++    #endif
+     
+     if (max_job_state == 0 && state != 0)
+         max_job_state = state;
+--- a/src/debug.c
++++ b/src/debug.c
+@@ -1933,6 +1933,12 @@
+             #endif
+             break;
+         case MLEV_REDRAW:
++            #ifdef CONFIG_700D_115
++            {
++                extern int studio_dashboard_owns_redraw(void);
++                if (studio_dashboard_owns_redraw()) return 0;
++            }
++            #endif
+             _redraw_do();   /* todo: move in gui-common.c */
+             break;
+     }
+--- a/src/dialog_test.c
++++ b/src/dialog_test.c
+@@ -41,14 +41,64 @@
+     }
+ }
+ 
++#ifdef CONFIG_700D_115
++/* Share the same 700D front-buffer flag as the ML menu. The GUI task
++ * must never wait for a dashboard render. Critical sections cover only
++ * a couple of word accesses; no calls, repaint or waits while masked. */
++static volatile int studio_front_owner;
++
++static inline void canon_front_set(int disabled)
++{
++    WINSYS_BMP_DIRTY_BIT_NEG = disabled;
++}
++
++/* Called only while the shoot task holds BMP_LOCK. Do not acquire a
++ * buffer already claimed by another ML feature. */
++int studio_front_take(void)
++{
++    uint32_t flags = cli();
++    if (!WINSYS_BMP_DIRTY_BIT_NEG)
++    {
++        canon_front_set(1);
++        studio_front_owner = 1;
++    }
++    int result = studio_front_owner;
++    sei(flags);
++    return result;
++}
++
++int studio_front_held(void)
++{
++    return studio_front_owner && WINSYS_BMP_DIRTY_BIT_NEG;
++}
++
++int studio_front_drop(void)
++{
++    uint32_t flags = cli();
++    int was_owner = studio_front_owner;
++    if (was_owner)
++    {
++        studio_front_owner = 0;
++        if (WINSYS_BMP_DIRTY_BIT_NEG == 1) canon_front_set(0);
++    }
++    sei(flags);
++    return was_owner;
++}
++#endif
++
+ void canon_gui_disable_front_buffer()
+ {
+ #ifndef CONFIG_5DC
+ BMP_LOCK(
++    #ifdef CONFIG_700D_115
++    studio_front_owner = 0;
++    if (!WINSYS_BMP_DIRTY_BIT_NEG) canon_front_set(1);
++    #else
+     if (WINSYS_BMP_DIRTY_BIT_NEG == 0)
+     {
+         WINSYS_BMP_DIRTY_BIT_NEG = 1;
+     }
++    #endif
+ )
+ #endif
+ }
+@@ -57,9 +107,16 @@
+ {
+ #ifndef CONFIG_5DC
+ BMP_LOCK(
++    #ifdef CONFIG_700D_115
++    studio_front_owner = 0;
++    #endif
+     if (WINSYS_BMP_DIRTY_BIT_NEG)
+     {
++        #ifdef CONFIG_700D_115
++        canon_front_set(0);
++        #else
+         WINSYS_BMP_DIRTY_BIT_NEG = 0;
++        #endif
+         if (also_redraw) redraw();
+     }
+ )
+--- a/src/notify_box.c
++++ b/src/notify_box.c
+@@ -16,6 +16,13 @@
+ static struct semaphore * notify_box_main_sem = 0;
+ 
+ static int notify_box_timeout = 0;
++
++#ifdef CONFIG_700D_115
++int studio_notice_active(void)
++{
++    return notify_box_timeout > 0;
++}
++#endif
+ static int notify_box_stop_request = 0;
+ static int notify_box_dirty = 0;
+ static char notify_box_msg[100];
+--- a/src/shoot.c
++++ b/src/shoot.c
+@@ -5724,8 +5724,15 @@
+ }
+ 
+ 
++#ifdef CONFIG_700D_115
++#include "dashboard.inc"
++#endif
++
+ static void misc_shooting_info()
+ {
++    #ifdef CONFIG_700D_115
++    if (dash_tick()) return;
++    #endif
+     if (!DISPLAY_IS_ON) return;
+     
+     /* from ph_info_disp.c */
+@@ -6569,6 +6576,9 @@
+ #endif
+         }
+     }
++    #ifdef CONFIG_700D_115
++    studio_dashboard_suspend();
++    #endif
+ }
+ 
+ TASK_CREATE( "shoot_task", shoot_task, 0, 0x1a, 0x2000 );

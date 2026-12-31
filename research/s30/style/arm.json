@@ -1,0 +1,116 @@
+{
+  "release": "76bc56916e820b71f01698a9d98058c6b879ed299f91e41f471fbfd9c6bf4aff",
+  "text_sha256": "30e8e5bf3e7883ca9dc18e887ae2c4f52850f634ef5e877af0fddff72d7e41d8",
+  "unicorn": "2.0.1",
+  "tile": 128,
+  "cases": [
+    {
+      "stock": 1,
+      "pixels": 155520,
+      "sf_tint": {
+        "slots": 5141880,
+        "per_pixel": 33.0625,
+        "vs_tetra8": {
+          "mae": 0.35468,
+          "peak": 6,
+          "pct_gt_2": 0.26663
+        }
+      },
+      "fixed6": {
+        "slots": 14929560,
+        "per_pixel": 95.9977,
+        "vs_tetra8": {
+          "mae": 0.38667,
+          "peak": 3,
+          "pct_gt_2": 0.00514
+        }
+      },
+      "fast6": {
+        "slots": 7627770,
+        "per_pixel": 49.0469,
+        "vs_tetra8": {
+          "mae": 0.38667,
+          "peak": 3,
+          "pct_gt_2": 0.00514
+        }
+      },
+      "vs_release8": {
+        "mae": 0.5366,
+        "peak": 5,
+        "pct_gt_2": 0.41281
+      }
+    },
+    {
+      "stock": 6,
+      "pixels": 38880,
+      "sf_tint": {
+        "slots": 1285480,
+        "per_pixel": 33.0628,
+        "vs_tetra8": {
+          "mae": 0.22668,
+          "peak": 2,
+          "pct_gt_2": 0.0
+        }
+      },
+      "fixed6": {
+        "slots": 3765307,
+        "per_pixel": 96.8443,
+        "vs_tetra8": {
+          "mae": 0.43945,
+          "peak": 2,
+          "pct_gt_2": 0.0
+        }
+      },
+      "fast6": {
+        "slots": 1906944,
+        "per_pixel": 49.0469,
+        "vs_tetra8": {
+          "mae": 0.43945,
+          "peak": 2,
+          "pct_gt_2": 0.0
+        }
+      },
+      "vs_release8": {
+        "mae": 0.48963,
+        "peak": 3,
+        "pct_gt_2": 0.00429
+      }
+    },
+    {
+      "stock": 9,
+      "pixels": 15552,
+      "sf_tint": {
+        "slots": 514208,
+        "per_pixel": 33.0638,
+        "vs_tetra8": {
+          "mae": 0.37221,
+          "peak": 3,
+          "pct_gt_2": 0.04501
+        }
+      },
+      "fixed6": {
+        "slots": 1494649,
+        "per_pixel": 96.1065,
+        "vs_tetra8": {
+          "mae": 0.5257,
+          "peak": 3,
+          "pct_gt_2": 0.01072
+        }
+      },
+      "fast6": {
+        "slots": 762780,
+        "per_pixel": 49.0471,
+        "vs_tetra8": {
+          "mae": 0.5257,
+          "peak": 3,
+          "pct_gt_2": 0.01072
+        }
+      },
+      "vs_release8": {
+        "mae": 0.6483,
+        "peak": 4,
+        "pct_gt_2": 0.62157
+      }
+    }
+  ]
+}

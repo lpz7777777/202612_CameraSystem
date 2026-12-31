@@ -1,0 +1,117 @@
+{
+  "model_only": true,
+  "camera_enabled": false,
+  "control": [
+    "reset",
+    22,
+    "reset",
+    "JP",
+    28
+  ],
+  "candidate": [
+    "reset",
+    "reset",
+    22,
+    "JP",
+    28
+  ],
+  "driver_writes_equal_except_direct_jp_sequence": true,
+  "tests": [
+    {
+      "phase": 1,
+      "delay": 9,
+      "ready": "0x1010000",
+      "error": null,
+      "order": [
+        "reset",
+        "reset",
+        22,
+        "JP",
+        28
+      ],
+      "retained": false,
+      "accepted": true
+    },
+    {
+      "phase": 2,
+      "delay": 9,
+      "ready": "0x1010000",
+      "error": null,
+      "order": [
+        "reset",
+        "reset",
+        22,
+        "JP",
+        28
+      ],
+      "retained": false,
+      "accepted": true
+    },
+    {
+      "phase": 1,
+      "delay": 10,
+      "ready": "0x1010000",
+      "error": null,
+      "order": [
+        "reset"
+      ],
+      "retained": true,
+      "accepted": false
+    },
+    {
+      "phase": 2,
+      "delay": 10,
+      "ready": "0x1010000",
+      "error": null,
+      "order": [
+        "reset",
+        "reset"
+      ],
+      "retained": true,
+      "accepted": false
+    },
+    {
+      "phase": 2,
+      "delay": 0,
+      "ready": "0x10000",
+      "error": 32793,
+      "order": [
+        "reset",
+        "reset"
+      ],
+      "retained": true,
+      "accepted": false
+    },
+    {
+      "phase": 2,
+      "delay": 0,
+      "ready": "0x1000000",
+      "error": 32791,
+      "order": [
+        "reset",
+        "reset"
+      ],
+      "retained": true,
+      "accepted": false
+    },
+    {
+      "phase": 2,
+      "delay": 0,
+      "ready": "0x0",
+      "error": 32791,
+      "order": [
+        "reset",
+        "reset"
+      ],
+      "retained": true,
+      "accepted": false
+    }
+  ],
+  "single_abort_callback": [
+    [
+      22,
+      1
+    ]
+  ],
+  "release_allowed": false
+}

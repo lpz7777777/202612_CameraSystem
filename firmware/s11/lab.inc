@@ -1,0 +1,530 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later
+ * EOS 700D S11. Only the stock selected and verified by S10 is armed.
+ * No I/O or image processing in the property or menu callbacks. */
+#include "arm-mcr.h"
+#include "fileprefix.h"
+#include "fio-ml.h"
+#include "mem.h"
+#include "powersave.h"
+#include "color.h"
+#include "jstream.h"
+extern int ml_started;
+static CONFIG_INT("studio.lab.auto",studio_lab_auto,1);
+volatile int studio_lab_state,studio_lab_progress,studio_lab_review;
+static volatile unsigned lab_epoch,lab_cancel,lab_qr_tick,lab_review_id;
+static volatile unsigned lab_notice_at;
+static char lab_output[20];
+static int lab_busy(void) {return studio_lab_state==1 || studio_lab_state==2;}
+static int lab_stopping(void) {return studio_film_powering_off() || !ml_started;}
+static void lab_refresh(void) {if (menu_shown && !lab_stopping()) menu_redraw();}
+static void *lab_alloc(unsigned size)
+{
+    return __mem_malloc((size+7)&~7u,MEM_LAB,__FILE__,__LINE__);
+}
+static void *lab_dma(void)
+{
+    return __mem_malloc(JS_CHUNK_BYTES,MEM_LAB|MEM_DMA,__FILE__,__LINE__);
+}
+static int lab_exists(const char *name)
+{
+    uint32_t n;
+    return !FIO_GetFileSize(name,&n) || is_dir(name);
+}
+static int lab_sized(const char *name,unsigned length)
+{
+    uint32_t size=0;
+    return !FIO_GetFileSize(name,&size) && size==length;
+}
+static void *lab_load_lut(unsigned id)
+{
+    if (!id || id>10 || lab_stopping()) return 0;
+    char name[32];
+    snprintf(name,sizeof(name),"ML/FILM/%02d.BIN",id);
+    if (!lab_sized(name,FILM_BIN_SIZE)) return 0;
+    unsigned char *bin=lab_alloc(FILM_BIN_SIZE),*io=lab_dma();
+    FILE *f=bin && io ? FIO_OpenFile(name,O_RDONLY|O_SYNC):0;
+    unsigned done=0;
+    if (f)
+    {
+        while (done<FILM_BIN_SIZE && !lab_stopping())
+        {
+            int n=MIN(JS_CHUNK_BYTES,FILM_BIN_SIZE-done);
+            if (FIO_ReadFile(f,io,n)!=n) break;
+            memcpy(bin+done,io,n);
+            done+=n;
+        }
+        FIO_CloseFile(f);
+    }
+    free(io);
+    if (done!=FILM_BIN_SIZE) {free(bin);return 0;}
+    return bin;
+}
+
+static int lab_active(void)
+{
+    if (lab_stopping() || studio_film_busy || is_movie_mode() || RECORDING ||
+        shooting_mode<SHOOTMODE_P || shooting_mode>SHOOTMODE_M) return 0;
+    return studio_film_current_id();
+}
+static int lab_qr_valid(unsigned epoch)
+{
+    return epoch==lab_epoch && gui_state==GUISTATE_QR &&
+        !lab_stopping() && !menu_shown && !get_halfshutter_pressed() &&
+        !EXT_MONITOR_CONNECTED && !RECORDING && !sensor_cleaning;
+}
+#include "review.inc"
+void studio_lab_gui(unsigned mode)
+{
+    static unsigned last;
+    if (mode==last) return;
+    last=mode;
+    unsigned epoch=++lab_epoch;
+    if (mode==GUISTATE_QR && !lab_stopping())
+    {
+        unsigned id=lab_active();
+        if (id) {lab_review_id=id; lab_qr_tick=epoch;}
+    }
+}
+static void lab_review_task(void *unused)
+{
+    unsigned event=0;
+    for (;;)
+    {
+        msleep(50);
+        unsigned seq=lab_qr_tick;
+        if (seq && event!=seq)
+        {
+            event=seq;
+            if (lab_qr_valid(seq)) studio_lab_review=lab_review(lab_review_id,seq);
+        }
+    }
+}
+TASK_CREATE("film_review",lab_review_task,0,0x1c,0x4000);
+
+struct lab_request {
+    int id,manual;
+    unsigned token;
+    char path[64];
+};
+#define LAB_QSIZE 8
+static struct lab_request lab_queue[LAB_QSIZE];
+static volatile unsigned lab_head,lab_tail;
+static volatile int lab_running;
+static void lab_status(int status)
+{
+    lab_notice_at=get_ms_clock();
+    studio_lab_state=status;
+    lab_refresh();
+}
+/* Stable labels avoid exposing a mutable text buffer to the LCD task.
+ * Refresh at five-percent intervals, independent of exposure changes. */
+int studio_lab_badge(void)
+{
+    int s=studio_lab_state;
+    if (s==1) return 1;
+    if (s==2) return 2+studio_lab_progress/5;
+    if (s<3 || (unsigned)(get_ms_clock()-lab_notice_at)>7500) return 0;
+    return s==3?23:s==8?24:25;
+}
+static void lab_enqueue(struct lab_request *job)
+{
+    unsigned flags=cli();
+    if (lab_tail-lab_head < LAB_QSIZE && job->token==lab_cancel)
+    {
+        lab_queue[lab_tail%LAB_QSIZE]=*job;
+        lab_tail++;
+        if (!lab_running) {studio_lab_progress=0;studio_lab_state=1;}
+    }
+    sei(flags);
+}
+static int lab_take(struct lab_request *job)
+{
+    unsigned flags=cli();
+    int ok=lab_head!=lab_tail;
+    if (ok)
+    {
+        *job=lab_queue[lab_head%LAB_QSIZE];
+        lab_head++;
+        lab_running=1;
+        studio_lab_progress=0;
+        studio_lab_state=1;
+    }
+    sei(flags);
+    return ok;
+}
+#include "lab_shot.inc"
+
+static void lab_key(unsigned id,int plus)
+{
+    if (!plus)
+    {
+        if (lab_busy())
+        {
+            unsigned flags=cli();
+            lab_cancel++;
+            lab_head=lab_tail;
+            lab_shot_id=0;
+            sei(flags);
+            lab_status(8);
+        }
+        else
+        {
+            studio_lab_auto=!studio_lab_auto;
+            config_dirty=1;
+            lab_status(0);
+        }
+    }
+    else if (!lab_busy() && !studio_film_busy && !lab_stopping())
+    {
+        struct lab_request job={.manual=1,.id=id,.token=lab_cancel};
+        lab_enqueue(&job);
+    }
+    lab_refresh();
+}
+static const char *lab_note(char *buf,unsigned n)
+{
+    int state=studio_lab_state;
+    if (!lab_busy() && (unsigned)(get_ms_clock()-lab_notice_at)>16000) state=0;
+    switch (state)
+    {
+        case 1:return "Waiting for idle. Leave Live View.";
+        case 2:snprintf(buf,n,"%s  %d%%  [%d]",rbf_translate("Developing"),
+                    studio_lab_progress,1+(int)(lab_tail-lab_head));return buf;
+        case 3:snprintf(buf,n,"%s  %s",rbf_translate("Saved copy"),lab_output);return buf;
+        case 4:return "Invalid film data";
+        case 5:return "Check source JPEG";
+        case 6:return "Insufficient RAM";
+        case 7:return "Check card or space";
+        case 8:return "Development cancelled";
+        case 9:return "Use JPEG or RAW+JPEG";
+        case 10:return "Check original backup";
+    }
+    if (studio_lab_auto && (pic_quality&0x60000) && !(pic_quality&0x10000))
+        return "Use JPEG or RAW+JPEG";
+    return 0;
+}
+
+struct lab_io {
+    FILE *in,*out;
+    unsigned char *dma;
+    unsigned written,token,checksum;
+    int error;
+};
+static int lab_abort(unsigned token)
+{
+    return token!=lab_cancel || lab_stopping() || get_shooting_card()!=get_ml_card();
+}
+static int lab_pause(unsigned token,int commit)
+{
+    /* Leave camera controls and all card access to Canon while shooting. */
+    while (!lab_abort(token))
+    {
+        if (!lv && !LV_PAUSED && !sensor_cleaning && !RECORDING && !is_movie_mode() &&
+            !lens_info.job_state && !get_halfshutter_pressed() && !is_intervalometer_running() &&
+            !PLAY_OR_QR_MODE && (gui_state==GUISTATE_IDLE || (!commit && menu_shown))) return 1;
+        msleep(100);
+    }
+    return 0;
+}
+static int lab_read(void *p,unsigned char *dst,unsigned max)
+{
+    struct lab_io *io=p;
+    if (!max || lab_abort(io->token)) return -1;
+    unsigned need=MIN(max,JS_CHUNK_BYTES);
+    int n=FIO_ReadFile(io->in,io->dma,need);
+    if (n>0 && (unsigned)n<=need) {memcpy(dst,io->dma,n);return n;}
+    return -1;
+}
+static unsigned lab_sum(unsigned sum,const unsigned char *data,unsigned n)
+{
+    while (n--) sum=(sum^*data++)*16777619u;
+    return sum;
+}
+static int lab_write(void *p,const unsigned char *src,unsigned len)
+{
+    struct lab_io *io=p;
+    unsigned done=0;
+    while (done<len)
+    {
+        int size=MIN(JS_CHUNK_BYTES,len-done);
+        if (lab_abort(io->token)) return -1;
+        memcpy(io->dma,src+done,size);
+        if (FIO_WriteFile(io->out,io->dma,size)!=size) {io->error=7;return -1;}
+        io->checksum=lab_sum(io->checksum,src+done,size);
+        io->written+=size;
+        done+=size;
+    }
+    return done;
+}
+
+/* Re-open the completed, closed file. Confirm every byte, not just the
+ * directory entry, before the only code that can rename a camera original. */
+static int lab_check_file(struct lab_io *io,const char *name)
+{
+    if (io->written<4 || !lab_sized(name,io->written)) return 0;
+    FILE *f=FIO_OpenFile(name,O_RDONLY|O_SYNC);
+    if (!f) return 0;
+    unsigned remain=io->written,sum=2166136261u,tail=0;
+    while (remain && !lab_abort(io->token))
+    {
+        int n=MIN(remain,JS_CHUNK_BYTES);
+        if (FIO_ReadFile(f,io->dma,n)!=n) break;
+        if (remain==io->written && (io->dma[0]!=255 || io->dma[1]!=216)) break;
+        sum=lab_sum(sum,io->dma,n);
+        tail=((n>1?io->dma[n-2]:tail&255)<<8)|io->dma[n-1];
+        remain-=n;
+    }
+    FIO_CloseFile(f);
+    return !remain && sum==io->checksum && tail==0xffd9;
+}
+static int lab_destination(unsigned id,char *tmp,char *final)
+{
+    static unsigned last[11];
+    for (int i=0;i<10000 && !lab_stopping();i++)
+    {
+        unsigned n=++last[id];
+        if (n>999999) break;
+        snprintf(final,64,"ML/FILM/OUT/%02d%06d.JPG",id,n);
+        if (lab_exists(final)) continue;
+        snprintf(tmp,64,"ML/FILM/OUT/%02d%06d.TMP",id,n);
+        if (!lab_exists(tmp)) return 1;
+    }
+    return 0;
+}
+static int lab_publish(struct lab_request *j,const char *tmp,const char *final,
+                       unsigned size,unsigned bytes)
+{
+    if (j->manual)
+    {
+        if (lab_exists(final)) return 7;
+        FIO_RenameFile(tmp,final);
+        return lab_sized(final,bytes) && !lab_exists(tmp)?3:7;
+    }
+    /* Only paths preflighted absent by the watcher may enter here.
+     * Backup is never removed by ML. Never process manual files in place. */
+    char backup[64];
+    snprintf(backup,sizeof(backup),"ML/FILM/BACKUP/%s",j->path+8);
+    char *leaf=backup+23;
+    if (strlen(backup)!=36 || *leaf!='/') return 7;
+    *leaf=0;
+    if (!is_dir("ML/FILM/BACKUP")) FIO_CreateDirectory("ML/FILM/BACKUP");
+    if (!is_dir(backup)) FIO_CreateDirectory(backup);
+    int valid=is_dir(backup);
+    *leaf='/';
+    if (!valid || !lab_pause(j->token,1) || !studio_lab_auto || lab_exists(backup) ||
+        !lab_sized(j->path,size) || !lab_sized(tmp,bytes) || lab_abort(j->token)) return 7;
+    FIO_RenameFile(j->path,backup);
+    if (lab_exists(j->path)) return 7;
+    if (!lab_sized(backup,size)) return 10;
+    if (!lab_abort(j->token)) FIO_RenameFile(tmp,j->path);
+    if (lab_sized(j->path,bytes) && !lab_exists(tmp)) return 3;
+    if (!lab_exists(j->path) && !lab_stopping()) FIO_RenameFile(backup,j->path);
+    return lab_sized(j->path,size)?7:10;
+}
+
+/* The JPEG module is outside ML/MODULES and loads only on the first
+ * request after boot, after Canon has initialized the display and file pools. */
+#include "module.h"
+static struct {
+    void *handle;
+    __typeof__(&js_open) open;
+    __typeof__(&js_read) read;
+    __typeof__(&js_write) write;
+    __typeof__(&js_finish) finish;
+    __typeof__(&js_thumbnail) thumb;
+    __typeof__(&js_thumbnail_read) get_thumb;
+} lab_jpeg;
+static int lab_codec(void)
+{
+    if (lab_jpeg.handle) return 1;
+    #include "lab_codec.h"
+    char *path="ML/FILM/JSTREAM.MO";
+    if (!lab_sized(path,LAB_CODEC_BYTES)) return 0;
+    unsigned char *dma=lab_dma();
+    FILE *f=dma ? FIO_OpenFile(path,O_RDONLY|O_SYNC):0;
+    if (!f) {free(dma);return 0;}
+    unsigned hash=2166136261u,remain=LAB_CODEC_BYTES;
+    while (remain && !lab_stopping())
+    {
+        int n=MIN(remain,JS_CHUNK_BYTES);
+        if (FIO_ReadFile(f,dma,n)!=n) break;
+        hash=lab_sum(hash,dma,n);
+        remain-=n;
+    }
+    FIO_CloseFile(f);
+    free(dma);
+    if (remain || hash!=LAB_CODEC_HASH) return 0;
+    void *handle=module_load(path);
+    if (!handle) return 0;
+    #define BIND_JPEG(field,name) lab_jpeg.field=(__typeof__(&name))module_get_symbol(handle,#name)
+    BIND_JPEG(open,js_open);
+    BIND_JPEG(read,js_read);
+    BIND_JPEG(write,js_write);
+    BIND_JPEG(finish,js_finish);
+    BIND_JPEG(thumb,js_thumbnail);
+    BIND_JPEG(get_thumb,js_thumbnail_read);
+    #undef BIND_JPEG
+    if (!lab_jpeg.open || !lab_jpeg.read || !lab_jpeg.write ||
+        !lab_jpeg.finish || !lab_jpeg.thumb || !lab_jpeg.get_thumb)
+    {
+        module_unload(handle);
+        return 0;
+    }
+    sync_caches();
+    lab_jpeg.handle=handle;
+    return 1;
+}
+static int lab_thumbnail(void *arena,void *bin,unsigned id)
+{
+    unsigned n=film_workspace(160,120);
+    unsigned char *data=lab_alloc(160*120*3);
+    void *work=lab_alloc(n);
+    int ok=data && work && lab_jpeg.get_thumb(arena,data) &&
+        film_init(work,n,bin,FILM_BIN_SIZE,id,160,120);
+    unsigned in=0,out=0;
+    while (ok && out<120 && in<240)
+    {
+        int r=film_row(work,in<120 ? data+480*in:0,data+480*out);
+        in++;
+        if (r<0) ok=0;
+        else out+=r;
+    }
+    if (ok && out==120) ok=lab_jpeg.thumb(arena,data,160,120,480);
+    else ok=0;
+    free(data);
+    free(work);
+    return ok;
+}
+static int lab_develop(struct lab_request *j)
+{
+    uint32_t size=0,last=0;
+    if (!lab_pause(j->token,0)) return 8;
+    if (j->manual)
+    {
+        if (lab_exists("ML/FILM/INPUT.JPG"))
+            snprintf(j->path,sizeof(j->path),"ML/FILM/INPUT.JPG");
+        else if (!lab_path(j->path,0)) return 5;
+    }
+    for (int i=0;i<20;i++)
+    {
+        if (!lab_pause(j->token,0)) return 8;
+        if (!FIO_GetFileSize(j->path,&size) && size>=128 && size==last) break;
+        last=size;
+        size=0;
+        msleep(160);
+    }
+    if (!size || size>40u*1024*1024) return 5;
+    struct card_info *card=get_ml_card();
+    if (card->free_space_raw<=0 || card->cluster_size<=0 ||
+        (uint64_t)card->free_space_raw*card->cluster_size < 72u*1024*1024) return 7;
+    if (lab_abort(j->token)) return 8;
+    studio_lab_state=2;
+    lab_refresh();
+    char tmp[64],final[64];
+    int status=6,created=0;
+    struct lab_io io={.token=j->token,.checksum=2166136261u};
+    void *raw=0,*bin=0,*work=0;
+    unsigned char *rgb=0;
+    unsigned w=0,h=0,n=0;
+    bin=lab_load_lut(j->id);
+    if (!bin) {status=4;goto done;}
+    if (!lab_codec()) {status=7;goto done;}
+    io.dma=lab_dma();
+    raw=lab_alloc(JS_ARENA_BYTES+8);
+    if (!raw || !io.dma) goto done;
+    void *arena=(void *)(((uintptr_t)raw+7)&~(uintptr_t)7);
+    io.in=FIO_OpenFile(j->path,O_RDONLY|O_SYNC);
+    status=5;
+    if (!io.in || !lab_jpeg.open(arena,JS_ARENA_BYTES,lab_read,lab_write,&io,&w,&h)) goto done;
+    n=film_workspace(w,h);
+    if (!n || w>5184 || h>3456) goto done;
+    /* For an in-place result the camera thumbnail must also be usable. */
+    if (!j->manual && !lab_thumbnail(arena,bin,j->id)) goto done;
+    status=6;
+    work=lab_alloc(n);
+    rgb=lab_alloc(w*3);
+    if (!rgb || !work) goto done;
+    status=4;
+    if (!film_init(work,n,bin,FILM_BIN_SIZE,j->id,w,h)) goto done;
+    status=7;
+    if (!lab_destination(j->id,tmp,final) || lab_abort(j->token)) goto done;
+    io.out=FIO_CreateFile(tmp);
+    if (!io.out) goto done;
+    created=1;
+    status=5;
+    unsigned row=0,last_notice=0,last_yield=get_ms_clock(),last_power=last_yield;
+    for (unsigned y=0;row<h && y<2*h;y++)
+    {
+        /* Never sleep with photo-pool scratch held across playback, LV
+         * or another exposure. Close, discard our temp, retry after idle. */
+        if (lab_abort(j->token)) goto done;
+        if (lv || LV_PAUSED || PLAY_OR_QR_MODE || sensor_cleaning || RECORDING ||
+            lens_info.job_state || get_halfshutter_pressed() || is_movie_mode() ||
+            is_intervalometer_running() || (gui_state!=GUISTATE_IDLE && !menu_shown))
+        {
+            status=11;
+            goto done;
+        }
+        if (y<h && !lab_jpeg.read(arena,rgb)) goto done;
+        int r=film_row(work,y<h ? rgb:0,rgb);
+        if (r<0) goto done;
+        if (r)
+        {
+            if (!lab_jpeg.write(arena,rgb)) goto done;
+            row++;
+        }
+        unsigned now=get_ms_clock();
+        if (now-last_yield>80) {msleep(10);last_yield=now;}
+        if (now-last_power>5000) {powersave_prolong();last_power=now;}
+        int pct=(int)(row*99/h);
+        if (studio_lab_progress!=pct && now-last_notice>350)
+        {
+            studio_lab_progress=pct;
+            lab_refresh();
+            last_notice=now;
+        }
+    }
+    if (row!=h || !lab_jpeg.finish(arena)) goto done;
+    FIO_CloseFile(io.out);io.out=0;
+    FIO_CloseFile(io.in);io.in=0;
+    status=7;
+    if (!lab_check_file(&io,tmp) || lab_abort(j->token)) goto done;
+    free(rgb);rgb=0;free(work);work=0;free(raw);raw=0;
+    free(bin);bin=0;free(io.dma);io.dma=0;
+    status=lab_publish(j,tmp,final,size,io.written);
+    if (status==3)
+    {
+        snprintf(lab_output,sizeof(lab_output),"%s",j->manual?final+12:j->path+17);
+        studio_lab_progress=100;
+    }
+done:
+    if (io.in) FIO_CloseFile(io.in);
+    if (io.out) FIO_CloseFile(io.out);
+    if (created && status!=3 && status!=10 && !lab_stopping()) FIO_RemoveFile(tmp);
+    free(io.dma);free(rgb);free(work);free(raw);free(bin);
+    if (status==3 || status==10) return status;
+    return lab_abort(j->token)?8:io.error?io.error:status;
+}
+static void lab_developer(void *unused)
+{
+    for (;;)
+    {
+        msleep(120);
+        struct lab_request job;
+        if (lab_stopping() || !lab_take(&job)) continue;
+        int result;
+        do {
+            result=lab_develop(&job);
+            if (result==11)
+            {
+                lab_status(1);
+                studio_lab_progress=0;
+                msleep(450);
+            }
+        } while (result==11 && !lab_abort(job.token));
+        if (result==11) result=8;
+        lab_running=0;
+        lab_status(result);
+    }
+}
+TASK_CREATE("film_develop",lab_developer,0,0x1e,0x8000);

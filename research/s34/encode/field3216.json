@@ -1,0 +1,312 @@
+{
+  "shot": "3216",
+  "source": "20261222-222508-546411",
+  "observed": [
+    {
+      "role": "first",
+      "tick": 3063,
+      "samples": 110,
+      "capacity_input": 16695296,
+      "matched_shape_flags": true,
+      "independent_stride_sample": true,
+      "simulated_channels": {
+        "22": {
+          "start_argument": 0,
+          "control_hex": "0x20000001",
+          "shape": [
+            [
+              0,
+              0
+            ],
+            [
+              4076,
+              4095
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "stride_hex": [
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0"
+          ],
+          "bytes": 16695296
+        },
+        "21": {
+          "start_argument": 0,
+          "control_hex": "0x20000000",
+          "shape": [
+            [
+              8,
+              431
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              0
+            ]
+          ],
+          "stride_hex": [
+            "0x140",
+            "0x0",
+            "0x140",
+            "0x0",
+            "0x0"
+          ],
+          "bytes": 155520
+        },
+        "28": {
+          "start_argument": 4,
+          "control_hex": "0x20040000",
+          "shape": [
+            [
+              8,
+              215
+            ],
+            [
+              1152,
+              7
+            ],
+            [
+              1152,
+              7
+            ]
+          ],
+          "stride_hex": [
+            "0x2400",
+            "0xfffee480",
+            "0x2400",
+            "0xfffee480",
+            "0x0"
+          ],
+          "bytes": 17915904
+        }
+      }
+    },
+    {
+      "role": "dcf",
+      "tick": 3177,
+      "samples": 2,
+      "capacity_input": 65536,
+      "matched_shape_flags": true,
+      "independent_stride_sample": false,
+      "simulated_channels": {
+        "22": {
+          "start_argument": 0,
+          "control_hex": "0x20000001",
+          "shape": [
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              2047
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "stride_hex": [
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0"
+          ],
+          "bytes": 65536
+        },
+        "28": {
+          "start_argument": 4,
+          "control_hex": "0x20040000",
+          "shape": [
+            [
+              0,
+              0
+            ],
+            [
+              360,
+              485
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "stride_hex": [
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0"
+          ],
+          "bytes": 174960
+        }
+      }
+    },
+    {
+      "role": "second",
+      "tick": 3198,
+      "samples": 109,
+      "capacity_input": 13565952,
+      "matched_shape_flags": true,
+      "independent_stride_sample": false,
+      "simulated_channels": {
+        "22": {
+          "start_argument": 0,
+          "control_hex": "0x20000001",
+          "shape": [
+            [
+              0,
+              0
+            ],
+            [
+              3312,
+              4095
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "stride_hex": [
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0"
+          ],
+          "bytes": 13565952
+        },
+        "21": {
+          "start_argument": 0,
+          "control_hex": "0x20000000",
+          "shape": [
+            [
+              8,
+              431
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              0
+            ]
+          ],
+          "stride_hex": [
+            "0x140",
+            "0x0",
+            "0x140",
+            "0x0",
+            "0x0"
+          ],
+          "bytes": 155520
+        },
+        "28": {
+          "start_argument": 4,
+          "control_hex": "0x20040000",
+          "shape": [
+            [
+              8,
+              215
+            ],
+            [
+              1152,
+              7
+            ],
+            [
+              1152,
+              7
+            ]
+          ],
+          "stride_hex": [
+            "0x2400",
+            "0xfffee480",
+            "0x2400",
+            "0xfffee480",
+            "0x0"
+          ],
+          "bytes": 17915904
+        }
+      }
+    }
+  ],
+  "capacity_is_input": true,
+  "controls": {
+    "-4096": [
+      [
+        0,
+        0
+      ],
+      [
+        8150,
+        2047
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "4096": [
+      [
+        0,
+        0
+      ],
+      [
+        8154,
+        2047
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "profile_1": [
+      [
+        8,
+        143
+      ],
+      [
+        1152,
+        11
+      ],
+      [
+        1152,
+        11
+      ]
+    ],
+    "profile_2": [
+      [
+        8,
+        107
+      ],
+      [
+        1152,
+        15
+      ],
+      [
+        1152,
+        15
+      ]
+    ]
+  },
+  "model_only": true,
+  "w21_start_offset": 9720,
+  "dcf_stride": 360,
+  "dcf_rows": 486,
+  "matching_span_rows": [
+    27,
+    459
+  ],
+  "shared_address_proven": false
+}

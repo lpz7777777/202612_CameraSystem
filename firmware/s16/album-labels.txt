@@ -1,0 +1,22 @@
+LV film color|取景胶片调色
+Preview film tones on the LCD. Photo mode 1x only.|内屏实时预览胶片色调，仅拍照取景一倍时可用。
+LV fps / cost|取景帧率与耗时
+LV frames / state|取景帧数与状态
+LCD changes / drops|显示切换与丢帧
+RAM peak / denied|内存峰值与拒绝次数
+Photo album|相册
+Contact sheet|底片索引
+Loading details|读取细节
+Small preview|缩略预览
+No preview|预览不可用
+Zoom display|局部放大
+Photo detail|原图细节
+Image info|拍摄信息
+Gallery hints|Q 索引   + 放大   INFO 信息
+Grid hints|拨轮 选片   SET 查看
+Zoom hints|方向 移动   SET 全图
+Canon playback|PLAY 佳能
+Film gallery|胶片相册
+JPEG history|历史照片
+Queue warm|相邻预载
+Index entries|已收录

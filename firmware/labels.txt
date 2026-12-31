@@ -1,0 +1,5 @@
+# The original translations stay in assets/zh_cn.txt. Override or add here.
+Language|显示语言
+English|英文
+Chinese|简体中文
+SET: Switch menu language.|SET 切换菜单显示语言

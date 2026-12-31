@@ -1,0 +1,3 @@
+Studio S36.1 for 700D.115
+Test+ diagnostic only. Recognize warm and cold JPEG callback pairs.
+Observe changes in the retained encoder count. No change to film output.

@@ -1,0 +1,53 @@
+Quick|快捷
+Tools|拍摄计算
+Menu design|菜单风格
+Classic|经典
+Studio|现代
+Photo dashboard|拍摄仪表
+Canon|佳能
+Opening page|启动页
+Last tab|上次页面
+Change the layout without resetting your settings.|切换菜单外观，保留现有设置。
+Choose the still photo standby screen.|选择拍照待机页面，轻触可返回佳能界面。
+Choose where the trash button opens Magic Lantern.|选择按垃圾桶键打开的页面。
+Film recipes|胶片配方
+Eight color and monochrome looks. Browse before applying.|八种彩色与黑白风格，先浏览再应用。
+Set the time between shots for a time-lapse.|设定每次拍摄的间隔，记录缓慢的变化。
+Bracket exposures for high contrast scenes.|用不同曝光拍摄同一场景，保留明暗细节。
+Capture a sequence across different focus distances.|逐步移动焦点拍摄多张，便于后期合成大景深。
+Mark highlights and shadows in LiveView.|在实时取景中标出过亮或过暗的区域。
+Highlight sharp edges when focusing manually.|在实时取景中突出合焦边缘，辅助手动对焦。
+Photo tools|拍摄计算
+Calculate long exposures and time-lapse duration.|计算减光镜曝光时间和延时拍摄计划。
+Preferences|偏好设置
+Language, menu design, photo dashboard and opening page.|设置语言、菜单风格、拍摄仪表和启动页。
+Base shutter|原始快门
+ND stops|减光镜挡数
+Target shutter|建议快门
+Clip length|成片长度
+Playback rate|播放帧率
+Shot spacing|拍摄间隔
+Frames needed|总张数
+Time on site|拍摄时长
+Meter without the ND filter. Enter that shutter speed.|输入未安装减光镜时测得的快门速度。
+Light reduction in stops. ND64 is 6 stops, ND1000 about 10.|按减光挡数计算。ND64 为 6 挡，ND1000 约为 10 挡。
+Same exposure with the filter. Camera settings stay unchanged.|安装减光镜后的等效快门。仅供参考，不改变机身参数。
+Over 30 seconds. Use Bulb with a tripod.|超过 30 秒，建议用三脚架配合 B 门拍摄。
+How long the finished time-lapse should play.|设定延时短片最终播放的时长。
+Choose a frame rate for the final video.|设定后期合成短片的播放帧率。
+Allow enough time to expose and save each frame.|请为每次曝光和保存照片留足时间。
+Clip length multiplied by playback rate.|总张数等于成片秒数乘以播放帧率。
+First to last shutter start. Add time for the last exposure.|从第一张到末张开始曝光的时长，另加最后一次曝光时间。
+SET  Open|SET  打开
+SET  Select|SET  选择
+Q  Options|Q  选项
+Q  Back|Q  返回
+Calculated value|计算结果
+INFO  Help|INFO  帮助
+Photo tools only. No settings are changed.|仅作拍摄规划，不改变机身设置。
+Via Quick|快捷入口
+Press LCD sensor|按液晶屏感应器
+LCDsensor Remote|感应器遥控
+Up / Down  Adjust     SET  Done|上下键调整数值，按 SET 完成
+Use the arrow keys. The wheel controls the camera.|请用方向键操作，此时拨轮会改变机身参数。
+Sunny|日光

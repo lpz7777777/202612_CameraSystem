@@ -1,0 +1,4 @@
+Studio S35.1 for 700D.115
+Test+ only: require a confirmed R28 source transition within the first pass.
+Discard a missing half and suppress RGB references without a hardware sample.
+No direct JP or DMA control. Film processing remains unchanged.

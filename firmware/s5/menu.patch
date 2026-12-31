@@ -1,0 +1,305 @@
+--- a/src/shelf_keys.inc
++++ b/src/shelf_keys.inc
+@@ -2,12 +2,10 @@
+  * Included by menu.c before studio_ui.inc. Selection is independent of the
+  * active recipe. Only the existing SET handler may apply or restore one. */
+ static int shelf_category;
+-static int shelf_transit_key;
+ 
+ static void shelf_reset(void)
+ {
+     shelf_category = 0;
+-    shelf_transit_key = 0;
+ }
+ 
+ /* IDs are the persistent studio_film_stock indices. Call with the menu
+@@ -68,51 +66,29 @@
+     give_semaphore(menu_sem);
+ }
+ 
+-/* Return 1 for navigation handled here. The caller still runs ML's normal
+- * repaint, timeout and key-repeat acknowledgement. No fabricated events. */
+-static int shelf_handle_key(struct menu *m, struct event *event, int key, int loaded)
++/* Keep ML in charge of all left/right navigation, including auto-repeat.
++ * Only wheel events move across the shelf. Browsing never invokes SET. */
++static int shelf_handle_key(struct menu *m, int key, int loaded)
+ {
+-    if (!m || !studio_style || !studio_rolls || !loaded || junkie_mode ||
++    if (!m || m->icon != ST_FILM || !studio_style || junkie_mode ||
+         customize_mode || SUBMENU_OR_EDIT || menu_lv_transparent_mode || menu_help_active)
+         return 0;
+ 
+-    int arrow = key == BGMT_PRESS_LEFT || key == BGMT_PRESS_RIGHT;
+-    if (key == BGMT_UNPRESS_LEFT || key == BGMT_UNPRESS_RIGHT)
+-        shelf_transit_key = 0;
+-
+-    if (m->icon != ST_FILM)
+-    {
+-        shelf_category = 0;
+-        /* When passing through Film, the same uninterrupted hold can
+-         * continue across tabs. A new press always browses the shelf. */
+-        if (arrow) shelf_transit_key = key;
+-        return 0;
+-    }
++    int gallery = studio_rolls && loaded;
++    int vertical = gallery && (key == BGMT_PRESS_UP || key == BGMT_PRESS_DOWN);
++    int next = key == BGMT_WHEEL_RIGHT || key == BGMT_WHEEL_DOWN;
++    int prev = key == BGMT_WHEEL_LEFT || key == BGMT_WHEEL_UP;
++    if (!(vertical || next || prev || (gallery && key == BGMT_MENU))) return 0;
+ 
+     struct menu_entry *entry = get_selected_menu_entry(m);
+     if (!entry || entry->select != studio_film_select || !is_visible(entry)) return 0;
+-    if (arrow && key == shelf_transit_key && IS_FAKE(event))
+-    {
+-        shelf_reset();
+-        return 0;
+-    }
+-
+-    int vertical = key == BGMT_PRESS_UP || key == BGMT_PRESS_DOWN;
+-    int forward = key == BGMT_PRESS_RIGHT || key == BGMT_WHEEL_RIGHT ||
+-                  key == BGMT_WHEEL_DOWN || key == BGMT_PRESS_DOWN;
+-    int back = key == BGMT_PRESS_LEFT || key == BGMT_WHEEL_LEFT ||
+-               key == BGMT_WHEEL_UP || key == BGMT_PRESS_UP;
+-    if (forward || back)
+-    {
+-        shelf_transit_key = 0;
+-        shelf_move(m, forward ? 1 : -1, vertical);
+-        return 1;
+-    }
+     if (key == BGMT_MENU)
+     {
+         shelf_reset();
+         select_menu_by_name("Quick", "");
+         return 1;
+     }
+-    return 0;
++    if (!gallery) shelf_reset();
++    shelf_move(m, (next || key == BGMT_PRESS_DOWN) ? 1 : -1, vertical);
++    return 1;
+ }
+--- a/src/menu.c
++++ b/src/menu.c
+@@ -4074,11 +4074,6 @@
+     }
+ 
+     menu_make_sure_selection_is_valid();
+-    if (shelf_category)
+-    {
+-        struct menu *top = get_selected_toplevel_menu();
+-        if (!top || top->icon != ST_FILM) shelf_category = 0;
+-    }
+ 
+     struct menu * submenu = 0;
+     if (submenu_level)
+@@ -5274,7 +5269,7 @@
+ 
+     int menu_needs_full_redraw = 0; // if true, do not allow quick redraws
+     
+-    if (shelf_handle_key(menu, event, button_code, roll_data != NULL))
++    if (shelf_handle_key(menu, button_code, roll_data != NULL))
+     {
+         menu_damage = 1;
+         menu_needs_full_redraw = 1;
+--- a/src/studio_ui.inc
++++ b/src/studio_ui.inc
+@@ -275,15 +275,7 @@
+     }
+     int pos=get_menu_selected_pos(m), total=get_menu_visible_count(m);
+     if (!pos || !total) return 0;
+-    if (m->icon==ST_FILM && !submenu)
+-    {
+-        bmp_fill(ST_INK,0,0,720,480);
+-        if (studio_rolls && shelf_render(m)) return 1;
+-        bmp_fill(ST_INK,0,0,720,480);
+-        shelf_index(m,pos,total);
+-        return 1;
+-    }
+-    int rows=8;
++    int rows=m->icon==ST_FILM ? 6 : 8;
+     if (m->icon==ICON_ML_FOCUS) rows=7;
+     int offset=MAX(0,MIN(m->scroll_pos,MAX(0,total-rows)));
+     offset=MAX(offset,pos-rows);
+@@ -291,6 +283,14 @@
+     m->scroll_pos=offset;
+     bmp_fill(ST_INK,0,0,720,480);
+     st_header(m,submenu!=NULL);
++    if (m->icon==ST_FILM && !submenu)
++    {
++        if (studio_rolls && shelf_render(m)) return 1;
++        /* Preserve the shared tab bar on a failed asset decode. */
++        bmp_fill(ST_INK,0,55,720,425);
++        shelf_index(m,pos,total);
++        return 1;
++    }
+     int n=0, row=0;
+     for (struct menu_entry *e=m->children; e && row<rows; e=e->next)
+     {
+--- a/src/shelf.inc
++++ b/src/shelf.inc
+@@ -114,44 +114,26 @@
+     bmp_fill(c,x+w-1,y+8,1,h-16);
+ }
+ 
+-static void shelf_header(int category, int active)
+-{
+-    /* Status reel, category shortcuts, actual camera time and battery bars. */
+-    fill_circle(30,20,11,ST_ACCENT);
+-    fill_circle(30,20,2,ST_INK);
+-    for(int dx=-1;dx<=1;dx+=2) for(int dy=-1;dy<=1;dy+=2)
+-        fill_circle(30+dx*4,20+dy*4,2,ST_INK);
+-    bmp_fill(ST_ACCENT,29,29,17,2);
+-    st_text("STUDIO",51,4,105,FONT_MED,ST_TEXT,ST_INK,0);
+-    bmp_fill(ST_RULE,149,10,1,20);
+-    st_text("Film",165,4,90,FONT_MED,ST_DIM,ST_INK,0);
++/* The first 55 px always belong to the standard Studio tab bar. */
++static void shelf_categories(int category, int active, int stock)
++{
+     int raw=(pic_quality&0x60000) && !(pic_quality&0x10000);
+-    if (active || raw)
+-        shelf_center(active?(raw?"Applied / RAW":"Applied"):"RAW preview",360,18,193,FONT_MED,
+-            active?ST_ACCENT:ST_DIM,ST_INK);
+-    struct tm now;
+-    LoadCalendarFromRTC(&now);
+-    char stamp[16];
+-    snprintf(stamp,sizeof(stamp),"%02d:%02d",now.tm_hour,now.tm_min);
+-    st_text(stamp,536,4,108,FONT_MED,ST_TEXT,ST_INK,1);
+-    int bars=battery_level_bars;
+-    int c=bars<1?COLOR_RED:bars==1?ST_ACCENT:ST_TEXT;
+-    bmp_draw_rect(c,663,13,29,14);
+-    bmp_fill(c,694,17,3,7);
+-    for (int j=0;j<(bars<1?0:bars==1?1:3);j++) bmp_fill(c,666+8*j,16,7,9);
++    if (active || (raw && stock))
++        st_text(active?(raw?"Applied / RAW":"Applied"):"RAW preview",
++                491,59,206,FONT_MED,active?ST_ACCENT:ST_DIM,ST_INK,1);
+     static const char *const names[]={"All","Color film","Slide","B&W","Cinema"};
+     for (int j=0;j<5;j++)
+     {
+-        int cx=360+(j-2)*93;
++        int cx=65+86*j;
+         const char *name=(j==1 && !(ml_language && rbf_language_available()))?"Color":names[j];
+-        shelf_center(name,cx,49,88,FONT_MED,j==category?ST_ACCENT:ST_DIM,ST_INK);
+-        if (j==category) bmp_fill(ST_ACCENT,cx-14,63,28,3);
++        shelf_center(name,cx,75,82,FONT_MED,j==category?ST_ACCENT:ST_DIM,ST_INK);
++        if (j==category) bmp_fill(ST_ACCENT,cx-14,88,28,3);
+     }
+ }
+ 
+ static void shelf_key(int x,int w,const char *key,const char *hint,int hintw,int fg,int arrows)
+ {
+-    int y=455;
++    int y=459;
+     bmp_draw_rect(COLOR_GRAY(49),x,y-13,w,26);
+     if (arrows)
+     {
+@@ -167,13 +149,13 @@
+ 
+ static void shelf_footer(int restore)
+ {
+-    bmp_fill(ST_RULE,18,434,684,1);
++    bmp_fill(ST_RULE,18,439,684,1);
+     if (audio_meters_are_drawn()) return;
+-    shelf_key(22,42,0,"Film",69,ST_TEXT,1);
+-    shelf_key(147,42,0,"Shelf",67,ST_TEXT,2);
+-    shelf_key(278,58,"SET",restore?"Recall":"Load",91,ST_ACCENT,0);
+-    shelf_key(441,33,"Q","List",63,ST_TEXT,0);
+-    shelf_key(555,78,"MENU","Back",73,ST_TEXT,0);
++    shelf_key(20,42,0,"Tabs",65,ST_TEXT,1);
++    shelf_key(150,62,"Dial","Roll",68,ST_TEXT,0);
++    shelf_key(301,42,0,"Shelf",70,ST_TEXT,2);
++    shelf_key(436,58,"SET",restore?"Recall":"Load",85,ST_ACCENT,0);
++    shelf_key(600,33,"Q","List",65,ST_TEXT,0);
+ }
+ 
+ static int shelf_render(struct menu *m)
+@@ -195,11 +177,11 @@
+     entry_default_display_info(e,&info);
+     info.can_custom_draw=0;
+     e->update(e,&info);
+-    if (!shelf_blit(0,0,65,720,220)) return 0;
+-    shelf_header(shelf_category,id && info.enabled);
++    if (!shelf_blit(0,0,89,720,220)) return 0;
++    shelf_categories(shelf_category,id && info.enabled,id);
+     /* Do not duplicate a roll to fill an empty slot in a small category. */
+     static const int x[]={13,132,296,474,620};
+-    static const int y[]={74,118,141}, widths[]={180,130,96}, heights[]={212,153,113};
++    static const int y[]={98,142,165}, widths[]={180,130,96}, heights[]={212,153,113};
+     for (int d=-2;d<=2;d++)
+     {
+         if (d < -MIN(2,(total-1)/2) || d > MIN(2,total/2)) continue;
+@@ -210,19 +192,19 @@
+     {
+         int px=360+19*j-19*(total-1)/2;
+         if (j==pos) {
+-            bmp_fill(ST_ACCENT,px-7,283,15,5);
+-            bmp_fill(ST_ACCENT,px-8,284,17,3);
+-        }
+-        else fill_circle(px,285,2,COLOR_GRAY(50));
++            bmp_fill(ST_ACCENT,px-7,305,15,5);
++            bmp_fill(ST_ACCENT,px-8,306,17,3);
++        }
++        else fill_circle(px,307,2,COLOR_GRAY(50));
+     }
+     if (id)
+     {
+-        if (!shelf_blit(4+4*id,136,295,448,60)) return 0;
++        if (!shelf_blit(4+4*id,136,315,448,60)) return 0;
+     }
+     else
+     {
+-        shelf_center("EOS  700D",360,307,290,FONT_MED,ST_ACCENT,ST_INK);
+-        shelf_center("Restore original",360,339,420,FONT_LARGE,ST_TEXT,ST_INK);
++        shelf_center("EOS  700D",360,327,290,FONT_MED,ST_ACCENT,ST_INK);
++        shelf_center("Restore original",360,357,420,FONT_LARGE,ST_TEXT,ST_INK);
+     }
+ 
+     const char *note=e->help;
+@@ -230,19 +212,19 @@
+         && !streq(info.warning,"Applied. JPEG look, RAW data unchanged.")
+         && !streq(info.warning,"Applied. RAW only, preview changes.");
+     if (warn) note=info.warning;
+-    shelf_center(note,360,370,688,FONT_MED,warn?ST_ACCENT:ST_DIM,ST_INK);
++    shelf_center(note,360,386,688,FONT_MED,warn?ST_ACCENT:ST_DIM,ST_INK);
+     static const char *const speeds[]={"EOS","ISO 200","ISO 400","ISO 100","ISO 400","ISO 100","ISO 200","ISO 400","ISO 50","ISO 800","ISO 400"};
+     char wb[40];
+     if (info.rinfo[0]) snprintf(wb,sizeof(wb),"WB  %s",info.rinfo);
+     else snprintf(wb,sizeof(wb),"WB  --");
+     int stylew=COERCE(bmp_string_width(FONT_MED,rbf_translate(info.value))+38,107,208);
+     int s=360-(stylew+275)/2;
+-    shelf_pill(s+56,406,112,32,COLOR_GRAY(45));
+-    shelf_center(speeds[id],s+56,406,100,FONT_MED,ST_TEXT,ST_INK);
+-    shelf_pill(s+124+stylew/2,406,stylew,32,COLOR_GRAY(45));
+-    shelf_center(info.value,s+124+stylew/2,406,stylew-14,FONT_MED,ST_TEXT,ST_INK);
+-    shelf_pill(s+205+stylew,406,138,32,ST_ACCENT);
+-    shelf_center(wb,s+205+stylew,406,128,FONT_MED,ST_ACCENT,ST_INK);
++    shelf_pill(s+56,418,112,32,COLOR_GRAY(45));
++    shelf_center(speeds[id],s+56,418,100,FONT_MED,ST_TEXT,ST_INK);
++    shelf_pill(s+124+stylew/2,418,stylew,32,COLOR_GRAY(45));
++    shelf_center(info.value,s+124+stylew/2,418,stylew-14,FONT_MED,ST_TEXT,ST_INK);
++    shelf_pill(s+205+stylew,418,138,32,ST_ACCENT);
++    shelf_center(wb,s+205+stylew,418,128,FONT_MED,ST_ACCENT,ST_INK);
+     shelf_footer(!id);
+     return 1;
+ }
+@@ -270,12 +252,7 @@
+ 
+ static void shelf_index(struct menu *m,int pos,int total)
+ {
+-    st_header(m,0);
+-    const int rows=6;
+-    int offset=MAX(0,MIN(m->scroll_pos,MAX(0,total-rows)));
+-    offset=MAX(offset,pos-rows);
+-    offset=MIN(offset,pos-1);
+-    m->scroll_pos=offset;
++    const int rows=6, offset=m->scroll_pos;
+     int n=0, row=0;
+     for (struct menu_entry *e=m->children;e && row<rows;e=e->next)
+     {
+@@ -301,7 +278,7 @@
+         if (sel)
+         {
+             if (!roll_data && !info.warning[0])
+-                snprintf(info.help,sizeof(info.help),"Artwork unavailable. List only.");
++                snprintf(info.help,MENU_MAX_HELP_LEN,"Artwork unavailable. List only.");
+             st_footer(e,&info,pos,total);
+         }
+         row++;

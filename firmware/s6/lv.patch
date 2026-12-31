@@ -1,0 +1,25 @@
+--- a/src/gui-common.c
++++ b/src/gui-common.c
+@@ -505,8 +505,12 @@
+     if (!studio_dashboard_event(event->param)) return 0;
+     #endif
+ 
+-    const int film_keys = studio_film_lv_active() || event->param == BGMT_UNPRESS_SET;
+-    if (film_keys && !studio_film_lv_key(event)) return 0;
++    /* Observe physical SET before any optional handler can consume it.
++     * A plain SET pair and a plain dial turn still go through normally. */
++    if (!studio_film_lv_key(event)) return 0;
++    /* ML normally blocks SET releases in menus. The initiating press
++     * preceded our temporary menu, so let Canon see its paired release. */
++    if (event->param == BGMT_UNPRESS_SET && studio_film_lv_active() && !IS_FAKE(event)) return 1;
+ 
+     /* convert Q replacement events into BGMT_Q */
+     if (handle_Q_button_equiv(event) == 0) return 0;
+@@ -639,7 +643,6 @@
+     /* if nothing else uses the arrow keys, use them for moving the focus box */
+     /* (some cameras may block it in certain modes) */
+     if (handle_lv_afframe_workaround(event) == 0) return 0;
+-    if (!film_keys && !studio_film_lv_key(event)) return 0;
+ 
+     return 1;
+ }

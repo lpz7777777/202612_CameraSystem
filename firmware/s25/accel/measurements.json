@@ -1,0 +1,159 @@
+{
+  "modules": {
+    "s24": "110182d725b0a9dfd9db0faf5d4b6d9c964a32f718141d78d27e7533095c8567",
+    "s25": "225ee369f17e1be0412af28fec1a8502f55235f2044b93f06929b03fe423b34c"
+  },
+  "totals": {
+    "s24": 24986472953,
+    "s25": 22792458213
+  },
+  "reduction_percent": 8.7808,
+  "groups": {
+    "idct": "s14_idct4 s21_idct2 jpeg_idct_islow s25_idct",
+    "fdct": "jpeg_fdct_islow s16_quant",
+    "upsample": "h2v1_merged_upsample",
+    "entropy": "s21_pack decode_mcu encode_mcu_huff jpeg_fill_bit_buffer jpeg_huff_decode"
+  },
+  "photos": {
+    "3145": {
+      "s24": {
+        "instructions": 4920059336,
+        "functions": {
+          "idct": 761711192,
+          "fdct": 804669416,
+          "upsample": 260237808,
+          "entropy": 760752389
+        },
+        "arena": 231864,
+        "color": 1047568,
+        "stack": 1616
+      },
+      "s25": {
+        "instructions": 4471728674,
+        "functions": {
+          "idct": 623862689,
+          "fdct": 764825428,
+          "upsample": 251270256,
+          "entropy": 765649205
+        },
+        "arena": 231864,
+        "color": 1047568,
+        "stack": 1616
+      },
+      "jpeg_sha256": "7952a7f1101dc5288b9844c96e2df5afcdcb09cdb8f4f1a047e412cc86f8f647",
+      "reduction_percent": 9.1123
+    },
+    "3146": {
+      "s24": {
+        "instructions": 5130305715,
+        "functions": {
+          "idct": 768968689,
+          "fdct": 805412872,
+          "upsample": 260237808,
+          "entropy": 797826493
+        },
+        "arena": 233224,
+        "color": 1047568,
+        "stack": 1616
+      },
+      "s25": {
+        "instructions": 4680304608,
+        "functions": {
+          "idct": 629108057,
+          "fdct": 765512324,
+          "upsample": 251270256,
+          "entropy": 802748648
+        },
+        "arena": 233224,
+        "color": 1047568,
+        "stack": 1616
+      },
+      "jpeg_sha256": "b0a205410778e4e14a462281fa8525e273ee8fce72bc02d06dc2cd4cadec0e42",
+      "reduction_percent": 8.7714
+    },
+    "3147": {
+      "s24": {
+        "instructions": 5036607933,
+        "functions": {
+          "idct": 774773571,
+          "fdct": 804433876,
+          "upsample": 260237808,
+          "entropy": 787208318
+        },
+        "arena": 234016,
+        "color": 1047568,
+        "stack": 1616
+      },
+      "s25": {
+        "instructions": 4602820355,
+        "functions": {
+          "idct": 636487234,
+          "fdct": 764585208,
+          "upsample": 251270256,
+          "entropy": 791791251
+        },
+        "arena": 234016,
+        "color": 1047568,
+        "stack": 1616
+      },
+      "jpeg_sha256": "38c3b3518acdf310c38f3c80ae885732cf6c519afde16952b3010a605d8432a7",
+      "reduction_percent": 8.6127
+    },
+    "3148": {
+      "s24": {
+        "instructions": 5010078027,
+        "functions": {
+          "idct": 796567077,
+          "fdct": 808398228,
+          "upsample": 260237808,
+          "entropy": 867041866
+        },
+        "arena": 232696,
+        "color": 1047568,
+        "stack": 1616
+      },
+      "s25": {
+        "instructions": 4602116493,
+        "functions": {
+          "idct": 655519751,
+          "fdct": 768267880,
+          "upsample": 251270256,
+          "entropy": 871990439
+        },
+        "arena": 232696,
+        "color": 1047568,
+        "stack": 1616
+      },
+      "jpeg_sha256": "3a3e7ede6c7d7572f8879f3df1095ff971a9df81aacd9076974d01b5b9ce4b67",
+      "reduction_percent": 8.1428
+    },
+    "3149": {
+      "s24": {
+        "instructions": 4889421942,
+        "functions": {
+          "idct": 722729932,
+          "fdct": 799672476,
+          "upsample": 260237808,
+          "entropy": 744419934
+        },
+        "arena": 232256,
+        "color": 1047568,
+        "stack": 1616
+      },
+      "s25": {
+        "instructions": 4435488083,
+        "functions": {
+          "idct": 589215253,
+          "fdct": 760212868,
+          "upsample": 251270256,
+          "entropy": 749541845
+        },
+        "arena": 232256,
+        "color": 1047568,
+        "stack": 1616
+      },
+      "jpeg_sha256": "ea2b282fbe984b5a52504daab419b2357e9d55d5a2af90157486a0daceb3104b",
+      "reduction_percent": 9.284
+    }
+  }
+}

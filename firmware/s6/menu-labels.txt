@@ -1,0 +1,7 @@
+PLAY  Preview|PLAY  预览
+SET opens Film. Use the dial there.|按 SET 进入胶片页，再转拨轮换卷。
+Use the arrow keys. The wheel controls the camera.|方向键选择，SET 进入。此页拨轮可能调曝光。
+Open Film, then press PLAY to preview.|按 SET 进入胶片页，按回放键预览。
+Photo LV at 1x. Hold SET and turn the dial.|拍照取景 1 倍时，长按 SET 至选片条出现。
+SET opens. In photo LV hold SET and turn dial.|SET 打开。取景时长按 SET 至选片条出现。
+Dial or Up/Down    SET keep    MENU undo|拨轮或上下换卷    SET 保留    MENU 取消

@@ -1,0 +1,34 @@
+Profiles and stars|场景与收藏
+Personal layout|个性化
+Recall three shooting setups or choose favorite film.|选择三套拍摄设置或收藏胶片。
+Change Q, Quick and Live View controls.|调整六格、快捷栏目和取景设置。
+Profile|场景
+Load profile|调用场景
+Save profile|保存场景
+SET loads the film, dashboard, Q grid and finder.|按 SET 应用胶卷、仪表、六格和取景设置。
+Press SET twice to store this setup. Exposure stays unchanged.|按两次 SET 保存当前场景。保留曝光参数。
+Choose favorite|选择胶卷
+Turn the dial. This does not load the film.|旋转拨轮选择，不改变当前装卷。
+Favorite|收藏状态
+SET toggles a star. Find Stars and Recent on the shelf.|按 SET 收藏或移除。展架上下切换收藏和最近。
+Starred|已收藏
+Add star|加入收藏
+Stars|收藏
+Recent|最近
+Minimal display|极简仪表
+Q position|六格位置
+Q control|六格功能
+Quick position|快捷位置
+Quick control|快捷功能
+Turn to assign. Existing controls swap places.|转动拨轮选择。已有功能自动互换。
+Turn to swap. Reopen the main menu to see the layout.|转动拨轮交换位置，重新打开菜单生效。
+Finder tools|取景辅助
+Open Overlay for guides, focus and histogram.|打开叠加栏目设置构图线、对焦和直方图。
+SET again to save|再按 SET 保存
+Load film first|请先装卷
+Saved|已保存
+Not confirmed|未确认
+Unavailable|不可用
+Exposure comp.|曝光补偿
+AF mode|对焦模式
+Dial / half-press P95|拨轮 / 半按 P95

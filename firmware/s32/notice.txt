@@ -1,0 +1,4 @@
+Studio S32 for EOS 700D.115
+Test+ remains opt-in. Studio Link can request a single instrumented exposure.
+The optional 5-second EDMAC sample contains no images or addresses and is
+held only in memory. Normal shooting does not run it.

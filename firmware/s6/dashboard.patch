@@ -1,0 +1,111 @@
+--- a/src/dialog_test.c
++++ b/src/dialog_test.c
+@@ -67,6 +67,37 @@
+     return result;
+ }
+ 
++/* Explicit transfer from the closing ML menu, never a general takeover.
++ * The caller holds BMP_LOCK and verified that ShootOlcApp is idle.
++ * SetGUIRequestMode can reset the flag, including when leaving ML. */
++int studio_front_adopt(void)
++{
++    extern int studio_menu_handoff(void);
++    if (!studio_menu_handoff()) return 0;
++    uint32_t flags = cli();
++    int state = WINSYS_BMP_DIRTY_BIT_NEG;
++    int ok = !studio_front_owner && (state == 0 || state == 1);
++    if (ok)
++    {
++        if (!state) canon_front_set(1);
++        studio_front_owner = 1;
++    }
++    sei(flags);
++    return ok;
++}
++
++/* Canon can reset the front-buffer flag while updating shooting status.
++ * Never acquire on behalf of the GUI thread. Only repair our own hold,
++ * in the same still-idle dialog, without touching a menu-owned buffer. */
++int studio_front_repair(void)
++{
++    uint32_t flags = cli();
++    int ok = studio_front_owner && !WINSYS_BMP_DIRTY_BIT_NEG;
++    if (ok) canon_front_set(1);
++    sei(flags);
++    return ok;
++}
++
+ int studio_front_held(void)
+ {
+     return studio_front_owner && WINSYS_BMP_DIRTY_BIT_NEG;
+--- a/src/shoot.c
++++ b/src/shoot.c
+@@ -5870,6 +5870,13 @@
+ 
+         /* when we received a message, redraw immediately */
+         if (k%5 == 0 || !err) misc_shooting_info();
++        #ifdef CONFIG_700D_115
++        /* Check only the still-photo dashboard at the existing cadence.
++         * No change to normal LV or module drawing and no extra task. */
++        else if (dash_visible || dash_touch ||
++                 (studio_dashboard && DISPLAY_IS_ON && !lv && !gui_menu_shown()))
++            dash_tick();
++        #endif
+ 
+ #if defined(CONFIG_MODULES)
+         module_exec_cbr(CBR_SHOOT_TASK);
+--- a/src/lens.c
++++ b/src/lens.c
+@@ -1495,23 +1495,42 @@
+ RAWVAL_FUNC(shutter)
+ RAWVAL_FUNC(aperture)
+ 
++#ifdef CONFIG_700D_115
++extern void studio_dashboard_changed(void);
++#endif
++
+ static void lensinfo_set_iso(int raw)
+ {
++    #ifdef CONFIG_700D_115
++    int old = lens_info.raw_iso;
++    #endif
+     lens_info.raw_iso = raw;
+     lens_info.iso = RAW2VALUE(iso, raw);
++    #ifdef CONFIG_700D_115
++    if (old != lens_info.raw_iso) studio_dashboard_changed();
++    #endif
+     update_stuff();
+ }
+ 
+ static void lensinfo_set_shutter(int raw)
+ {
++    #ifdef CONFIG_700D_115
++    int old = lens_info.raw_shutter;
++    #endif
+     //~ bmp_printf(FONT_MED, 600, 100, "liss %d %d ", raw, caller);
+     lens_info.raw_shutter = raw;
+     lens_info.shutter = RAW2VALUE(shutter, raw);
++    #ifdef CONFIG_700D_115
++    if (old != lens_info.raw_shutter) studio_dashboard_changed();
++    #endif
+     update_stuff();
+ }
+ 
+ static void lensinfo_set_aperture(int raw)
+ {
++    #ifdef CONFIG_700D_115
++    int old = lens_info.raw_aperture;
++    #endif
+     if (raw)
+     {
+         if (lens_info.raw_aperture_min && lens_info.raw_aperture_max)
+@@ -1524,6 +1543,9 @@
+         lens_info.aperture = lens_info.raw_aperture = 0;
+     }
+     //~ BMP_LOCK( lens_info.aperture = (int)roundf(10.0 * sqrtf(powf(2.0, (raw-8.0)/8.0))); )
++    #ifdef CONFIG_700D_115
++    if (old != lens_info.raw_aperture) studio_dashboard_changed();
++    #endif
+     update_stuff();
+ }
+ 

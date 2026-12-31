@@ -1,0 +1,113 @@
+--- a/src/play.inc
++++ b/src/play.inc
+@@ -11,6 +11,8 @@
+ static struct pview_item pview_saved[PVIEW_MAX];
+ static volatile unsigned pview_hits,pview_fallbacks,pview_ms;
+ static volatile int pview_leave, pview_pos, pview_count;
++static volatile unsigned pv_started;
++static volatile int pv_presented,pv_repeat,pv_owned,pv_idle;
+ 
+ static void lab_play_saved(const char *path,unsigned bytes,unsigned checksum,unsigned id,const struct lab_cache *cache)
+ {
+@@ -50,11 +52,15 @@
+             (lab_job_done && (unsigned)(get_ms_clock()-lab_done_ms)<200 && studio_lab_state!=3) ||
+             !studio_shoot_dialog() || studio_film_busy || studio_menu_returning) return 1;
+         pview_leave=pview_pos=pview_count=0;
++        pv_started=get_ms_clock();
++        pv_owned=pv_idle=pv_presented=pv_repeat=0;
+         lab_viewing=1;
+         lab_signal(LAB_VIEW);
+-        return 0;
+-    }
+-    if (key==BGMT_PRESS_HALFSHUTTER)
++        /* Let the original, physical PLAY reach Canon once. No synthetic
++         * request competes with the real button or toggles an open host. */
++        return 1;
++    }
++    if (key==BGMT_PRESS_HALFSHUTTER && !IS_FAKE(event))
+     {
+         pview_leave=1;
+         lab_signal(LAB_VIEW);
+@@ -68,7 +74,17 @@
+     if (key<0 || key>BGMT_UNPRESS_DOWN) return 1;
+     if (pview_leave || IS_FAKE(event)) return 0;
+     if (key==BGMT_MENU) pview_leave=1;
+-    if (key==BGMT_PLAY) pview_leave=2;
++    if (key==BGMT_PLAY)
++    {
++        /* Ignore a repeat during entry. A deliberate second press hands
++         * back to Canon once the first frame is visible. MENU always works. */
++        if (!pv_presented || (unsigned)(get_ms_clock()-pv_started)<250)
++        {
++            ++pv_repeat;
++            return 0;
++        }
++        pview_leave=2;
++    }
+     if (pview_count>1)
+     {
+         if (key==BGMT_PRESS_LEFT || key==BGMT_WHEEL_LEFT || key==BGMT_WHEEL_UP)
+@@ -137,11 +153,12 @@
+     unsigned limit, started,pos;
+ };
+ 
++/* Reads target private memory and must survive changes of LCD page and
++ * PLAY_MODE. Revalidate the host separately before any screen access. */
+ static int pview_read(void *p,unsigned char *dst,unsigned max)
+ {
+     struct pview_io *s=p;
+-    if (pview_leave || pview_pos!=(int)s->pos || !PLAY_MODE ||
+-        get_halfshutter_pressed() || lens_info.job_state ||
++    if (pview_leave || pview_pos!=(int)s->pos || !pview_allowed() ||
+         (unsigned)(get_ms_clock()-s->started)>15000u) return -1;
+     int n=lab_read(&s->io,dst,max);
+     if (n<=0 || (unsigned)n>s->limit-s->io.written) return -1;
+@@ -175,7 +192,7 @@
+     unsigned hash=2166136261u;
+     for (unsigned k=0;k<PV_LENGTH;)
+     {
+-        if (pview_leave || pview_pos!=pos || !pview_allowed() || !PLAY_MODE) goto done;
++        if (pview_leave || pview_pos!=pos || !pview_allowed()) goto done;
+         int n=MIN(capacity,PV_LENGTH-k);
+         if (FIO_ReadFile(fp,dma,n)!=n) goto done;
+         if (!k && (memcmp(dma,pv_magic,sizeof(pv_magic)) || dma[16]!=item->slot || dma[17]!=14 ||
+@@ -197,7 +214,7 @@
+         .limit=item->bytes,.started=get_ms_clock()};
+     r.pos=pview_pos;
+     if (pview_fast(item,image,r.pos)) {pview_hits++;return 1;}
+-    if (pview_leave || (int)r.pos!=pview_pos || !pview_allowed() || !PLAY_MODE) return 0;
++    if (pview_leave || (int)r.pos!=pview_pos || !pview_allowed()) return 0;
+     ++pview_fallbacks;
+     if (!lab_jpeg.preview_open || lab_abort(r.io.token) ||
+         !lab_sized(item->path,item->bytes)) return 0;
+@@ -216,7 +233,7 @@
+         !w || !h || w>PVIEW_W || h>PVIEW_H) goto done;
+     for (unsigned y=0;y<h;y++)
+     {
+-        if (pview_leave || !pview_allowed() || !PLAY_MODE ||
++        if (pview_leave || !pview_allowed() ||
+             !lab_jpeg.read(arena,rgb)) goto done;
+         while (next<PVIEW_H && next*h<(y+1)*PVIEW_H)
+         {
+--- a/src/dashboard.inc
++++ b/src/dashboard.inc
+@@ -48,8 +48,11 @@
+     dash_pause_ms = ms;
+ }
+ 
++extern int studio_view_pending(void);
++extern int studio_view_owns_redraw(void);
+ static int dash_ready(void)
+ {
++    if (studio_view_pending()) return 0;
+     if (!dash_photo_context()) return 0;
+     uint32_t now = get_ms_clock();
+     if (dash_touch && now - dash_touch_at < DASH_TOUCH_MS && !get_halfshutter_pressed())
+@@ -123,6 +126,7 @@
+ 
+ int studio_dashboard_owns_redraw(void)
+ {
++    if (studio_view_owns_redraw()) return 1;
+     /* _redraw_do would briefly lift the menu's front-buffer protection. */
+     if (studio_menu_handoff()) return 1;
+     dash_check_front();

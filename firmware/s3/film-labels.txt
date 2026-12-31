@@ -1,0 +1,26 @@
+Restore original|恢复原设置
+Original|原设置
+Adjusted|已调整
+Checking|确认中
+No backup|无备份
+Invalid backup|备份无效
+SET restores the first style and both WB shifts.|按 SET 恢复首次应用前的照片风格和白平衡偏移。
+Use the same card and ML settings preset.|请使用原来的卡和魔灯设置预设。
+SET to apply. JPEG look, RAW data unchanged.|按 SET 应用到 JPEG，RAW 原始数据不变。
+Requires EOS 700D firmware 1.1.5.|仅适用于 EOS 700D 固件 1.1.5。
+Camera settings unavailable. View recipes only.|未读到完整机身参数，仅可浏览配方。
+Switch to stills in P, Tv, Av or M.|请切换至拍照模式 P、Tv、Av 或 M 档。
+Camera busy. Release shutter and wait.|相机忙，请松开快门并稍候。
+Invalid backup. Check settings manually.|备份无效，请手动检查机身设置。
+Picture Style control not available.|当前无法控制照片风格。
+Not confirmed. Check settings or restore original.|未确认生效，请检查参数或恢复原设置。
+Checking camera settings...|正在确认机身参数…
+Autosave off. Save ML settings before power off.|未启用自动保存，关机前请手动保存魔灯配置。
+RAW only. Style affects the preview. SET to apply.|仅拍 RAW 时风格仅影响预览，按 SET 应用。
+Applied. JPEG look, RAW data unchanged.|已应用到 JPEG，RAW 原始数据不变。
+Applied. RAW only, preview changes.|已应用。当前仅拍 RAW，风格用于预览。
+Restoring|恢复中
+Applied|已应用
+Restored|已恢复
+Not confirmed|未确认
+Preview ended. Check settings or restore original.|预览已退出，请核对参数或恢复原设置。

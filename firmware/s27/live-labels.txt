@@ -1,0 +1,9 @@
+Film SET delay|选片长按时长
+SET + dial|仅组合键
+In photo LV, use SET with the dial at any delay.|拍照取景时，始终可按住 SET 转动拨轮选片。
+Film finder|选片信息条
+Compact strip|精简
+Exposure and film|曝光和胶片
+While choosing, hold LEFT for base color. RIGHT hides the strip.|选片时按住左键看基础图，右键隐藏信息条。
+Compare|对比
+Hold left  Base     Right  Hide     SET  Keep     MENU  Undo|长按左键对比     右键隐藏     SET 保留     MENU 取消

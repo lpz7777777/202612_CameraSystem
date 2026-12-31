@@ -1,0 +1,262 @@
+/* Studio S10 for EOS 700D.115, GPL-2.0-or-later.
+ * Physical keys only. Hand the front buffer to the ML menu host, so
+ * the mode dial's exposure controls cannot also consume navigation.
+ * GUI callbacks enqueue intent, the shoot task commits an explicit SET.
+ * Never issue a property change from a painter or a key callback. */
+#include "popup_paint.inc"
+extern int studio_popup_host(void);
+enum { POP_OFF, POP_GRID, POP_PICK, POP_DIRECT };
+static volatile int pop_mode, pop_id, pop_index, pop_error, pop_closing;
+static volatile int pop_pending, pop_native;
+static volatile unsigned pop_session, pop_revision;
+static unsigned pop_held;
+static uint32_t pop_started;
+static int pop_shootmode;
+static int pop_raw, pop_wanted;
+
+int studio_popup_cancelled(void) { return pop_closing; }
+int studio_popup_active(void) { return pop_mode != POP_OFF; }
+
+static int pop_safe(void)
+{
+    return !lv && !LV_PAUSED && !is_movie_mode() && !RECORDING &&
+        DISPLAY_IS_ON && !EXT_MONITOR_CONNECTED && !sensor_cleaning &&
+        !lens_info.job_state && !studio_film_powering_off() &&
+        !get_halfshutter_pressed() && shooting_mode == pop_shootmode;
+}
+
+static void pop_repaint(void)
+{
+    ++pop_revision;
+    menu_redraw();
+}
+
+void studio_popup_closed(void)
+{
+    pop_mode = POP_OFF;
+    ++pop_session;
+    pop_pending = pop_closing = 0;
+}
+
+void studio_popup_native(void)
+{
+    int key = pop_native;
+    pop_native = 0;
+    if (!key || !pop_safe() || !dash_ready() || !dash_visible || !studio_front_held()) return;
+    dash_pause(500);
+    dash_yield(0);
+    fake_simple_button(key);
+    if (key == BGMT_PRESS_RIGHT) fake_simple_button(BGMT_UNPRESS_RIGHT);
+}
+
+static void pop_close(int native)
+{
+    if (pop_closing || !pop_mode) return;
+    pop_native = native;
+    pop_closing = 1;
+    if (gui_menu_shown()) gui_stop_menu();
+}
+
+static void pop_select(int id)
+{
+    pop_id = id;
+    pop_raw = pop_read_raw(id);
+    pop_index = pop_current(id);
+    pop_wanted = pop_raw_at(id,pop_index);
+    pop_error = 0;
+}
+
+static void pop_step(int delta)
+{
+    if (pop_mode == POP_GRID)
+    {
+        pop_select(pop_id);
+        pop_mode = POP_PICK;
+    }
+    int count = pop_count(pop_id);
+    if (count && pop_can_set(pop_id))
+    {
+        int i = pop_index;
+        if (i < 0) i = delta > 0 ? -1 : count;
+        i += delta;
+        if (pop_id == POP_WB || pop_id == POP_STYLE || pop_id == POP_DRIVE)
+            i = ((i % count) + count) % count;
+        pop_index = COERCE(i,0,count-1);
+        pop_raw = pop_read_raw(pop_id);
+        pop_wanted = pop_raw_at(pop_id,pop_index);
+        pop_error = 0;
+    }
+}
+
+static void pop_move(int dx, int dy)
+{
+    int id = pop_id, m = pop_shootmode;
+    if (id >= POP_AV)
+    {
+        if (dy) id = id == POP_TV ? POP_ISO : POP_WB;
+        else if (m == SHOOTMODE_M) id = id == POP_TV ? POP_AV : POP_TV;
+    }
+    else if (dx) id = 3*(id/3) + (id%3+dx+3)%3;
+    else if (dy < 0 && id < 3 && m != SHOOTMODE_P)
+        id = m == SHOOTMODE_TV || (m == SHOOTMODE_M && id == 0) ? POP_TV : POP_AV;
+    else id = (id+3)%6;
+    pop_select(id);
+}
+
+static int pop_down_bit(int k)
+{
+    return k == BGMT_PRESS_LEFT ? 1 : k == BGMT_PRESS_RIGHT ? 2 :
+           k == BGMT_PRESS_UP ? 4 : k == BGMT_PRESS_DOWN ? 8 : k == BGMT_PRESS_SET ? 16 : 0;
+}
+
+int studio_pop_event(struct event *event)
+{
+    int k = event->param;
+    if (IS_FAKE(event)) return 1;
+    int release = k == BGMT_UNPRESS_LEFT ? 1 : k == BGMT_UNPRESS_RIGHT ? 2 :
+           k == BGMT_UNPRESS_UP ? 4 : k == BGMT_UNPRESS_DOWN ? 8 : k == BGMT_UNPRESS_SET ? 16 : 0;
+    if (release && (pop_held & release)) { pop_held &= ~release; return 0; }
+    int bit = pop_down_bit(k);
+    if (bit) pop_held &= ~bit;
+    int direct = k == BGMT_PRESS_UP ? POP_WB : k == BGMT_PRESS_LEFT ? POP_DRIVE :
+                 k == BGMT_PRESS_DOWN ? POP_STYLE : k == BGMT_PRESS_RIGHT ? POP_AF : -1;
+    if (!pop_mode)
+    {
+        if (k != BGMT_Q && direct < 0) return 1;
+        if (!dash_visible || !studio_front_held() || !dash_ready() || !panel_selected() ||
+            studio_menu_handoff() || studio_notice_active() || get_halfshutter_pressed() ||
+            (unsigned)shooting_mode > SHOOTMODE_M) return 1;
+        pop_held |= bit;
+        ++pop_session;
+        pop_started = get_ms_clock();
+        pop_shootmode = shooting_mode;
+        pop_closing = pop_native = pop_pending = 0;
+        pop_select(direct < 0 ? POP_ISO : direct);
+        pop_mode = direct < 0 ? POP_GRID : POP_DIRECT;
+        gui_open_menu();
+        return 0;
+    }
+    if (k == BGMT_PRESS_HALFSHUTTER)
+    {
+        pop_native = 0;
+        pop_close(0);
+        return 1;
+    }
+    int wheel = k == BGMT_WHEEL_LEFT || k == BGMT_WHEEL_UP ? -1 :
+                k == BGMT_WHEEL_RIGHT || k == BGMT_WHEEL_DOWN ? 1 : 0;
+    if (!wheel && !bit && k != BGMT_Q && k != BGMT_MENU && k != BGMT_TRASH &&
+        k != BGMT_PLAY && k != BGMT_INFO && k != BGMT_LV &&
+        k != BGMT_TOUCH_1_FINGER && k != BGMT_TOUCH_2_FINGER &&
+        k != BGMT_UNTOUCH_1_FINGER && k != BGMT_UNTOUCH_2_FINGER &&
+        k != BGMT_PRESS_ZOOM_IN && k != BGMT_PRESS_ZOOM_OUT) return 1;
+    pop_held |= bit;
+    if (pop_pending || pop_closing) return 0;
+    if (k == BGMT_Q || k == BGMT_TRASH || (k == BGMT_MENU && pop_mode != POP_PICK))
+    {
+        pop_close(0);
+        return 0;
+    }
+    if (k == BGMT_MENU) { pop_select(pop_id); pop_mode = POP_GRID; }
+    else if (wheel) pop_step(wheel * COERCE((int)event->arg,1,16));
+    else if (direct >= 0)
+    {
+        int x = k == BGMT_PRESS_LEFT ? -1 : k == BGMT_PRESS_RIGHT;
+        int y = k == BGMT_PRESS_UP ? -1 : k == BGMT_PRESS_DOWN;
+        if (pop_mode == POP_GRID) pop_move(x,y);
+        else pop_step(x + y);
+    }
+    else if (k == BGMT_PRESS_SET)
+    {
+        if (pop_mode == POP_GRID) { pop_select(pop_id); pop_mode = POP_PICK; }
+        else if (pop_can_native(pop_id))
+        {
+            pop_close(pop_id == POP_AF ? BGMT_PRESS_RIGHT : BGMT_Q);
+            return 0;
+        }
+        else if (pop_can_set(pop_id) && pop_index >= 0 && !pop_error)
+        {
+            pop_pending = 1;
+            shoot_task_redraw();
+        }
+        else if (pop_mode == POP_DIRECT) { pop_close(0); return 0; }
+        else { pop_select(pop_id); pop_mode = POP_GRID; }
+    }
+    else return 0;
+    pop_repaint();
+    return 0;
+}
+
+static void pop_tick(void)
+{
+    if (!gui_menu_shown())
+    {
+        if (get_ms_clock()-pop_started > 1250U && !studio_menu_handoff()) studio_popup_closed();
+        return;
+    }
+    if (pop_closing) return;
+    if (!pop_safe()) { pop_close(0); return; }
+    if (!studio_popup_host())
+    {
+        if (get_ms_clock()-pop_started > 1200U) pop_close(0);
+        return;
+    }
+    if (!pop_pending) return;
+    unsigned session = pop_session;
+    int id = pop_id, index = pop_index;
+    /* Reject stale or re-indexed choices (zoom/change of lens, mode, etc.). */
+    int ok = pop_raw == pop_read_raw(id) && pop_wanted == pop_raw_at(id,index) &&
+             pop_apply(id,index);
+    if (session != pop_session || !pop_mode || pop_closing) return;
+    if (ok && pop_mode == POP_DIRECT) { pop_close(0); return; }
+    if (ok) { pop_select(id); pop_mode = POP_GRID; }
+    else pop_error = 1;
+    pop_pending = 0;
+    pop_repaint();
+}
+
+static void pop_frame(void)
+{
+    static unsigned rendered;
+    static struct dash_data last;
+    static int previous;
+    if (!pop_mode || pop_closing || !pop_safe() || !studio_popup_host()) return;
+    unsigned session = pop_session, rev = pop_revision;
+    int grid = pop_mode == POP_GRID, id = pop_id;
+    int idx = grid ? pop_current(id) : pop_index;
+    int status = pop_pending ? 1 : pop_error ? 2 : pop_can_native(id) ? 3 :
+        (!pop_can_set(id) || !pop_count(id)) ? 4 : 0;
+    struct dash_data d = panel_read();
+    uint8_t *src = dash_canvas ? dash_canvas : bmp_vram_idle();
+    uint8_t *dst = dash_lcd();
+    if (!d.theme || !src || !dst || src == dst) return;
+    int lower = dash_canvas && rendered == session && !memcmp(&last,&d,sizeof(d)) &&
+                previous != POP_AV && previous != POP_TV && id != POP_AV && id != POP_TV &&
+                id != POP_ISO && id != POP_EC && previous != POP_ISO && previous != POP_EC;
+    studio_bmp_target(src);
+    if (lower) pop_paint_lower(&d,grid,id,idx,status);
+    else pop_paint(&d,grid,id,idx,status);
+    studio_bmp_target(0);
+    last = d;
+    previous = id;
+    rendered = session;
+    if (!pop_mode || pop_closing || rev != pop_revision || session != pop_session ||
+        !pop_safe() || !studio_popup_host()) return;
+    /* Compare rows to keep a stationary header stationary and repair a
+     * late Canon flip without clearing a single visible pixel first. */
+    for (int y=0; y<480; ++y)
+    {
+        if (!(y&15) && (dash_lcd() != dst || !pop_mode || pop_closing ||
+            !studio_popup_host() || !canon_gui_front_buffer_disabled())) break;
+        int offset = y*BMPPITCH;
+        if (memcmp(dst+offset,src+offset,720)) memcpy(dst+offset,src+offset,720);
+    }
+}
+
+void studio_popup_draw(void)
+{
+    if (!pop_closing && studio_popup_host())
+    {
+        if (!canon_gui_front_buffer_disabled()) canon_gui_disable_front_buffer(0);
+        BMP_LOCK(pop_frame();)
+    }
+}

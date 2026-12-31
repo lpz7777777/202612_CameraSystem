@@ -1,0 +1,3 @@
+Studio S36 for 700D.115
+Test+ diagnostics: guarded W22 continuation and bounded JPEG lifecycle trace.
+No JP ownership, no DMA writes. Regular film jobs use software JPEG.

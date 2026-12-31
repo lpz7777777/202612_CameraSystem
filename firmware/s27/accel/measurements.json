@@ -1,0 +1,323 @@
+{
+  "modules": {
+    "s26": "b1fd4f081baf715e45459a75a2eedd3708cbc7d3b1ad5ed6e1e323b54b8b6bc9",
+    "s27": "528d1fe5545a992328882518828b483311856b5a5bcd23fba270632cca8562a0"
+  },
+  "totals": {
+    "s26": 35704389474,
+    "s27": 34488719214
+  },
+  "reduction_percent": 3.4048,
+  "groups": {
+    "idct": "s14_idct4 s21_idct2 jpeg_idct_islow s26_idct s27_idct",
+    "fdct": "jpeg_fdct_islow s16_quant s26_fused s27_fused",
+    "convert": "s14_422 h2v1_merged_upsample s26_unpack s27_unpack",
+    "entropy": "s21_pack decode_mcu encode_mcu_huff jpeg_fill_bit_buffer jpeg_huff_decode"
+  },
+  "parts": {
+    "color_slots": {
+      "s26": 13329182461,
+      "s27": 13315451381,
+      "reduction_percent": 0.103
+    },
+    "noncolor_slots": {
+      "s26": 22375207013,
+      "s27": 21173267833,
+      "reduction_percent": 5.3717
+    },
+    "idct": {
+      "s26": 5035585155,
+      "s27": 4670026067,
+      "reduction_percent": 7.2595
+    },
+    "fdct": {
+      "s26": 5903509284,
+      "s27": 5411372604,
+      "reduction_percent": 8.3363
+    },
+    "convert": {
+      "s26": 4361215984,
+      "s27": 4199852088,
+      "reduction_percent": 3.7
+    },
+    "entropy": {
+      "s26": 6112215605,
+      "s27": 5896804180,
+      "reduction_percent": 3.5243
+    }
+  },
+  "photos": {
+    "3158": {
+      "film": 1,
+      "reference": "camera",
+      "s26": {
+        "instructions": 4303221118,
+        "color_slots": 1407021057,
+        "noncolor_slots": 2896200061,
+        "functions": {
+          "idct": 657090187,
+          "fdct": 740365576,
+          "convert": 545246424,
+          "entropy": 833197732
+        },
+        "arena": 230544,
+        "color": 1047568,
+        "stack": 1624
+      },
+      "s27": {
+        "instructions": 4150060295,
+        "color_slots": 1405304672,
+        "noncolor_slots": 2744755623,
+        "functions": {
+          "idct": 610830755,
+          "fdct": 680220920,
+          "convert": 525070512,
+          "entropy": 804265304
+        },
+        "arena": 230544,
+        "color": 1047568,
+        "stack": 1624
+      },
+      "jpeg_sha256": "37c17ad7d94f188b5d9d781efc6498be71a33bab5f54bb7534f23bd7d5be90c3",
+      "reduction_percent": 3.5592
+    },
+    "3159": {
+      "film": 1,
+      "reference": "camera",
+      "s26": {
+        "instructions": 4317467434,
+        "color_slots": 1421816639,
+        "noncolor_slots": 2895650795,
+        "functions": {
+          "idct": 665070784,
+          "fdct": 739701972,
+          "convert": 545270792,
+          "entropy": 825286803
+        },
+        "arena": 231224,
+        "color": 1047568,
+        "stack": 1624
+      },
+      "s27": {
+        "instructions": 4173183306,
+        "color_slots": 1420100254,
+        "noncolor_slots": 2753083052,
+        "functions": {
+          "idct": 621280816,
+          "fdct": 685439472,
+          "convert": 525093480,
+          "entropy": 796880647
+        },
+        "arena": 231224,
+        "color": 1047568,
+        "stack": 1624
+      },
+      "jpeg_sha256": "c4717f38ce6e1ec2a01d3824bcdff9c3872ba663e8f2fa878247a70ac9bde087",
+      "reduction_percent": 3.3419
+    },
+    "3160": {
+      "film": 1,
+      "reference": "camera",
+      "s26": {
+        "instructions": 4562179873,
+        "color_slots": 1815605719,
+        "noncolor_slots": 2746574154,
+        "functions": {
+          "idct": 620445237,
+          "fdct": 737871120,
+          "convert": 544954008,
+          "entropy": 722975548
+        },
+        "arena": 236088,
+        "color": 1047568,
+        "stack": 1624
+      },
+      "s27": {
+        "instructions": 4408110193,
+        "color_slots": 1813889334,
+        "noncolor_slots": 2594220859,
+        "functions": {
+          "idct": 574346653,
+          "fdct": 674037378,
+          "convert": 524794896,
+          "entropy": 696650101
+        },
+        "arena": 236088,
+        "color": 1047568,
+        "stack": 1624
+      },
+      "jpeg_sha256": "b24c260f28636182bb0d5e31fb59d59d8a4100ae1f961c59baa41328b81db4d1",
+      "reduction_percent": 3.3771
+    },
+    "3161": {
+      "film": 1,
+      "reference": "camera",
+      "s26": {
+        "instructions": 4209947727,
+        "color_slots": 1486717954,
+        "noncolor_slots": 2723229773,
+        "functions": {
+          "idct": 617331328,
+          "fdct": 737511112,
+          "convert": 545222056,
+          "entropy": 702945987
+        },
+        "arena": 228288,
+        "color": 1047568,
+        "stack": 1624
+      },
+      "s27": {
+        "instructions": 4052377961,
+        "color_slots": 1485001569,
+        "noncolor_slots": 2567376392,
+        "functions": {
+          "idct": 568451984,
+          "fdct": 671121266,
+          "convert": 525047544,
+          "entropy": 678468666
+        },
+        "arena": 228288,
+        "color": 1047568,
+        "stack": 1624
+      },
+      "jpeg_sha256": "437769b04c45ba45c5af62ee31807884af367397689c1ca5e477067c8e166b52",
+      "reduction_percent": 3.7428
+    },
+    "3162": {
+      "film": 1,
+      "reference": "camera",
+      "s26": {
+        "instructions": 4718422919,
+        "color_slots": 1705398388,
+        "noncolor_slots": 3013024531,
+        "functions": {
+          "idct": 686953325,
+          "fdct": 740374752,
+          "convert": 544954008,
+          "entropy": 920351210
+        },
+        "arena": 237632,
+        "color": 1047568,
+        "stack": 1624
+      },
+      "s27": {
+        "instructions": 4567276283,
+        "color_slots": 1703682003,
+        "noncolor_slots": 2863594280,
+        "functions": {
+          "idct": 641900973,
+          "fdct": 685450074,
+          "convert": 524794896,
+          "entropy": 886993511
+        },
+        "arena": 237632,
+        "color": 1047568,
+        "stack": 1624
+      },
+      "jpeg_sha256": "9358414717127aaf9c9191f0d449c35284d1eab80cc29209ff0aa61437552e11",
+      "reduction_percent": 3.2033
+    },
+    "3163": {
+      "film": 1,
+      "reference": "S26 offline",
+      "s26": {
+        "instructions": 4665758789,
+        "color_slots": 1863744080,
+        "noncolor_slots": 2802014709,
+        "functions": {
+          "idct": 638230514,
+          "fdct": 739942608,
+          "convert": 545319528,
+          "entropy": 758072320
+        },
+        "arena": 235592,
+        "color": 1047568,
+        "stack": 1624
+      },
+      "s27": {
+        "instructions": 4511850888,
+        "color_slots": 1862027695,
+        "noncolor_slots": 2649823193,
+        "functions": {
+          "idct": 591344106,
+          "fdct": 677472102,
+          "convert": 525139416,
+          "entropy": 731348941
+        },
+        "arena": 235592,
+        "color": 1047568,
+        "stack": 1624
+      },
+      "jpeg_sha256": "fd79ba7058f7dfbf9573eeaeafce4e09b0f9f25f54f6e6cf5cf5a4bbe6ebefc3",
+      "reduction_percent": 3.2987
+    },
+    "3164": {
+      "film": 1,
+      "reference": "S26 offline",
+      "s26": {
+        "instructions": 4727189437,
+        "color_slots": 2083178191,
+        "noncolor_slots": 2644011246,
+        "functions": {
+          "idct": 568583659,
+          "fdct": 731786208,
+          "convert": 544954008,
+          "entropy": 678351900
+        },
+        "arena": 236440,
+        "color": 1047568,
+        "stack": 1624
+      },
+      "s27": {
+        "instructions": 4580567998,
+        "color_slots": 2081461806,
+        "noncolor_slots": 2499106192,
+        "functions": {
+          "idct": 526115003,
+          "fdct": 669762042,
+          "convert": 524794896,
+          "entropy": 654035190
+        },
+        "arena": 236440,
+        "color": 1047568,
+        "stack": 1624
+      },
+      "jpeg_sha256": "99ea04b4486b197d466c06effa3c6f7a4b860abf24968f31413a74a723a77ca7",
+      "reduction_percent": 3.1017
+    },
+    "3165": {
+      "film": 1,
+      "reference": "S26 offline",
+      "s26": {
+        "instructions": 4200202177,
+        "color_slots": 1545700433,
+        "noncolor_slots": 2654501744,
+        "functions": {
+          "idct": 581880121,
+          "fdct": 735955936,
+          "convert": 545295160,
+          "entropy": 671034105
+        },
+        "arena": 232024,
+        "color": 1047568,
+        "stack": 1624
+      },
+      "s27": {
+        "instructions": 4045292290,
+        "color_slots": 1543984048,
+        "noncolor_slots": 2501308242,
+        "functions": {
+          "idct": 535755777,
+          "fdct": 667869350,
+          "convert": 525116448,
+          "entropy": 648161820
+        },
+        "arena": 232024,
+        "color": 1047568,
+        "stack": 1624
+      },
+      "jpeg_sha256": "d3182f7ef31c40d268a5826fce6dd249e91847ddddcda10b9f67ad2fde629811",
+      "reduction_percent": 3.6882
+    }
+  }
+}

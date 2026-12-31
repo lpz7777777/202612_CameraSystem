@@ -1,0 +1,71 @@
+{
+  "exports": {
+    "exports": [
+      "edmac_memcpy_res_lock",
+      "edmac_memcpy_res_unlock",
+      "edmac_memcpy_start",
+      "edmac_memcpy_finish",
+      "edmac_get_state",
+      "edmac_get_connection",
+      "edmac_get_pointer"
+    ],
+    "module_bytes": 324792,
+    "jpeg_named_exports": []
+  },
+  "all": {
+    "n": 15,
+    "mean_active_ms": 64898.6,
+    "mean_jpeg_fio_ms": 1501.987,
+    "mean_jpeg_read_bytes": 6270122.067,
+    "mean_jpeg_write_bytes": 7353384.6,
+    "mean_cr2_shifted_bytes": 28778592.067,
+    "mean_cr2_ms": 12782.8,
+    "mean_cr2_non_fio_residual_ms": 2019.555,
+    "nominal_jpeg_file_calls": {
+      "32": 9623,
+      "56": 5511,
+      "64": 4822
+    },
+    "whole_output_blocks_per_photo": 897.133,
+    "possible_output_copy_ms_if_zero_cost": {
+      "10": 701.273,
+      "25": 280.509,
+      "50": 140.255,
+      "100": 70.127
+    },
+    "overhead_ms_for_whole_output_blocks": {
+      "10": 8.971,
+      "50": 44.857,
+      "100": 89.713,
+      "250": 224.283
+    }
+  },
+  "single_pass": {
+    "n": 14,
+    "mean_active_ms": 65409.857,
+    "mean_jpeg_fio_ms": 1526.268,
+    "mean_jpeg_read_bytes": 6342716.143,
+    "mean_jpeg_write_bytes": 7369341,
+    "mean_cr2_shifted_bytes": 28929680.286,
+    "mean_cr2_ms": 13087.714,
+    "mean_cr2_non_fio_residual_ms": 2042.127,
+    "nominal_jpeg_file_calls": {
+      "32": 9026,
+      "56": 5169,
+      "64": 4523
+    },
+    "whole_output_blocks_per_photo": 899.071,
+    "possible_output_copy_ms_if_zero_cost": {
+      "10": 702.795,
+      "25": 281.118,
+      "50": 140.559,
+      "100": 70.28
+    },
+    "overhead_ms_for_whole_output_blocks": {
+      "10": 8.991,
+      "50": 44.954,
+      "100": 89.907,
+      "250": 224.768
+    }
+  }
+}

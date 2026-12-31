@@ -1,0 +1,2115 @@
+{
+  "rom": "700D.115",
+  "hardware_pixels_verified": false,
+  "camera_enabled": false,
+  "method": "ARM control path only, mock RTOS, JP and EDMAC events",
+  "resource_manager": {
+    "resources": [
+      "0x60002",
+      "0x60012",
+      "0x60006",
+      "0x60009",
+      "0x6000b",
+      "0x6000d",
+      "0x6000e",
+      "0x60001",
+      "0x90000",
+      "0xa0000",
+      "0x130000",
+      "0x130001",
+      "0x130002",
+      "0x130006",
+      "0x130007",
+      "0x130008",
+      "0x13000c",
+      "0x130010",
+      "0x130011",
+      "0x130012",
+      "0x130013",
+      "0x130014",
+      "0x130015",
+      "0x130017",
+      "0x130018",
+      "0x130019",
+      "0x13001a",
+      "0x13001b",
+      "0x13001c",
+      "0x30005",
+      "0x20003",
+      "0x10007",
+      "0x9"
+    ],
+    "conflicts_tested": 66,
+    "try_busy": 13,
+    "immediate_grant": 0,
+    "deferred_enqueue": 0,
+    "busy_release": 1,
+    "contention_callbacks": 2,
+    "cleared_edmac": [
+      25,
+      18
+    ],
+    "constructor_allocations": 35
+  },
+  "cases": 51,
+  "vector": {
+    "source_sha256": "fdb162daa580855e1b67deff08515f18000f2a744e4fabf8ff5e465a4430f726",
+    "ijg_pixels_sha256": "2c71a8473706c624eea5cbc2f57500821c8319bebb2310ac7076eeac48c8c48f",
+    "jpeg_sha256": "6f9e63e67431895ad6a87eb92a2b536a4db648ef4395281c6d14d728b1165a6f",
+    "jpeg_bytes": 15073,
+    "logical_size": [
+      160,
+      120
+    ],
+    "read_spans": 512,
+    "write_spans": 120,
+    "output_untouched": true,
+    "packet_r25_w18": [
+      [
+        "0x0",
+        "0x1ff0020",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      [
+        "0xe0000",
+        "0x70140",
+        "0x70140",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    ],
+    "idle_flags": [
+      "0x50000",
+      "0x0"
+    ]
+  },
+  "imageplay": {
+    "normal": {
+      "code": 0,
+      "stage": null,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ],
+        [
+          3,
+          30000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ],
+        [
+          18,
+          0,
+          83886080,
+          27648
+        ]
+      ],
+      "armed": 0
+    },
+    "busy": {
+      "code": null,
+      "stage": null,
+      "resources": 1,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": true,
+      "starts": [],
+      "armed": 0
+    },
+    "busy_release": {
+      "code": 0,
+      "stage": null,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ],
+        [
+          3,
+          30000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ],
+        [
+          18,
+          0,
+          83886080,
+          27648
+        ]
+      ],
+      "armed": 0
+    },
+    "busy_abort": {
+      "code": null,
+      "stage": null,
+      "resources": 1,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": true,
+      "starts": [],
+      "armed": 0
+    },
+    "busy_abort_release": {
+      "code": null,
+      "stage": null,
+      "resources": 2,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ]
+      ],
+      "drained": [],
+      "assert_line": 29,
+      "divide_by_zero": [
+        "0xff400f10",
+        0,
+        [
+          0,
+          0
+        ]
+      ],
+      "blocked": false,
+      "starts": [],
+      "armed": 0
+    },
+    "jp_complete": {
+      "code": 0,
+      "stage": null,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ],
+        [
+          3,
+          30000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ],
+        [
+          18,
+          0,
+          83886080,
+          27648
+        ]
+      ],
+      "armed": 0
+    },
+    "jp_only": {
+      "code": 9,
+      "stage": null,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4008bc",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ],
+        [
+          3,
+          30000
+        ]
+      ],
+      "drained": [
+        18
+      ],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ],
+        [
+          18,
+          0,
+          83886080,
+          27648
+        ]
+      ],
+      "armed": 0
+    },
+    "jp_only_lost_drain": {
+      "code": null,
+      "stage": null,
+      "resources": 2,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4008bc",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ],
+        [
+          3,
+          30000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": true,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ],
+        [
+          18,
+          0,
+          83886080,
+          27648
+        ]
+      ],
+      "armed": 6
+    },
+    "w_only": {
+      "code": 9,
+      "stage": null,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ],
+        [
+          3,
+          30000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ],
+        [
+          18,
+          0,
+          83886080,
+          27648
+        ]
+      ],
+      "armed": 0
+    },
+    "jp_abort": {
+      "code": 9,
+      "stage": null,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ],
+        [
+          3,
+          30000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ],
+        [
+          18,
+          0,
+          83886080,
+          27648
+        ]
+      ],
+      "armed": 0
+    },
+    "jp_pop": {
+      "code": 0,
+      "stage": null,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ],
+        [
+          3,
+          30000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ],
+        [
+          18,
+          0,
+          83886080,
+          27648
+        ]
+      ],
+      "armed": 0
+    },
+    "abort_jp": {
+      "code": 0,
+      "stage": null,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ],
+        [
+          3,
+          30000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ],
+        [
+          18,
+          0,
+          83886080,
+          27648
+        ]
+      ],
+      "armed": 0
+    },
+    "timeout": {
+      "code": 9,
+      "stage": null,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4008bc",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ],
+        [
+          3,
+          30000
+        ]
+      ],
+      "drained": [
+        18
+      ],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ],
+        [
+          18,
+          0,
+          83886080,
+          27648
+        ]
+      ],
+      "armed": 0
+    },
+    "timeout_lost_drain": {
+      "code": null,
+      "stage": null,
+      "resources": 2,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4008bc",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ],
+        [
+          3,
+          30000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": true,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ],
+        [
+          18,
+          0,
+          83886080,
+          27648
+        ]
+      ],
+      "armed": 6
+    },
+    "header_timeout": {
+      "code": 9,
+      "stage": null,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4007f8",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ]
+      ],
+      "drained": [
+        25
+      ],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ]
+      ],
+      "armed": 0
+    },
+    "header_timeout_lost_drain": {
+      "code": null,
+      "stage": null,
+      "resources": 2,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4007f8",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": true,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ]
+      ],
+      "armed": 3
+    },
+    "header_error": {
+      "code": 3,
+      "stage": null,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ]
+      ],
+      "armed": 0
+    },
+    "jp_error": {
+      "code": 11,
+      "stage": null,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4008bc",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ],
+        [
+          3,
+          30000
+        ]
+      ],
+      "drained": [
+        18
+      ],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ],
+        [
+          18,
+          0,
+          83886080,
+          27648
+        ]
+      ],
+      "armed": 0
+    },
+    "jp_error_lost_drain": {
+      "code": null,
+      "stage": null,
+      "resources": 2,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4008bc",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ],
+        [
+          3,
+          30000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": true,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ],
+        [
+          18,
+          0,
+          83886080,
+          27648
+        ]
+      ],
+      "armed": 6
+    },
+    "read_pending": {
+      "code": 0,
+      "stage": null,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4007f8",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ],
+        [
+          3,
+          30000
+        ]
+      ],
+      "drained": [
+        25
+      ],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ],
+        [
+          18,
+          0,
+          83886080,
+          27648
+        ]
+      ],
+      "armed": 0
+    },
+    "read_pending_lost_drain": {
+      "code": null,
+      "stage": null,
+      "resources": 2,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4007f8",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ],
+        [
+          3,
+          30000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": true,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ],
+        [
+          18,
+          0,
+          83886080,
+          27648
+        ]
+      ],
+      "armed": 6
+    },
+    "cancel_header": {
+      "code": null,
+      "stage": null,
+      "resources": 2,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ]
+      ],
+      "drained": [],
+      "assert_line": 29,
+      "divide_by_zero": [
+        "0xff400f10",
+        0,
+        [
+          0,
+          0
+        ]
+      ],
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ]
+      ],
+      "armed": 3
+    },
+    "cancel_pixels": {
+      "code": 0,
+      "stage": null,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4008bc",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ],
+        [
+          3,
+          30000
+        ]
+      ],
+      "drained": [
+        18
+      ],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ],
+        [
+          18,
+          0,
+          83886080,
+          27648
+        ]
+      ],
+      "armed": 0
+    },
+    "cancel_pixels_lost_drain": {
+      "code": null,
+      "stage": null,
+      "resources": 2,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4008bc",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          2,
+          30000
+        ],
+        [
+          3,
+          30000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": true,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          12288
+        ],
+        [
+          18,
+          0,
+          83886080,
+          27648
+        ]
+      ],
+      "armed": 6
+    }
+  },
+  "thumbnail": {
+    "normal": {
+      "code": 0,
+      "stage": 0,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ],
+        [
+          "0xff3fa15c",
+          1000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ],
+        [
+          18,
+          0,
+          83886080,
+          38400
+        ]
+      ],
+      "armed": 0
+    },
+    "cancel_stale": {
+      "code": 0,
+      "stage": 0,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4007f8",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ],
+        [
+          "0xff3fa15c",
+          1000
+        ]
+      ],
+      "drained": [
+        25
+      ],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ]
+      ],
+      "armed": 0
+    },
+    "cancel_stale_lost_drain": {
+      "code": null,
+      "stage": 0,
+      "resources": 2,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4007f8",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ],
+        [
+          "0xff3fa15c",
+          1000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": true,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ]
+      ],
+      "armed": 3
+    },
+    "busy_abort_release": {
+      "code": 17,
+      "stage": 17,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [],
+      "armed": 0
+    },
+    "busy_abort": {
+      "code": null,
+      "stage": null,
+      "resources": 1,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": true,
+      "starts": [],
+      "armed": 0
+    },
+    "busy": {
+      "code": null,
+      "stage": null,
+      "resources": 1,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": true,
+      "starts": [],
+      "armed": 0
+    },
+    "busy_release": {
+      "code": 0,
+      "stage": 0,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ],
+        [
+          "0xff3fa15c",
+          1000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ],
+        [
+          18,
+          0,
+          83886080,
+          38400
+        ]
+      ],
+      "armed": 0
+    },
+    "header_timeout": {
+      "code": 17,
+      "stage": 17,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4007f8",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ]
+      ],
+      "drained": [
+        25
+      ],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ]
+      ],
+      "armed": 0
+    },
+    "header_timeout_lost_drain": {
+      "code": null,
+      "stage": null,
+      "resources": 2,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4007f8",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": true,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ]
+      ],
+      "armed": 3
+    },
+    "header_error": {
+      "code": 17,
+      "stage": 17,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ]
+      ],
+      "armed": 0
+    },
+    "wrong_width": {
+      "code": 17,
+      "stage": 17,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ]
+      ],
+      "armed": 0
+    },
+    "wrong_height": {
+      "code": 17,
+      "stage": 17,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ]
+      ],
+      "armed": 0
+    },
+    "jp_complete": {
+      "code": 0,
+      "stage": 0,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ],
+        [
+          "0xff3fa15c",
+          1000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ],
+        [
+          18,
+          0,
+          83886080,
+          38400
+        ]
+      ],
+      "armed": 0
+    },
+    "jp_only": {
+      "code": 17,
+      "stage": 0,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4008bc",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ],
+        [
+          "0xff3fa15c",
+          1000
+        ]
+      ],
+      "drained": [
+        18
+      ],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ],
+        [
+          18,
+          0,
+          83886080,
+          38400
+        ]
+      ],
+      "armed": 0
+    },
+    "jp_only_lost_drain": {
+      "code": null,
+      "stage": 0,
+      "resources": 2,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4008bc",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ],
+        [
+          "0xff3fa15c",
+          1000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": true,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ],
+        [
+          18,
+          0,
+          83886080,
+          38400
+        ]
+      ],
+      "armed": 6
+    },
+    "w_only": {
+      "code": 17,
+      "stage": 0,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ],
+        [
+          "0xff3fa15c",
+          1000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ],
+        [
+          18,
+          0,
+          83886080,
+          38400
+        ]
+      ],
+      "armed": 0
+    },
+    "jp_abort": {
+      "code": 17,
+      "stage": 0,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ],
+        [
+          "0xff3fa15c",
+          1000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ],
+        [
+          18,
+          0,
+          83886080,
+          38400
+        ]
+      ],
+      "armed": 0
+    },
+    "jp_pop": {
+      "code": 0,
+      "stage": 0,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ],
+        [
+          "0xff3fa15c",
+          1000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ],
+        [
+          18,
+          0,
+          83886080,
+          38400
+        ]
+      ],
+      "armed": 0
+    },
+    "abort_jp": {
+      "code": 0,
+      "stage": 0,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ],
+        [
+          "0xff3fa15c",
+          1000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ],
+        [
+          18,
+          0,
+          83886080,
+          38400
+        ]
+      ],
+      "armed": 0
+    },
+    "timeout": {
+      "code": 17,
+      "stage": 0,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4008bc",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ],
+        [
+          "0xff3fa15c",
+          1000
+        ]
+      ],
+      "drained": [
+        18
+      ],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ],
+        [
+          18,
+          0,
+          83886080,
+          38400
+        ]
+      ],
+      "armed": 0
+    },
+    "timeout_lost_drain": {
+      "code": null,
+      "stage": 0,
+      "resources": 2,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4008bc",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ],
+        [
+          "0xff3fa15c",
+          1000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": true,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ],
+        [
+          18,
+          0,
+          83886080,
+          38400
+        ]
+      ],
+      "armed": 6
+    },
+    "jp_error": {
+      "code": 17,
+      "stage": 0,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4008bc",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ],
+        [
+          "0xff3fa15c",
+          1000
+        ]
+      ],
+      "drained": [
+        18
+      ],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ],
+        [
+          18,
+          0,
+          83886080,
+          38400
+        ]
+      ],
+      "armed": 0
+    },
+    "jp_error_lost_drain": {
+      "code": null,
+      "stage": 0,
+      "resources": 2,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4008bc",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ],
+        [
+          "0xff3fa15c",
+          1000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": true,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ],
+        [
+          18,
+          0,
+          83886080,
+          38400
+        ]
+      ],
+      "armed": 6
+    },
+    "cancel_header": {
+      "code": 17,
+      "stage": 17,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4007f8",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ]
+      ],
+      "drained": [
+        25
+      ],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ]
+      ],
+      "armed": 0
+    },
+    "cancel_header_lost_drain": {
+      "code": null,
+      "stage": null,
+      "resources": 2,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4007f8",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": true,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ]
+      ],
+      "armed": 3
+    },
+    "cancel_pixels": {
+      "code": 0,
+      "stage": 0,
+      "resources": 3,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4008bc",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ],
+        [
+          "0xff3fa15c",
+          1000
+        ]
+      ],
+      "drained": [
+        18
+      ],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": false,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ],
+        [
+          18,
+          0,
+          83886080,
+          38400
+        ]
+      ],
+      "armed": 0
+    },
+    "cancel_pixels_lost_drain": {
+      "code": null,
+      "stage": 0,
+      "resources": 2,
+      "waits": [
+        [
+          "0xff400430",
+          0,
+          1
+        ],
+        [
+          "0xff4008bc",
+          0,
+          0
+        ]
+      ],
+      "deadlines": [
+        [
+          "0xff3f9848",
+          1000
+        ],
+        [
+          "0xff3fa15c",
+          1000
+        ]
+      ],
+      "drained": [],
+      "assert_line": null,
+      "divide_by_zero": null,
+      "blocked": true,
+      "starts": [
+        [
+          25,
+          327680,
+          16777216,
+          16384
+        ],
+        [
+          18,
+          0,
+          83886080,
+          38400
+        ]
+      ],
+      "armed": 6
+    }
+  }
+}

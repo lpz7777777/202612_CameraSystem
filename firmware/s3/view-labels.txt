@@ -1,0 +1,26 @@
+Film view|胶片视图
+LV film dial|取景拨轮选片
+Rolls|胶卷
+List|列表
+Use Q on Film to switch views in Studio.|现代菜单下，在胶片页按 Q 切换视图。
+Photo LV at 1x. Hold SET and turn the dial.|拍照取景 1 倍时，按住 SET 转动拨轮。
+Ten films. Press Q to switch between rolls and list.|十款胶片，按 Q 切换胶卷和列表。
+Daylight negative|黄金负片
+Portrait negative|人像负片
+Vivid negative|鲜彩负片
+Everyday negative|日常负片
+Daylight slide|日光反转片
+Soft negative|清新负片
+Color negative|彩色负片
+Landscape slide|风光反转片
+Tungsten negative|灯光负片
+B&W negative|黑白负片
+WB shift|白平衡偏移
+SET  Apply|SET  应用
+SET  Restore|SET  恢复
+Q  List|Q  列表
+Q  Rolls|Q  胶卷
+Dial: film    SET: keep    MENU: undo|拨轮选片    SET 保留    MENU 取消
+Film|胶片
+Film recipes|胶片模拟
+SET opens. In photo LV hold SET and turn dial.|SET 打开。实时取景中按住 SET 转动拨轮选片。

@@ -1,0 +1,10 @@
+S29 JPEG trace|S29 硬件记录
+Playback trace|原厂回放
+Resize trace|调整尺寸
+Creative trace|创意滤镜
+Idle control|待机对照
+Read-only EDMAC study. Empty the film queue first.|仅记录通道活动，请先清空显影队列。
+Open PLAY and step through photos. Return within 30s.|按 PLAY 查看和切换照片，退出回放后按垃圾桶保存记录。
+Canon resize. Use a disposable test image.|在原厂菜单调整尺寸。仅用测试照片，会生成新文件。
+Canon filter. Use a disposable test image.|在原厂菜单使用创意滤镜。仅用测试照片，会生成新文件。
+Leave the camera idle, then return to Studio.|保持待机约 10 秒，再按垃圾桶保存记录。

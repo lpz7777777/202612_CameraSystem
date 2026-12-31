@@ -1,0 +1,110 @@
+{
+  "simulation": true,
+  "physical_custom_transfer": false,
+  "controls": {
+    "Y": "synthetic YUV ready",
+    "T": "synthetic top JPEG done",
+    "added_starts_after_each": {
+      "YT": [
+        0,
+        1
+      ],
+      "TY": [
+        0,
+        1
+      ],
+      "YY": [
+        0,
+        0
+      ],
+      "TT": [
+        0,
+        0
+      ]
+    },
+    "restarted_channel": 28,
+    "rear_relative_bytes": 17915904,
+    "jpeg_width": 5184,
+    "jpeg_height": 3456,
+    "caller_image_base_mocked": true,
+    "original_output_and_aux_restarted": false,
+    "port_geometry_rewritten": false
+  },
+  "reference_3200": {
+    "jpeg_without_app": 6880417,
+    "embedded": 2144196,
+    "distinct_quantization": true,
+    "equal_dimensions": true
+  },
+  "samples": [
+    {
+      "frame": 3222,
+      "source": "20261222-234034-177921",
+      "unstable": 2,
+      "dropped": 0,
+      "raw_word_repeats": 64,
+      "first_ticks": [
+        2329,
+        2465
+      ],
+      "active_samples": [
+        109,
+        109
+      ],
+      "first_W22": [
+        17285120
+      ],
+      "second_W22": [
+        917504,
+        573440,
+        4194304
+      ],
+      "next_R25": [
+        917504,
+        573440,
+        524288
+      ],
+      "full_JPG_in": 6667841,
+      "DCF_ticks": [
+        2443,
+        2596
+      ],
+      "D5_bytes_per_beat_R28_W20": 2,
+      "prefix_matches": 2,
+      "w22_and_r25_physical_identity_proven": false
+    },
+    {
+      "frame": 3224,
+      "source": "20261222-234300-124545",
+      "unstable": 1,
+      "dropped": 0,
+      "raw_word_repeats": 64,
+      "first_ticks": [
+        2372,
+        2507
+      ],
+      "active_samples": [
+        109,
+        110
+      ],
+      "first_W22": [
+        25968640
+      ],
+      "second_W22": [
+        2703360
+      ],
+      "next_R25": [
+        2015232
+      ],
+      "full_JPG_in": 6684678,
+      "DCF_ticks": [
+        2485,
+        2640
+      ],
+      "D5_bytes_per_beat_R28_W20": 2,
+      "prefix_matches": 0,
+      "w22_and_r25_physical_identity_proven": false
+    }
+  ],
+  "interpretation": "Two main passes are favored. Each starts with the same upper pixels. A lower handoff inside each pass is modeled, not observed. W22 and R25 values are buffer capacities, not JPEG lengths."
+}

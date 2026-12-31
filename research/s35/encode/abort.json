@@ -1,0 +1,363 @@
+{
+  "offline": true,
+  "timer_and_status_injected": true,
+  "device_enabled": false,
+  "withdraw": {
+    "no_reply": {
+      "held": true,
+      "result": null,
+      "length": null,
+      "control_accepted": false,
+      "observed": [],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true,
+      "abort": [
+        "abort28",
+        "abort22"
+      ],
+      "observations": 4
+    },
+    "on_time": {
+      "held": false,
+      "result": 9,
+      "length": 4008636142,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          1
+        ],
+        [
+          22,
+          1
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true,
+      "abort": [
+        "abort28",
+        "abort22"
+      ],
+      "observations": 2
+    },
+    "reverse": {
+      "held": false,
+      "result": 9,
+      "length": 4008636142,
+      "control_accepted": false,
+      "observed": [
+        [
+          22,
+          1
+        ],
+        [
+          28,
+          1
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true,
+      "abort": [
+        "abort28",
+        "abort22"
+      ],
+      "observations": 2
+    },
+    "boundary": {
+      "held": false,
+      "result": 9,
+      "length": 4008636142,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          1
+        ],
+        [
+          22,
+          1
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true,
+      "abort": [
+        "abort28",
+        "abort22"
+      ],
+      "observations": 4
+    },
+    "after_boundary": {
+      "held": true,
+      "result": null,
+      "length": null,
+      "control_accepted": false,
+      "observed": [],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true,
+      "abort": [
+        "abort28",
+        "abort22"
+      ],
+      "observations": 4
+    },
+    "lost_read": {
+      "held": true,
+      "result": null,
+      "length": null,
+      "control_accepted": false,
+      "observed": [
+        [
+          22,
+          1
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true,
+      "abort": [
+        "abort28",
+        "abort22"
+      ],
+      "observations": 4
+    },
+    "lost_write": {
+      "held": true,
+      "result": null,
+      "length": null,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          1
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true,
+      "abort": [
+        "abort28",
+        "abort22"
+      ],
+      "observations": 4
+    },
+    "active": {
+      "held": true,
+      "result": null,
+      "length": null,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          1
+        ],
+        [
+          22,
+          1
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true,
+      "abort": [
+        "abort28",
+        "abort22"
+      ],
+      "observations": 4
+    },
+    "single_status": {
+      "held": true,
+      "result": null,
+      "length": null,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          1
+        ],
+        [
+          22,
+          1
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true,
+      "abort": [
+        "abort28",
+        "abort22"
+      ],
+      "observations": 4
+    },
+    "clear_retry": {
+      "held": false,
+      "result": 9,
+      "length": 4008636142,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          1
+        ],
+        [
+          22,
+          1
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true,
+      "abort": [
+        "abort28",
+        "abort22"
+      ],
+      "observations": 4
+    },
+    "read_done": {
+      "held": false,
+      "result": 9,
+      "length": 4008636142,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          22,
+          1
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true,
+      "abort": [
+        "abort22"
+      ],
+      "observations": 3
+    },
+    "write_done": {
+      "held": false,
+      "result": 9,
+      "length": 4008636142,
+      "control_accepted": false,
+      "observed": [
+        [
+          22,
+          0
+        ],
+        [
+          28,
+          1
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true,
+      "abort": [
+        "abort28"
+      ],
+      "observations": 3
+    },
+    "jp_done": {
+      "held": false,
+      "result": 9,
+      "length": 4008636142,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          1
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true,
+      "abort": [
+        "abort22"
+      ],
+      "observations": 3
+    },
+    "both_done": {
+      "held": false,
+      "result": 9,
+      "length": 4008636142,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          0
+        ],
+        [
+          22,
+          0
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true,
+      "abort": [],
+      "observations": 3
+    },
+    "core_active": {
+      "held": true,
+      "result": null,
+      "length": null,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          1
+        ],
+        [
+          22,
+          1
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true,
+      "abort": [
+        "abort28",
+        "abort22"
+      ],
+      "observations": 4
+    },
+    "cache_unknown": {
+      "held": true,
+      "result": null,
+      "length": null,
+      "control_accepted": false,
+      "observed": [
+        [
+          28,
+          1
+        ],
+        [
+          22,
+          1
+        ]
+      ],
+      "old_rejected": 0,
+      "cancelled": true,
+      "timeout": true,
+      "abort": [
+        "abort28",
+        "abort22"
+      ],
+      "observations": 4
+    }
+  }
+}

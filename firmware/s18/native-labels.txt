@@ -1,0 +1,3 @@
+JPEG saved. PLAY may show RAW|进阶图已存，回放可能显示 RAW 预览
+Read/write KiB / publish|读写 KiB 与换档耗时
+Shot / job / queue|拍摄、显影唤醒和排队

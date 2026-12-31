@@ -1,0 +1,134 @@
+{
+  "photo": 3216,
+  "synthetic_chain": [
+    [
+      "0x50000",
+      2031616
+    ],
+    [
+      "0x50002",
+      2031616
+    ],
+    [
+      "0x50002",
+      2031616
+    ],
+    [
+      "0x50002",
+      2031616
+    ]
+  ],
+  "observed_continuation_flags": false,
+  "sample": "20261222-222508-546411",
+  "observed_ticks": [
+    3554,
+    3680
+  ],
+  "samples": 127,
+  "read_packet": [
+    "0x0",
+    "0xfff01f0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0"
+  ],
+  "write_packet": [
+    "0x1af0020",
+    "0x20030",
+    "0x20078",
+    "0xf00",
+    "0xffffe1a0",
+    "0xeb8",
+    "0xffffe1a0",
+    "0x0"
+  ],
+  "replay_writes": [
+    [
+      "0xc0f05038",
+      7
+    ],
+    [
+      "0xc0f05204",
+      6
+    ],
+    [
+      "0xc0f05034",
+      7
+    ],
+    [
+      "0xc0f05204",
+      3
+    ]
+  ],
+  "mirror_before": [
+    10,
+    7,
+    7,
+    6
+  ],
+  "mirror_after": [
+    10,
+    7,
+    7,
+    3
+  ],
+  "input_shape": [
+    5184,
+    3456
+  ],
+  "subsampling": "4:2:2",
+  "scale": [
+    3,
+    8
+  ],
+  "pitch": 1944,
+  "output_shape": [
+    1944,
+    1296
+  ],
+  "output_bytes": 5038848,
+  "read_bytes": 2031616,
+  "output_spans": 42768,
+  "read_spans": 4096,
+  "later_read_bytes": 5038848,
+  "input_hypotheses": [
+    {
+      "logical": 2031616,
+      "first": null,
+      "read_match": true,
+      "read_bytes": 2031616,
+      "remaining": 0,
+      "write_match": true
+    },
+    {
+      "logical": 6636418,
+      "first": null,
+      "read_match": false,
+      "read_bytes": 6639616,
+      "remaining": 0,
+      "write_match": true
+    },
+    {
+      "logical": 6636418,
+      "first": 2031616,
+      "read_match": true,
+      "read_bytes": 2031616,
+      "remaining": 4604802,
+      "write_match": true
+    },
+    {
+      "logical": 6699662,
+      "first": 2031616,
+      "read_match": true,
+      "read_bytes": 2031616,
+      "remaining": 4668046,
+      "write_match": true
+    }
+  ],
+  "input_identified": false,
+  "route_unique": false,
+  "hardware_pixels_verified": false
+}

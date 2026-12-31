@@ -1,0 +1,922 @@
+{
+  "rom": "EOS 700D.115 local hash-checked ROM1",
+  "physical_device_accessed": false,
+  "hardware_pixels_verified": false,
+  "hardware_idle_verified": false,
+  "software_peripheral": "Independent baseline 4:2:2 decoder + floating point IDCT",
+  "reference": "IJG 10 JDCT_ISLOW, planar",
+  "vector": {
+    "jpeg_bytes": 15073,
+    "jpeg_sha256": "6f9e63e67431895ad6a87eb92a2b536a4db648ef4395281c6d14d728b1165a6f",
+    "planar_sha256": "2c71a8473706c624eea5cbc2f57500821c8319bebb2310ac7076eeac48c8c48f"
+  },
+  "stock_vs_independent": {
+    "bus_writes": 137,
+    "direct_accesses": 64,
+    "descriptor_sets": 7,
+    "routes": [
+      [
+        25,
+        5
+      ],
+      [
+        18,
+        3
+      ]
+    ],
+    "starts": [
+      [
+        25,
+        327680,
+        16777216,
+        16384
+      ],
+      [
+        18,
+        0,
+        83886080,
+        38400
+      ]
+    ],
+    "trace_hash": "9728fa837c3d0d143e5441557cdfd7deb79c232531c61fdb2a4832b6991f1e1d",
+    "callbacks": [
+      [
+        25,
+        "0xff5f3360"
+      ],
+      [
+        0,
+        "0xff400ac8"
+      ]
+    ],
+    "jpeg_callbacks": [
+      "0xff400280",
+      "0xff40013c",
+      "0xff4000f8"
+    ],
+    "interrupt_handlers": {
+      "100": "0xff2c3008",
+      "146": "0x11144",
+      "138": "0x10f90"
+    },
+    "enabled_bytes": {
+      "100": "0x4b6a4",
+      "146": "0x4b6d2",
+      "138": "0x4b6ca"
+    },
+    "shadow_slots": {
+      "25": "0x61754",
+      "18": "0x61674"
+    }
+  },
+  "reuse": {
+    "sequence": [
+      [
+        "normal",
+        "accepted"
+      ],
+      [
+        "abort_race",
+        "discarded"
+      ],
+      [
+        "normal",
+        "accepted"
+      ],
+      [
+        "partial_done",
+        "discarded"
+      ],
+      [
+        "normal",
+        "accepted"
+      ]
+    ],
+    "static_allocation_and_semaphore_balance": true,
+    "note": "Mock RTOS, one guest, no physical heap or cache conclusions."
+  },
+  "reset_status_sweep": {
+    "jp_control": "0x01010000",
+    "cases": 512,
+    "returned_29": 511,
+    "only_success_at": "0x1ff"
+  },
+  "counts": {
+    "accepted": 4,
+    "discarded": 8,
+    "quarantine": 14,
+    "refused": 5
+  },
+  "experiments": {
+    "normal": {
+      "result": "accepted",
+      "reason": null,
+      "disable_calls": [
+        146,
+        138,
+        100
+      ],
+      "status": 0,
+      "polls": 1,
+      "handle": 3,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          18,
+          0,
+          1,
+          1
+        ]
+      ],
+      "pixels": {
+        "digest": "a62777dfa58251e3e3d4bf03dc3d5869ac492e16593e744c938dd54174a487d9",
+        "differences": {
+          "Y": {
+            "maximum": 1,
+            "total": 128,
+            "changed": 128
+          },
+          "Cb": {
+            "maximum": 1,
+            "total": 60,
+            "changed": 60
+          },
+          "Cr": {
+            "maximum": 1,
+            "total": 54,
+            "changed": 54
+          }
+        }
+      }
+    },
+    "race": {
+      "result": "accepted",
+      "reason": null,
+      "disable_calls": [
+        146,
+        138,
+        100
+      ],
+      "status": 0,
+      "polls": 1,
+      "handle": 3,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          18,
+          0,
+          1,
+          1
+        ]
+      ],
+      "pixels": {
+        "digest": "a62777dfa58251e3e3d4bf03dc3d5869ac492e16593e744c938dd54174a487d9",
+        "differences": {
+          "Y": {
+            "maximum": 1,
+            "total": 128,
+            "changed": 128
+          },
+          "Cb": {
+            "maximum": 1,
+            "total": 60,
+            "changed": 60
+          },
+          "Cr": {
+            "maximum": 1,
+            "total": 54,
+            "changed": 54
+          }
+        }
+      }
+    },
+    "jp_first": {
+      "result": "accepted",
+      "reason": null,
+      "disable_calls": [
+        146,
+        138,
+        100
+      ],
+      "status": 0,
+      "polls": 1,
+      "handle": 3,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          18,
+          0,
+          1,
+          1
+        ]
+      ],
+      "pixels": {
+        "digest": "a62777dfa58251e3e3d4bf03dc3d5869ac492e16593e744c938dd54174a487d9",
+        "differences": {
+          "Y": {
+            "maximum": 1,
+            "total": 128,
+            "changed": 128
+          },
+          "Cb": {
+            "maximum": 1,
+            "total": 60,
+            "changed": 60
+          },
+          "Cr": {
+            "maximum": 1,
+            "total": 54,
+            "changed": 54
+          }
+        }
+      }
+    },
+    "slow_reset": {
+      "result": "accepted",
+      "reason": null,
+      "disable_calls": [
+        146,
+        138,
+        100
+      ],
+      "status": 0,
+      "polls": 10,
+      "handle": 3,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          18,
+          0,
+          1,
+          1
+        ]
+      ],
+      "pixels": {
+        "digest": "a62777dfa58251e3e3d4bf03dc3d5869ac492e16593e744c938dd54174a487d9",
+        "differences": {
+          "Y": {
+            "maximum": 1,
+            "total": 128,
+            "changed": 128
+          },
+          "Cb": {
+            "maximum": 1,
+            "total": 60,
+            "changed": 60
+          },
+          "Cr": {
+            "maximum": 1,
+            "total": 54,
+            "changed": 54
+          }
+        }
+      }
+    },
+    "drain": {
+      "result": "discarded",
+      "reason": "deadline",
+      "disable_calls": [
+        146,
+        138,
+        100
+      ],
+      "status": 0,
+      "polls": 1,
+      "handle": 3,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          18,
+          2,
+          4,
+          1
+        ]
+      ],
+      "pixels": null
+    },
+    "abort_race": {
+      "result": "discarded",
+      "reason": "deadline",
+      "disable_calls": [
+        146,
+        138,
+        100
+      ],
+      "status": 0,
+      "polls": 1,
+      "handle": 3,
+      "dma_irq": [
+        [
+          25,
+          1,
+          1,
+          0
+        ],
+        [
+          25,
+          1,
+          0,
+          1
+        ],
+        [
+          18,
+          2,
+          4,
+          1
+        ]
+      ],
+      "pixels": null
+    },
+    "partial_race": {
+      "result": "discarded",
+      "reason": "deadline",
+      "disable_calls": [
+        146,
+        138,
+        100
+      ],
+      "status": 0,
+      "polls": 1,
+      "handle": 3,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          18,
+          2,
+          0,
+          0
+        ],
+        [
+          18,
+          2,
+          4,
+          1
+        ]
+      ],
+      "pixels": null
+    },
+    "partial_done": {
+      "result": "discarded",
+      "reason": "deadline",
+      "disable_calls": [
+        146,
+        138,
+        100
+      ],
+      "status": 0,
+      "polls": 1,
+      "handle": 3,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          18,
+          2,
+          1,
+          1
+        ]
+      ],
+      "pixels": null
+    },
+    "delayed_read": {
+      "result": "discarded",
+      "reason": "missing-read-completion",
+      "disable_calls": [
+        146,
+        138,
+        100
+      ],
+      "status": 0,
+      "polls": 1,
+      "handle": 3,
+      "dma_irq": [
+        [
+          18,
+          0,
+          1,
+          1
+        ],
+        [
+          25,
+          1,
+          0,
+          1
+        ]
+      ],
+      "pixels": null
+    },
+    "spurious": {
+      "result": "discarded",
+      "reason": "write-unconfirmed",
+      "disable_calls": [
+        146,
+        138,
+        100
+      ],
+      "status": 0,
+      "polls": 1,
+      "handle": 3,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          18,
+          0,
+          0,
+          1
+        ]
+      ],
+      "pixels": null
+    },
+    "bad_chroma": {
+      "result": "discarded",
+      "reason": "pixels",
+      "disable_calls": [
+        146,
+        138,
+        100
+      ],
+      "status": 0,
+      "polls": 1,
+      "handle": 3,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          18,
+          0,
+          1,
+          1
+        ]
+      ],
+      "pixels": {
+        "digest": "e098b2912ce07753322933c6bd2a50feba1e172e73b067b3149a9a2c23a29236",
+        "differences": {
+          "Y": {
+            "maximum": 1,
+            "total": 128,
+            "changed": 128
+          },
+          "Cb": {
+            "maximum": 255,
+            "total": 736551,
+            "changed": 5752
+          },
+          "Cr": {
+            "maximum": 255,
+            "total": 736545,
+            "changed": 5750
+          }
+        }
+      }
+    },
+    "short": {
+      "result": "discarded",
+      "reason": "pixels",
+      "disable_calls": [
+        146,
+        138,
+        100
+      ],
+      "status": 0,
+      "polls": 1,
+      "handle": 3,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          18,
+          0,
+          1,
+          1
+        ]
+      ],
+      "pixels": {
+        "digest": "fd9db9d8b9c6b5d1beee4f9b2da021d8738050d84cbe16cc4773c70757e12b89",
+        "differences": {
+          "Y": {
+            "maximum": 204,
+            "total": 16566,
+            "changed": 288
+          },
+          "Cb": {
+            "maximum": 179,
+            "total": 7171,
+            "changed": 139
+          },
+          "Cr": {
+            "maximum": 178,
+            "total": 6879,
+            "changed": 133
+          }
+        }
+      }
+    },
+    "raced_after_grant": {
+      "result": "quarantine",
+      "reason": "post-grant",
+      "disable_calls": [],
+      "status": null,
+      "polls": 0,
+      "handle": 2,
+      "dma_irq": [],
+      "pixels": null
+    },
+    "lost_write": {
+      "result": "quarantine",
+      "reason": "write-ack",
+      "disable_calls": [],
+      "status": 0,
+      "polls": 1,
+      "handle": 2,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ]
+      ],
+      "pixels": null
+    },
+    "lost_read": {
+      "result": "quarantine",
+      "reason": "read-ack",
+      "disable_calls": [],
+      "status": null,
+      "polls": 0,
+      "handle": 2,
+      "dma_irq": [],
+      "pixels": null
+    },
+    "cross_ack": {
+      "result": "quarantine",
+      "reason": "write-ack",
+      "disable_calls": [],
+      "status": 0,
+      "polls": 1,
+      "handle": 2,
+      "dma_irq": [
+        [
+          25,
+          1,
+          0,
+          1
+        ],
+        [
+          25,
+          1,
+          0,
+          1
+        ]
+      ],
+      "pixels": null
+    },
+    "duplicate_read": {
+      "result": "quarantine",
+      "reason": "read-ack",
+      "disable_calls": [],
+      "status": null,
+      "polls": 0,
+      "handle": 2,
+      "dma_irq": [
+        [
+          25,
+          1,
+          0,
+          1
+        ],
+        [
+          25,
+          1,
+          0,
+          1
+        ]
+      ],
+      "pixels": null
+    },
+    "bad_reset": {
+      "result": "quarantine",
+      "reason": "reset",
+      "disable_calls": [],
+      "status": 29,
+      "polls": 1,
+      "handle": 2,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          18,
+          0,
+          1,
+          1
+        ]
+      ],
+      "pixels": null
+    },
+    "no_reset": {
+      "result": "quarantine",
+      "reason": "reset",
+      "disable_calls": [],
+      "status": 29,
+      "polls": 10,
+      "handle": 2,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          18,
+          0,
+          1,
+          1
+        ]
+      ],
+      "pixels": null
+    },
+    "not_ready": {
+      "result": "quarantine",
+      "reason": "reset",
+      "disable_calls": [],
+      "status": 29,
+      "polls": 1,
+      "handle": 2,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          18,
+          0,
+          1,
+          1
+        ]
+      ],
+      "pixels": null
+    },
+    "busy_after_irq": {
+      "result": "quarantine",
+      "reason": "channel-not-idle",
+      "disable_calls": [],
+      "status": 0,
+      "polls": 1,
+      "handle": 2,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          18,
+          0,
+          1,
+          1
+        ]
+      ],
+      "pixels": null
+    },
+    "failed_mask": {
+      "result": "quarantine",
+      "reason": "irq-state",
+      "disable_calls": [
+        146,
+        138,
+        100
+      ],
+      "status": 0,
+      "polls": 1,
+      "handle": 2,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          18,
+          0,
+          1,
+          1
+        ]
+      ],
+      "pixels": null
+    },
+    "stale_vector": {
+      "result": "quarantine",
+      "reason": "irq-state",
+      "disable_calls": [
+        146,
+        138,
+        100
+      ],
+      "status": 0,
+      "polls": 1,
+      "handle": 2,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          18,
+          0,
+          1,
+          1
+        ]
+      ],
+      "pixels": null
+    },
+    "late_notice": {
+      "result": "quarantine",
+      "reason": "late-notice",
+      "disable_calls": [
+        146,
+        138,
+        100
+      ],
+      "status": 0,
+      "polls": 1,
+      "handle": 2,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          18,
+          0,
+          1,
+          1
+        ]
+      ],
+      "pixels": null
+    },
+    "overrun": {
+      "result": "quarantine",
+      "reason": "guard",
+      "disable_calls": [
+        146,
+        138,
+        100
+      ],
+      "status": 0,
+      "polls": 1,
+      "handle": 2,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          18,
+          0,
+          1,
+          1
+        ]
+      ],
+      "pixels": null
+    },
+    "bad_input": {
+      "result": "quarantine",
+      "reason": "source",
+      "disable_calls": [
+        146,
+        138,
+        100
+      ],
+      "status": 0,
+      "polls": 1,
+      "handle": 2,
+      "dma_irq": [
+        [
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          18,
+          0,
+          1,
+          1
+        ]
+      ],
+      "pixels": null
+    },
+    "busy": {
+      "result": "refused",
+      "reason": null,
+      "disable_calls": [],
+      "status": null,
+      "polls": 0,
+      "handle": 0,
+      "dma_irq": [],
+      "pixels": null
+    },
+    "busy_isr": {
+      "result": "refused",
+      "reason": "preflight",
+      "disable_calls": [],
+      "status": null,
+      "polls": 0,
+      "handle": 0,
+      "dma_irq": [],
+      "pixels": null
+    },
+    "busy_slot": {
+      "result": "refused",
+      "reason": "preflight",
+      "disable_calls": [],
+      "status": null,
+      "polls": 0,
+      "handle": 0,
+      "dma_irq": [],
+      "pixels": null
+    },
+    "busy_decoder": {
+      "result": "refused",
+      "reason": "preflight",
+      "disable_calls": [],
+      "status": null,
+      "polls": 0,
+      "handle": 0,
+      "dma_irq": [],
+      "pixels": null
+    },
+    "busy_device": {
+      "result": "refused",
+      "reason": "preflight",
+      "disable_calls": [],
+      "status": null,
+      "polls": 0,
+      "handle": 0,
+      "dma_irq": [],
+      "pixels": null
+    }
+  }
+}

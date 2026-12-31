@@ -1,0 +1,4 @@
+Native only|佳能原生
+On selection|仅选卷
+Continuous LV+|持续增强
+Use LV+ when choosing film. Continuous color may slow Live View.|仅选卷时增强，确认后恢复流畅取景。持续增强可能降低帧率。

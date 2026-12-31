@@ -1,0 +1,144 @@
+--- a/src/studio_tools.inc
++++ b/src/studio_tools.inc
+@@ -10,6 +10,13 @@
+         MENU_SET_WARNING(MENU_WARN_ADVICE, "Set Photo dashboard to Studio.");
+ }
+ 
++/* ML links each entry into its own list. Both rows edit one persistent
++ * setting, with the same choices, warnings and preview renderer. */
++#define ST_THEME_ITEM { .name="Dashboard theme", .priv=&studio_dash_theme, \
++    .max=3, .icon_type=IT_DICE, .update=studio_theme_hint,                 \
++    .choices=(const char *[]){"Classic","Black Iris","Film Lab","Blue Ridge"}, \
++    .help="Press SET, turn the dial, then SET to confirm." }
++
+ static struct menu_entry studio_preferences[] = {
+     { .name="Film view", .priv=&studio_rolls, .max=1, .icon_type=IT_DICE,
+       .choices=(const char *[]){"List","Rolls"}, .help="Use Q on Film to switch views in Studio." },
+@@ -19,19 +26,17 @@
+       .choices=(const char *[]){"Classic","Studio"}, .help="Change the layout without resetting your settings." },
+     { .name="Photo dashboard", .priv=&studio_dashboard, .max=1, .icon_type=IT_DICE,
+       .choices=(const char *[]){"Canon","Studio"}, .help="Choose the still photo standby screen." },
+-    { .name="Dashboard theme", .priv=&studio_dash_theme, .max=3, .icon_type=IT_DICE,
+-      .choices=(const char *[]){"Classic","Black Iris","Film Lab","Blue Ridge"},
+-      .update=studio_theme_hint, .help="Press SET, turn the dial, then SET to confirm." },
++    ST_THEME_ITEM,
+     { .name="Opening page", .priv=&studio_home, .max=1, .icon_type=IT_DICE,
+       .choices=(const char *[]){"Last tab","Quick"}, .help="Choose where the trash button opens Magic Lantern." },
+ };
+ 
+-/* Shortcuts navigate, never run the underlying action or change the current exposure. */
++/* Linked shortcuts only navigate. The theme selector edits in place. */
+ struct studio_link { char *menu; const char *target; };
+ static const struct studio_link studio_links[] = {
+     {"Film", ""}, {"Shoot","Intervalometer"}, {"Shoot","Advanced Bracket"},
+     {"Focus","Focus Stacking"}, {"Overlay","Zebras"}, {"Overlay","Focus Peak"},
+-    {"Tools","Base shutter"}, {"Prefs","Language"}
++    {"Prefs","Language"}
+ };
+ 
+ static MENU_SELECT_FUNC(studio_jump)
+@@ -49,7 +54,7 @@
+     unsigned i = (unsigned)entry->priv - 1;
+     if (i >= COUNT(studio_links)) return;
+     MENU_SET_VALUE("%s", i == 0 ? studio_film_current() :
+-        i == 6 ? "ND / FPS" : i == 7 ? (studio_style ? "Studio" : "Classic") : studio_links[i].menu);
++        i == 6 ? (studio_style ? "Studio" : "Classic") : studio_links[i].menu);
+ }
+ 
+ #define ST_LINK(i, title, hint) { .name=title, .priv=(void*)(i), .help=hint, \
+@@ -61,10 +66,11 @@
+     ST_LINK(4, "Focus Stacking", "Capture a sequence across different focus distances."),
+     ST_LINK(5, "Zebras", "Mark highlights and shadows in LiveView."),
+     ST_LINK(6, "Focus Peak", "Highlight sharp edges when focusing manually."),
+-    ST_LINK(7, "Photo tools", "Calculate long exposures and time-lapse duration."),
+-    ST_LINK(8, "Preferences", "Language, menu design, photo dashboard and opening page."),
++    ST_THEME_ITEM,
++    ST_LINK(7, "Preferences", "Language, menu design, photo dashboard and opening page."),
+ };
+ #undef ST_LINK
++#undef ST_THEME_ITEM
+ 
+ /* Integer-only calculations. No shutter, ISO, file or lens access. */
+ static const int st_den[] = {4000,3200,2500,2000,1600,1250,1000,800,640,500,400,320,
+--- a/src/studio_ui.inc
++++ b/src/studio_ui.inc
+@@ -76,6 +76,9 @@
+             ST_L(1,12,12,18); ST_L(12,18,23,12); ST_L(1,16,12,22); ST_L(12,22,23,16); break;
+         case 4:
+             ST_BOX(2,3,20,18); ST_L(2,12,11,3); ST_L(3,20,20,3); ST_L(12,20,22,10); break;
++        case 5: /* dashboard gauge */
++            ST_O(12,12,11); ST_DOT(12,13,2); ST_L(12,13,18,7);
++            ST_L(12,4,12,6); ST_L(5,12,7,12); ST_L(7,7,8,8); break;
+         default:
+             if (id<0 && id>=-18) bfnt_draw_char(id,x-5,y-11,ink,NO_BG_ERASE);
+             else ST_O(12,12,6);
+@@ -164,7 +167,8 @@
+         else if (studio_film_lv_enabled) b="SET opens. In photo LV hold SET and turn dial.";
+     }
+     if (!warn && edit_mode) b="Up / Down  Adjust     SET  Done";
+-    if (!CURRENT_GUI_MODE && !warn) b="Use the arrow keys. The wheel controls the camera.";
++    if (!CURRENT_GUI_MODE && !warn && e->priv!=&studio_dash_theme)
++        b="Use the arrow keys. The wheel controls the camera.";
+     bmp_fill(ST_RULE,0,414,720,1);
+     st_text(a,21,416,lv_hint?354:roll_hint?532:678,FONT_MED,ST_TEXT,ST_INK,0);
+     if (lv_hint) st_text("PLAY  Preview",378,416,168,FONT_MED,ST_ACCENT,ST_INK,1);
+@@ -205,9 +209,10 @@
+     else bmp_fill(ST_RULE,24,y+42,665,1);
+     if (menu->icon==ST_QUICK)
+     {
+-        static const int symbols[]={ST_FILM,1,2,3,4,ICON_ML_FOCUS,ST_TOOLS,ICON_ML_PREFS};
++        static const int symbols[]={ST_FILM,1,2,3,4,ICON_ML_FOCUS,ICON_ML_PREFS};
+         unsigned idx=(unsigned)e->priv-1;
+-        if (idx<COUNT(symbols)) st_symbol(symbols[idx],28,y+9,sel?COLOR_BLACK:ST_DIM);
++        if (e->priv==&studio_dash_theme) st_symbol(5,28,y+9,sel?COLOR_BLACK:ST_DIM);
++        else if (idx<COUNT(symbols)) st_symbol(symbols[idx],28,y+9,sel?COLOR_BLACK:ST_DIM);
+         x=70;
+     }
+     else if (menu->icon==ST_TOOLS)
+--- a/src/menu.c
++++ b/src/menu.c
+@@ -336,7 +336,7 @@
+ 
+ #ifdef CONFIG_700D_115
+ /* Quick is already on the internal LCD. To route the physical dial we
+- * still need the ordinary Canon menu underneath Film. The 1.1.5 host
++ * need the Canon host under Film and the Quick theme picker. The 1.1.5 host
+  * presents a clear and then its own menu even with front redraw held.
+  * At just those two flips carry the visible 720x480 into the pending
+  * bitmap. This runs before the swap, never from a timer after it.
+@@ -3280,6 +3280,9 @@
+ 
+ static int mod_menu_select_func(struct menu_entry * entry)
+ {
++    /* The Modified tab should list the Prefs setting only once. */
++    if (entry->priv == &studio_dash_theme && entry->parent_menu->icon == ST_QUICK)
++        return 0;
+     if (config_var_was_changed(entry->priv))
+         return 1;
+     
+@@ -5062,9 +5065,8 @@
+ 
+ static int menu_ensure_canon_dialog()
+ {
+-    /* Quick is a read-only landing page of shortcuts. Show it directly
+-     * over the shooting screen. Physical dial input on this body requires
+-     * a host dialog, so obtain one before showing any other menu. */
++    /* Show Quick directly over the shooting screen. Obtain the host
++     * dialog for physical dial input before editing or changing tabs. */
+     if (studio_direct_quick)
+     {
+         if (!studio_shoot_dialog()) return 0;
+@@ -5079,7 +5081,12 @@
+         studio_menu_opening = 1;
+         studio_direct_quick = 0;
+ #ifdef CONFIG_700D_115
+-        studio_film_flips = (top && top->icon == ST_FILM) ? 2 : 0;
++        /* The Quick theme picker also needs an uninterrupted transition
++         * from direct display to the dial-enabled host. */
++        struct menu_entry *choice = top && top->icon == ST_QUICK && edit_mode
++            ? get_selected_menu_entry(top) : NULL;
++        int theme = choice && choice->priv == &studio_dash_theme;
++        studio_film_flips = (theme || (top && top->icon == ST_FILM)) ? 2 : 0;
+ #endif
+         piggyback_canon_menu();
+ #ifdef CONFIG_700D_115

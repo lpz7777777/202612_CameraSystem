@@ -1,0 +1,7 @@
+Studio S30.1 / EOS 700D 1.1.5
+USB Lab is separate from USB remember. Physical SET required each boot.
+Panel allows screen inspection and menu navigation on a trusted host.
+Shot x1 permits one request with existing exposure and focus settings.
+Unplug to resume normal operation. No remote installer or generic key codes.
+Earlier release notes follow.
+

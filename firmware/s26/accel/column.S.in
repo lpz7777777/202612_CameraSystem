@@ -1,0 +1,101 @@
+    /* Vertical column @X@. Compute exactly rounded coefficients, then
+     * write the final halfwords to the quantized block in scan order. */
+    ldmia sp!,{r4-r11}
+    sub ip,r4,r11
+    add r4,r4,r11
+    sub lr,r5,r10
+    add r5,r5,r10
+    sub r10,r6,r9
+    add r6,r6,r9
+    sub r11,r7,r8
+    add r7,r7,r8
+    mov r8,ip
+    mov r9,lr
+    add ip,r4,r7
+    sub r4,r4,r7
+    add lr,r5,r6
+    sub r5,r5,r6
+    add ip,ip,#2
+    ldr r3,[r1,#@Q0@]
+    add r6,ip,lr
+    sub r7,ip,lr
+    mov r6,r6,asr #2
+    smull ip,r0,r3,r6
+    ldr r3,[r1,#@Q4@]
+    add r0,r0,ip,lsr #31
+    strh r0,[r2,#@Z0@]
+    mov r7,r7,asr #2
+    smull ip,r0,r3,r7
+    ldr r6,.Leven@X@
+    add r0,r0,ip,lsr #31
+    strh r0,[r2,#@Z4@]
+    mov lr,#16384
+    smlabb ip,r4,r6,lr
+    smlabt r7,r4,r6,lr
+    ldr r3,[r1,#@Q2@]
+    smlabt ip,r5,r6,ip
+    sub r7,r7,r5
+    rsb r5,r5,#0
+    smlabb r7,r5,r6,r7
+    mov ip,ip,asr #15
+    smull ip,r0,r3,ip
+    ldr r3,[r1,#@Q6@]
+    add r0,r0,ip,lsr #31
+    strh r0,[r2,#@Z2@]
+    mov r7,r7,asr #15
+    smull ip,r0,r3,r7
+    orrs r4,r8,r9
+    orrseq r4,r10,r11
+    add r0,r0,ip,lsr #31
+    strh r0,[r2,#@Z6@]
+    beq .Lz@X@
+    adr r4,.Lodd@X@
+    ldmia r4,{r4-r7}
+    smlabb ip,r8,r4,lr
+    smlabt ip,r9,r4,ip
+    ldr r3,[r1,#@Q1@]
+    smlabb ip,r10,r5,ip
+    smlabt ip,r11,r5,ip
+    mov ip,ip,asr #15
+    smull ip,r0,r3,ip
+    ldr r3,[r1,#@Q3@]
+    add r0,r0,ip,lsr #31
+    strh r0,[r2,#@Z1@]
+    smlabt ip,r8,r4,lr
+    smlabb ip,r9,r7,ip
+    smlabb ip,r10,r6,ip
+    smlabt ip,r11,r6,ip
+    mov ip,ip,asr #15
+    smull ip,r0,r3,ip
+    ldr r3,[r1,#@Q5@]
+    add r0,r0,ip,lsr #31
+    strh r0,[r2,#@Z3@]
+    smlabb ip,r8,r5,lr
+    smlabb ip,r9,r6,ip
+    smlabt ip,r10,r7,ip
+    smlabt ip,r11,r4,ip
+    mov ip,ip,asr #15
+    smull ip,r0,r3,ip
+    ldr r3,[r1,#@Q7@]
+    add r0,r0,ip,lsr #31
+    strh r0,[r2,#@Z5@]
+    smlabt ip,r8,r5,lr
+    smlabt ip,r9,r6,ip
+    smlabt ip,r10,r4,ip
+    rsb r11,r11,#0
+    smlabb ip,r11,r4,ip
+    mov ip,ip,asr #15
+    smull ip,r0,r3,ip
+    add r0,r0,ip,lsr #31
+    strh r0,[r2,#@Z7@]
+    b .Ldone@X@
+.Leven@X@:
+    .word 10703 | (4433 << 16)
+.Lodd@X@:
+    .word @ODD@
+.Lz@X@:
+    strh r4,[r2,#@Z1@]
+    strh r4,[r2,#@Z3@]
+    strh r4,[r2,#@Z5@]
+    strh r4,[r2,#@Z7@]
+.Ldone@X@:

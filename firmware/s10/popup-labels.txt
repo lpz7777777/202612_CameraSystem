@@ -1,0 +1,22 @@
+# Q quick controls and direct key pickers
+Drive mode|驱动模式
+Autofocus|自动对焦
+Image quality|画质
+ISO speed|感光度
+Confirm|确认
+Select|选择
+Adjust|调整
+Exit|退出
+Not available|当前不可用
+Saving|保存中
+Not applied|设置失败
+Canon settings|佳能调整
+Single shot|单拍
+Self-timer 10s|自拍 10s
+Self-timer 2s|自拍 2s
+Self-timer burst|自拍连拍
+User 1|用户 1
+User 2|用户 2
+User 3|用户 3
+Dial to adjust|拨轮调整
+Manual focus|手动对焦
